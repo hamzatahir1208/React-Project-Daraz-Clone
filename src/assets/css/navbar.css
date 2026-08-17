@@ -129,6 +129,11 @@
   background-color: var(--dz-orange);
   /* display: inline-block; */
   height: 18px !important;
+  transition: all 0.3s ease;
+}
+
+.homepage-only-height.dz-topbar--hidden {
+  display: none !important;
 }
 .form_wrapper {
   background-color: #fff;

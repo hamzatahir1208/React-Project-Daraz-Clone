@@ -1,15 +1,12 @@
-// import Swiper core and required modules
-import { Navigation, Pagination, Scrollbar, A11y, Autoplay } from 'swiper/modules';
-
-
+import React from 'react';
+import { Navigation, Pagination, A11y, Autoplay } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 // Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-import 'swiper/css/scrollbar';
-import '../assets/css/heroSection.css'
+import '../assets/css/heroSection.css';
 
 export default function HeroSwiper() {
   const slides = Object.values(
@@ -21,30 +18,31 @@ export default function HeroSwiper() {
       }
     )
   );
+
   return (
-    <Swiper
-      // install Swiper modules
-      modules={[Navigation, Pagination, A11y, Autoplay,]}
-      // spaceBetween={50}
-      autoplay={{ delay: 3000, disableOnInteraction: false }}
-      loop
-      // slidesPerView={1}
-      navigation
-      pagination={{ clickable: true }}
-    // scrollbar={{ draggable: true }}
-    // onSwiper={(swiper) => console.log(swiper)}
-    // onSlideChange={() => console.log('slide change')}
-    >
-      {slides.map((slide, index) => (
-        <SwiperSlide key={index}>
-          <img
-            src={slide}
-            alt={`slide-${index}`}
-            loading="lazy"
-            className="w-100 object-cover"
-          />
-        </SwiperSlide>
-      ))}
-    </Swiper>
+    <div className="hero-swiper-wrap">
+      <Swiper
+        modules={[Navigation, Pagination, Autoplay]}
+        autoplay={{ delay: 3000, disableOnInteraction: false }}
+        loop
+        navigation={{
+          prevEl: '.swiper-button-prev',
+          nextEl: '.swiper-button-next',
+        }}
+        pagination={{ clickable: true }}
+      >
+        {slides.map((slide, index) => (
+          <SwiperSlide key={index}>
+            <img
+              src={slide}
+              alt={`slide-${index}`}
+              loading="lazy"
+            />
+          </SwiperSlide>
+        ))}
+        <div className="swiper-button-prev custom"></div>
+        <div className="swiper-button-next custom"></div>
+      </Swiper>
+    </div>
   );
-};
+}
