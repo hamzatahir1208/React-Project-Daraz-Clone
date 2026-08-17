@@ -40,8 +40,8 @@ export default function HeroSwiper() {
             />
           </SwiperSlide>
         ))}
-        <div className="swiper-button-prev custom"></div>
-        <div className="swiper-button-next custom"></div>
+        <div className="swiper-button-prev"></div>
+        <div className="swiper-button-next"></div>
       </Swiper>
     </div>
   );

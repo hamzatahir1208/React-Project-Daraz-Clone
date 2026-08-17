@@ -2,7 +2,7 @@
 
 .hero-section {
   width: 100%;
-  padding-top: 10px;
+  /* padding-top: 10px; */
 }
 
 .hero-container-inner {
@@ -36,12 +36,21 @@
 .hero-swiper-wrap .swiper-button-next {
   width: 24px;
   height: 30px;
-  background-size: 100% 100%;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+
+  margin: 0;
   top: 50%;
   transform: translateY(-50%);
-  margin-top: 0;
+
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hero-swiper-wrap .swiper-button-prev::after,
+.hero-swiper-wrap .swiper-button-next::after {
+  content: none !important;
 }
 
 .hero-swiper-wrap .swiper:hover .swiper-button-prev,
@@ -49,19 +58,19 @@
   opacity: 1;
 }
 
-.hero-swiper-wrap .swiper-button-prev:after,
-.hero-swiper-wrap .swiper-button-next:after {
-  display: none;
-}
-
 .hero-swiper-wrap .swiper-button-prev {
-  background-image: url('https://img.lazcdn.com/g/tps/imgextra/i4/O1CN015EevgQ1twwHj4UFMy_!!6000000005967-2-tps-48-60.png');
+  background-image: url("https://img.lazcdn.com/g/tps/imgextra/i4/O1CN015EevgQ1twwHj4UFMy_!!6000000005967-2-tps-48-60.png");
   left: 0;
 }
 
 .hero-swiper-wrap .swiper-button-next {
-  background-image: url('https://img.lazcdn.com/g/tps/imgextra/i2/O1CN01pE2AhO1WBY8rGaYGn_!!6000000002750-2-tps-48-60.png');
+  background-image: url("https://img.lazcdn.com/g/tps/imgextra/i2/O1CN01pE2AhO1WBY8rGaYGn_!!6000000002750-2-tps-48-60.png");
   right: 0;
+}
+
+::slotted(svg),
+svg {
+  display: none;
 }
 
 /* Swiper Custom Pagination Bullets */
@@ -70,7 +79,6 @@
   width: 10px;
   height: 10px;
   margin: 0 4px !important;
-  opacity: 1;
 }
 
 .hero-swiper-wrap .swiper-pagination-bullet-active {
@@ -80,8 +88,8 @@
 /* Right Download Module - Width 194px, Height 344px */
 .pc-download-module {
   background: linear-gradient(90deg, #fff, hsla(0, 0%, 100%, 0)),
-              linear-gradient(179.27deg, #ffedd6 .83%, #ffc3e3 46.78%, #fff 99.57%),
-              linear-gradient(0deg, #fff, #fff);
+    linear-gradient(179.27deg, #ffedd6 .83%, #ffc3e3 46.78%, #fff 99.57%),
+    linear-gradient(0deg, #fff, #fff);
   height: 344px;
   width: 194px;
   padding: 6px;
@@ -101,7 +109,7 @@
 }
 
 .pc-download-module .logo img {
-  width: 100%;
+  /* width: 100%; */
   height: 100%;
   object-fit: contain;
 }
@@ -134,7 +142,7 @@
   align-items: center;
 }
 
-.pc-download-module .module-content .score .star {
+.pc-download-module .module-content .score-img {
   height: 11px;
   width: 10px;
 }
@@ -182,6 +190,8 @@
 .pc-download-module .module-content .icon-item .badge {
   height: 36px;
   width: 36px;
+  margin: 0;
+  padding: 0
 }
 
 .pc-download-module .module-content .icon-item .badge img {

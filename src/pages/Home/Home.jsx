@@ -5,18 +5,20 @@ import Categories from '../../components/Categories/Categories';
 import JustForYou from '../../components/JustForYou/JustForYou';
 import '../../assets/css/heroSection.css';
 import heroLogo from '../../assets/images/hero-logo.jpg';
+import starIcon from '../../assets/images/star.png';
+import './Home.css';
 
 function Home() {
   return (
     <section id="content" className="home-main-section">
       <div className="mui-zebra-page">
-        <div style={{ position: 'static', top: 0, right: 0, left: 0, bottom: 0, overflow: 'hidden', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', backgroundColor: 'transparent' }}>
-          <div id="recyclerview" style={{ position: 'relative', flex: 1, WebkitOverflowScrolling: 'touch', overflowX: 'hidden', overflowY: 'scroll' }} className="rax-scrollview rax-scrollview-vertical rax-scrollview">
+        <div className='view'>
+          <div id="recyclerview" className="rax-scrollview rax-scrollview-vertical">
             <div className="rax-scrollview-webcontainer home-content">
               {/* Hero Section Container (1188px desktop width) */}
               <div className="hero-section">
                 <div className="container p-0">
-                  <div className="d-flex flex-row justify-content-between align-items-center">
+                  <div className="d-flex flex-row align-items-center">
                     {/* Left Banner Swiper (988px) */}
                     <HeroSwiper />
 
@@ -33,12 +35,13 @@ function Home() {
                       {/* Part 2: Content (Rating + Enjoy Tips + Free Voucher Icons) */}
                       <div className="module-content">
                         <div className="score">
-                          <div className="star">
+                          {/* <div className="star"> */}
                             <img
-                              src="https://img.lazcdn.com/g/tps/imgextra/i4/O1CN01cAMOjU1zqQJZU8EbT_!!6000000006765-2-tps-19-18.png_80x80q80.png"
+                              src={starIcon}
                               alt="star"
+                              className='score-img'
                             />
-                          </div>
+                          {/* </div> */}
                           <span className="rated-txt">4.8 Rated</span>
                         </div>
                         <div className="enjoy-tips-wrap">
@@ -46,7 +49,7 @@ function Home() {
                         </div>
                         <div className="free-voucher-icons">
                           <div className="icon-item">
-                            <div className="badge">
+                            <div className="badge g-0">
                               <img
                                 src="https://img.lazcdn.com/g/tps/imgextra/i2/O1CN01n3PMa828kJZVuCbPp_!!6000000007970-2-tps-72-72.png_150x150q80.png"
                                 alt="Free Shipping"

@@ -1,0 +1,94 @@
+.pdp-seller-info {
+  width: 330px;
+  background: #fafafa;
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: 2px;
+  box-sizing: border-box;
+}
+
+.pdp-seller-info__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.seller-label {
+  font-size: 11px;
+  color: #757575;
+  display: block;
+}
+
+.seller-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #212121;
+  margin: 2px 0 0 0;
+}
+
+.btn-chat-seller {
+  background: transparent;
+  border: 1px solid #1a9cb7;
+  color: #1a9cb7;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-chat-seller:hover {
+  background: #1a9cb7;
+  color: #fff;
+}
+
+.pdp-seller-info__metrics {
+  display: flex;
+  border-top: 1px solid #eff0f5;
+  border-bottom: 1px solid #eff0f5;
+  padding: 10px 0;
+}
+
+.seller-metric-item {
+  flex: 1;
+  text-align: center;
+  padding: 0 4px;
+}
+
+.seller-metric-item:not(:last-child) {
+  border-right: 1px solid #eff0f5;
+}
+
+.metric-label {
+  font-size: 11px;
+  color: #757575;
+  display: block;
+  line-height: 1.2;
+  margin-bottom: 4px;
+  min-height: 26px;
+}
+
+.metric-value {
+  font-size: 18px;
+  font-weight: bold;
+  color: #212121;
+  display: block;
+}
+
+.pdp-seller-info__footer {
+  text-align: center;
+  margin-top: 12px;
+}
+
+.seller-store-link {
+  color: #1a9cb7;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.seller-store-link:hover {
+  text-decoration: underline;
+}

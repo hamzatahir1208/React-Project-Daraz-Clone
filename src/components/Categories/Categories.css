@@ -1,0 +1,75 @@
+/* Categories Component CSS - Semantic kebab-case styling without media queries */
+
+.categories-section {
+  padding-top: 24px;
+}
+
+.categories-title {
+  color: #424242;
+  font-size: 22px;
+  font-weight: 400;
+  height: 38px;
+  line-height: 38px;
+  margin: 0 0 10px 0;
+}
+
+.categories-box {
+  background-color: #ffffff;
+  min-height: 297px;
+}
+
+.category-col {
+  flex: 0 0 12.5%;
+  max-width: 12.5%;
+  border-bottom: 1px solid #e2e2e2;
+  border-right: 1px solid #e2e2e2;
+  box-sizing: border-border-box;
+  height: 148.5px;
+  padding-top: 16px;
+}
+
+.category-col:nth-child(8n) {
+  border-right: none;
+}
+
+.category-col:nth-child(n+9) {
+  border-bottom: none;
+}
+
+.category-item-card {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.category-item-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.category-image-wrap {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.category-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category-name {
+  color: #212121;
+  font-size: 14px;
+  height: 36px;
+  line-height: 18px;
+  margin: 8px 12px 0;
+  text-align: center;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
