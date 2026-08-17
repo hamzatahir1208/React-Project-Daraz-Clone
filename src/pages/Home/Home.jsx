@@ -1,5 +1,5 @@
 import React from 'react';
-import HeroSwiper from '../../components/HeroSwiper';
+import HeroSwiper from '../../components/Swiper/HeroSwiper';
 import FlashSale from '../../components/FlashSale/FlashSale';
 import Categories from '../../components/Categories/Categories';
 import JustForYou from '../../components/JustForYou/JustForYou';
@@ -15,16 +15,16 @@ function Home() {
         <div className='view'>
           <div id="recyclerview" className="rax-scrollview rax-scrollview-vertical">
             <div className="rax-scrollview-webcontainer home-content">
-              {/* Hero Section Container (1188px desktop width) */}
+              {/* Hero Section Container  */}
               <div className="hero-section">
                 <div className="container p-0">
                   <div className="d-flex flex-row align-items-center">
-                    {/* Left Banner Swiper (988px) */}
+                    {/* Left Banner Swiper */}
                     <HeroSwiper />
 
-                    {/* Right Download Module (194px) - 3 Parts Complete */}
+                    {/* Right Download Module */}
                     <div className="pc-download-module">
-                      {/* Part 1: Header (Logo + Title) */}
+                      {/* Part 1: Header */}
                       <div className="module-header">
                         <div className="logo">
                           <img src={heroLogo} alt="Daraz App Logo" />
@@ -32,7 +32,7 @@ function Home() {
                         <span className="title two-line-clamp">TRY DARAZ APP</span>
                       </div>
 
-                      {/* Part 2: Content (Rating + Enjoy Tips + Free Voucher Icons) */}
+                      {/* Content */}
                       <div className="module-content">
                         <div className="score">
                           {/* <div className="star"> */}
@@ -69,7 +69,7 @@ function Home() {
                         </div>
                       </div>
 
-                      {/* Part 3: QR Code & Store Download Buttons */}
+                      {/* QR Code & Store Download Buttons */}
                       <div className="module-qr">
                         <div className="qr-content">
                           <div className="qr-code-image">
@@ -96,6 +96,11 @@ function Home() {
                     </div>
                   </div>
                 </div>
+              </div>
+              <div className="ad-card px-6">
+                <a href="#">
+                  <img src="https://img.lazcdn.com/us/domino/4154c9cb-3253-41c9-95c6-cd3aa0422949_PK-1188-140.gif_2200x2200q80.gif" alt="Ad" />
+                </a>
               </div>
 
               {/* Subsequent Homepage Modules */}

@@ -1,13 +1,11 @@
-/* Scraped Pixel-Perfect Daraz Desktop Footer CSS */
-
 .new-desktop-footer {
   font-size: 12px;
   font-weight: 200;
   width: 100%;
   padding: 0;
-  margin-top: 40px;
+  /* margin-top: 40px; */
   background-color: #f4f4f6;
-  font-family: "Roboto", sans-serif;
+  font-family: "Noto Sans", sans-serif;
 }
 
 .new-desktop-footer a {
@@ -21,9 +19,14 @@
 
 /* Part 1: .footer-first */
 .footer-first {
+  font-family: 'NotoSans-Regular';
   background-color: #f4f4f6;
   color: #fff;
-  padding: 20px 0 25px;
+  padding: 4px 0 25px;
+}
+.w-h-100{
+  width: '100%';
+  height: '100%';
 }
 
 .footer-first .footer-title {
@@ -42,7 +45,8 @@
 
 .footer-first .footer-li {
   font-weight: 200;
-  line-height: 20px;
+  /* line-height: 20px; */
+  line-height: 1.42em !important;
   list-style: none;
   font-size: 12px;
 }
@@ -56,7 +60,7 @@
 .footer-first .lzd-footer-app-downloads {
   display: flex;
   align-items: center;
-  margin-top: 15px;
+  margin-top: -20px;
 }
 
 .footer-first .lzd-footer-app-downloads .icon-logo-lazada-footer {
@@ -80,18 +84,21 @@
   color: #0f136d;
   font-size: 14px;
   font-weight: 300;
-  padding-top: 2px;
+  padding-top: 0;
 }
 
 .footer-first .lzd-footer-app-downloads .store-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  width: 300px; 
+  padding-top: 48px;
 }
 
 .footer-first .lzd-footer-app-downloads .icon-appStore-footer {
   height: 42px;
   width: 126px;
-  margin-left: 10px;
+  margin-left: 20px;
 }
 
 .footer-first .lzd-footer-app-downloads .icon-android-footer {
@@ -103,11 +110,13 @@
 .footer-first .lzd-footer-app-downloads .icon-huawei-footer {
   height: 42px;
   width: 126px;
-  margin-left: 10px;
+      margin-top: 8px;
+    margin-left: 20px;
 }
 
 /* Part 2: .footer-second */
 .footer-second {
+  font-family: 'NotoSans-Regular';
   background-color: #ffffff;
   padding: 20px 0 25px;
   border-top: 1px solid #e8e8e8;
@@ -137,30 +146,53 @@
   height: 41px;
 }
 
-/* Part 3: .footer-third (Homepage Extra Content: SEO text & Top categories) */
-.footer-third {
-  background-color: #f4f4f6;
-  color: #888888;
-  padding: 40px 0;
+/* yuuu */
+.lzd-footer-inner {
+  overflow: hidden;
+}
+.footer-third{
+  font-family: 'NotoSans-Regular';
+  padding: 3.946% 0 2.6307%;
+  color: #afa29c;
+  font-weight: 400;
+}
+.w-256{
+  width: 256px;
+}
+
+.footer-third .lzd-footer-left {
+  column-count: 2;
+}
+
+.footer-third .lzd-footer-about,
+.footer-third .lzd-footer-top-category {
+  padding-right: 25%;
 }
 
 .footer-third .lzd-footer-title {
   color: #606060;
   font-size: 16px;
-  font-weight: 400;
-  line-height: 22px;
-  margin: 0 0 8px;
+  font-weight: 300;
+  line-height: 1.25em;
+  margin: 0 0 5px;
+  width: 256px;
 }
+
+/* Part 3: .footer-third (Homepage Extra Content: SEO text & Top categories) */
 
 .footer-third .lzd-footer-third-new {
   font-size: 12px;
   line-height: 18px;
   color: #888888;
   margin-bottom: 16px;
+  font-weight: 200;
+  line-height: 1.17em;
+
 }
 
 .footer-third .lzd-footer-third-new p {
-  line-height: 18px;
+  font-weight: 200;
+  line-height: 1.17em;
   margin-bottom: 10px;
   margin-top: 4px;
 }
@@ -184,23 +216,24 @@
 
 .footer-third .lzd-footer-category-tag:hover {
   text-decoration: underline;
-  color: #f57224;
-}
+} 
 
 /* Part 4: .footer-fourth */
 .footer-fourth {
+  font-family: 'NotoSans-Regular';
   background-color: #ffffff;
   color: #606060;
-  padding: 30px 0;
+  padding: 40px 0;
   border-top: 1px solid #e8e8e8;
 }
 
 .footer-fourth .lzd-footer-title {
+  
   color: #2a2a2a;
   font-size: 16px;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 20px;
-  margin: 0 0 12px;
+  margin: 5px 10px 4.5px 0px;
 }
 
 .footer-fourth .lzd-footer-venture-list {
@@ -212,7 +245,7 @@
 .footer-fourth .lzd-footer-venture-list .lzd-footer-country-with-text {
   display: flex;
   align-items: center;
-  margin-right: 18px;
+  margin-right: 15px;
   text-decoration: none;
 }
 
@@ -223,9 +256,12 @@
 }
 
 .footer-fourth .lzd-footer-venture-list .lzd-footer-country-text {
+  font-family: 'Roboto';
+  font-weight: 400;
   font-size: 14px;
-  color: #606060;
+  color: #888;
   margin-left: 7px;
+  margin-top: 1px;
 }
 
 .footer-fourth .lzd-follow-us-icon-list {
@@ -236,7 +272,7 @@
 .footer-fourth .lzd-follow-us-icon-daraz {
   height: 28px;
   width: 28px;
-  margin-right: 14px;
+  margin-right: 17px;
   display: inline-block;
 }
 
@@ -251,4 +287,5 @@
   font-weight: 300;
   line-height: 30px;
   text-align: right;
+  margin-bottom: 25px;
 }

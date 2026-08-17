@@ -13,7 +13,7 @@ export default function FlashSale() {
   }, []);
 
   return (
-    <section className="flash-sale-section">
+    <section id='flash-sale' className="flash-sale-section">
       <div className="container p-0">
         <div className="flash-sale-header ">
           <h2 className="flash-sale-title">Flash Sale</h2>

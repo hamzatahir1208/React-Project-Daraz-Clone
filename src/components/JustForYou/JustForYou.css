@@ -133,11 +133,16 @@
   color: #ffffff;
 }
 
-.card-hover{
+.card-hover {
   background: #fff;
-    height: 100%;
-    margin-bottom: 20px;
-    margin-right: 10.5px;
-    min-height: 189px;
-    width: 189px !important;
+  height: 100%;
+  margin-bottom: 20px;
+  margin-right: 10.5px;
+  min-height: 189px;
+  width: 189px !important;
+}
+
+.just-for-you-wrap {
+  overflow: hidden !important;
+  flex-wrap: nowrap !important;
 }

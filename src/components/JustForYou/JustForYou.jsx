@@ -21,7 +21,7 @@ export default function JustForYou() {
           <h2 className="just-for-you-title">Just For You</h2>
         </div>
         <div className="just-for-you-box">
-          <div className="row g-0">
+          <div className="row g-0 just-for-you-wrap">
             {products.map((product) => (
               <div key={product.id} className="col-6 col-lg-2 col-md-4 card-hover ">
                 <Link to={`/product/${product.id}`} className="just-for-you-card d-block text-decoration-none">

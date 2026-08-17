@@ -6,12 +6,13 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-import '../assets/css/heroSection.css';
+import '../../assets/css/heroSection.css';
+import './heroSwiper.css';
 
 export default function HeroSwiper() {
   const slides = Object.values(
     import.meta.glob(
-      "../assets/images/slider/*.{jpg,jpeg,png,webp}",
+      "../../assets/images/slider/*.{jpg,jpeg,png,webp}",
       {
         eager: true,
         import: "default"

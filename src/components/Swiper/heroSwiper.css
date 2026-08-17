@@ -1,0 +1,78 @@
+.hero-swiper-wrap .swiper-button-prev svg,
+.hero-swiper-wrap .swiper-button-next svg {
+    display: none !important;
+}
+.swiper-pagination-fraction, .swiper-pagination-custom, .swiper-horizontal > .swiper-pagination-bullets, .swiper-pagination-bullets.swiper-pagination-horizontal {
+    bottom: var(--swiper-pagination-bottom, 13px);
+    right: 10px;
+    width: 100%;
+}
+
+/* Left Swiper Slider - Width 988px */
+.hero-swiper-wrap {
+  width: 988px;
+  height: 344px;
+  position: relative;
+  background-color: #f6f6f6;
+  overflow: hidden;
+}
+
+.hero-swiper-wrap .swiper {
+  width: 100%;
+  height: 344px;
+}
+
+.hero-swiper-wrap .swiper-slide img {
+  width: 100%;
+  height: 344px;
+  object-fit: cover;
+}
+
+/* Swiper Custom Navigation Buttons */
+.hero-swiper-wrap .swiper-button-prev,
+.hero-swiper-wrap .swiper-button-next {
+  width: 24px;
+  height: 30px;
+
+  margin: 0;
+  top: 50%;
+  transform: translateY(-50%);
+
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hero-swiper-wrap .swiper-button-prev::after,
+.hero-swiper-wrap .swiper-button-next::after {
+  content: none !important;
+}
+
+.hero-swiper-wrap .swiper:hover .swiper-button-prev,
+.hero-swiper-wrap .swiper:hover .swiper-button-next {
+  opacity: 1;
+}
+
+.hero-swiper-wrap .swiper-button-prev {
+  background-image: url("https://img.lazcdn.com/g/tps/imgextra/i4/O1CN015EevgQ1twwHj4UFMy_!!6000000005967-2-tps-48-60.png");
+  left: 0;
+}
+
+.hero-swiper-wrap .swiper-button-next {
+  background-image: url("https://img.lazcdn.com/g/tps/imgextra/i2/O1CN01pE2AhO1WBY8rGaYGn_!!6000000002750-2-tps-48-60.png");
+  right: 0;
+}
+
+/* Swiper Custom Pagination Bullets */
+.hero-swiper-wrap .swiper-pagination-bullet {
+  background-color: #ddd;
+  width: 10px;
+  height: 10px;
+  margin: 0 4px !important;
+}
+
+.hero-swiper-wrap .swiper-pagination-bullet-active {
+  background-color: #ffffff;
+}

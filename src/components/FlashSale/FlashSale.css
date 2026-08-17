@@ -5,6 +5,7 @@
 }
 
 .flash-sale-title {
+  font-family: "NotoSans-Regular";
   color: #424242;
   font-size: 22px;
   font-weight: 400;
@@ -53,14 +54,14 @@
 
 .flash-sale-card {
   height: 290px;
-  padding: 0 6px;
+  /* padding: 0 6px; */
   position: relative;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .flash-sale-card:hover {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  /* transform: translateY(-2px); */
 }
 
 .flash-sale-image-wrap {

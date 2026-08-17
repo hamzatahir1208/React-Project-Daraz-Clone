@@ -4,7 +4,7 @@ import LoginModal from "../LoginModal/LoginModal";
 import "../../assets/css/navbar.css";
 import logo from "../../assets/logo.png";
 
-export default function Navbar() {
+export default function Navbar({ isHomePage = true }) {
     const [isScrolled, setIsScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
@@ -15,7 +15,7 @@ export default function Navbar() {
         const handleScroll = () => {
             if (!ticking.current) {
                 window.requestAnimationFrame(() => {
-                    const jfyElement = document.getElementById("justForYou") || document.querySelector(".just-for-you-section");
+                    const jfyElement = document.getElementById("flash-sale");
                     const threshold = jfyElement ? (jfyElement.offsetTop - 120) : 750;
                     setIsScrolled(window.scrollY >= threshold);
                     ticking.current = false;
@@ -28,6 +28,33 @@ export default function Navbar() {
         handleScroll();
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
+
+    const [isHomeScrolled, setIsHomeScrolled] = useState(false);
+    const homeTicking = useRef(false);
+
+    useEffect(() => {
+        if (!isHomePage) {
+            setIsHomeScrolled(true);
+            return;
+        }
+
+        const threshold = 50;
+
+        const handleHomeScroll = () => {
+            if (!homeTicking.current) {
+                window.requestAnimationFrame(() => {
+                    setIsHomeScrolled(window.scrollY >= threshold);
+                    homeTicking.current = false;
+                });
+                homeTicking.current = true;
+            }
+        };
+
+        window.addEventListener("scroll", handleHomeScroll, { passive: true });
+        handleHomeScroll();
+        return () => window.removeEventListener("scroll", handleHomeScroll);
+    }, [isHomePage]);
+
 
     const openLogin = (e, mode = "login") => {
         e.preventDefault();
@@ -65,7 +92,7 @@ export default function Navbar() {
                 </div>
 
                 {/* navbar */}
-                <nav className="dz-navbar ">
+                <nav className={`dz-navbar ${isScrolled ? "pt-15px" : "pt-11px"}`}>                    
                     <div className="container-fluid g-0">
                         <div className="dz-navbar__inner d-flex align-items-center gap-2 gap-lg-0 g-0 px-6">
                             <div className="logo_wrapper">
@@ -150,7 +177,7 @@ export default function Navbar() {
                     </div>
 
                 </nav>
-                <div id="homePageOnlyHeight" className={`homepage-only-height ${isScrolled ? "dz-topbar--hidden" : ""}`}></div>
+                <div id="homePageOnlyHeight" className={`homepage-only-height ${isHomeScrolled ? "dz-topbar--hidden" : ""}`} ></div>
             </header>
 
             {/* Login Modal */}

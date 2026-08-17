@@ -10,91 +10,17 @@
   margin: 0 auto;
   height: 344px;
 }
-
-/* Left Swiper Slider - Width 988px */
-.hero-swiper-wrap {
-  width: 988px;
-  height: 344px;
-  position: relative;
-  background-color: #f6f6f6;
-  overflow: hidden;
-}
-
-.hero-swiper-wrap .swiper {
-  width: 100%;
-  height: 344px;
-}
-
-.hero-swiper-wrap .swiper-slide img {
-  width: 100%;
-  height: 344px;
-  object-fit: cover;
-}
-
-/* Swiper Custom Navigation Buttons */
-.hero-swiper-wrap .swiper-button-prev,
-.hero-swiper-wrap .swiper-button-next {
-  width: 24px;
-  height: 30px;
-
-  margin: 0;
-  top: 50%;
-  transform: translateY(-50%);
-
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.hero-swiper-wrap .swiper-button-prev::after,
-.hero-swiper-wrap .swiper-button-next::after {
-  content: none !important;
-}
-
-.hero-swiper-wrap .swiper:hover .swiper-button-prev,
-.hero-swiper-wrap .swiper:hover .swiper-button-next {
-  opacity: 1;
-}
-
-.hero-swiper-wrap .swiper-button-prev {
-  background-image: url("https://img.lazcdn.com/g/tps/imgextra/i4/O1CN015EevgQ1twwHj4UFMy_!!6000000005967-2-tps-48-60.png");
-  left: 0;
-}
-
-.hero-swiper-wrap .swiper-button-next {
-  background-image: url("https://img.lazcdn.com/g/tps/imgextra/i2/O1CN01pE2AhO1WBY8rGaYGn_!!6000000002750-2-tps-48-60.png");
-  right: 0;
-}
-
-::slotted(svg),
-svg {
-  display: none;
-}
-
-/* Swiper Custom Pagination Bullets */
-.hero-swiper-wrap .swiper-pagination-bullet {
-  background-color: #ddd;
-  width: 10px;
-  height: 10px;
-  margin: 0 4px !important;
-}
-
-.hero-swiper-wrap .swiper-pagination-bullet-active {
-  background-color: #ffffff;
-}
-
 /* Right Download Module - Width 194px, Height 344px */
 .pc-download-module {
   background: linear-gradient(90deg, #fff, hsla(0, 0%, 100%, 0)),
     linear-gradient(179.27deg, #ffedd6 .83%, #ffc3e3 46.78%, #fff 99.57%),
     linear-gradient(0deg, #fff, #fff);
-  height: 344px;
-  width: 194px;
+  height: 343px;
+  width: 200px;
   padding: 6px;
   box-sizing: border-box;
 }
+
 
 /* Part 1: Header (Logo + Title) */
 .pc-download-module .module-header {
@@ -159,7 +85,7 @@ svg {
 }
 
 .pc-download-module .module-content .enjoy-tips-wrap {
-  margin-top: 6px;
+  margin-top: 5px;
   min-height: 30px;
   display: flex;
   justify-content: center;
@@ -174,7 +100,7 @@ svg {
 }
 
 .pc-download-module .module-content .free-voucher-icons {
-  margin-top: 6px;
+  margin-top: 7px;
   padding-left: 33px;
 }
 
@@ -245,6 +171,7 @@ svg {
   height: 24px;
   width: 83px;
   display: block;
+  border-width: 0px !important;
 }
 
 .pc-download-module .module-qr .download-btn .btn-1 {
@@ -263,4 +190,7 @@ svg {
   margin-left: 4px;
   margin-top: 6px;
   display: block;
+}
+.ad-card{
+  margin-top: 23px;
 }

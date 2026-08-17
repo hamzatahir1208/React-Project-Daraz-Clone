@@ -22,8 +22,6 @@
   line-height: 1.14em;
 }
 .px-6 {
-  /* padding-left: 25px !important;
-    padding-right: 168px !important; */
   padding-left: calc(50% - 594px) !important;
   padding-right: calc(50% - 594px) !important;
 }
@@ -60,7 +58,15 @@
 .dz-navbar {
   background-color: var(--dz-orange);
   min-height: 75px !important;
+}
+
+.pt-11px{
   padding-top: 11px;
+
+}
+
+.pt-15px{
+    padding-top: 15px;
 }
 
 .dz-navbar__logo {
