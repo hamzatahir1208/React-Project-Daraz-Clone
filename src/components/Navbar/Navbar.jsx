@@ -92,7 +92,7 @@ export default function Navbar({ isHomePage = true }) {
                 </div>
 
                 {/* navbar */}
-                <nav className={`dz-navbar ${isScrolled ? "pt-15px" : "pt-11px"}`}>                    
+                <nav className={`dz-navbar ${isScrolled ? "pt-15px" : "pt-11px"}`}>
                     <div className="container-fluid g-0">
                         <div className="dz-navbar__inner d-flex align-items-center gap-2 gap-lg-0 g-0 px-6">
                             <div className="logo_wrapper">
@@ -124,6 +124,15 @@ export default function Navbar({ isHomePage = true }) {
                                         </button>
                                     </div>
                                 </form>
+                                {!isHomePage && (
+                                <div class="hotBorder--3N6k">
+                                    <a class="hotItem--10sm" href="#">watch for boys</a>
+                                    <a class="hotItem--10sm" href="#">makeup</a>
+                                    <a class="hotItem--10sm" href="#">kashmiri bangles</a>
+                                    <a class="hotItem--10sm" href="#">bags for girls</a>
+                                    <a class="hotItem--10sm" href="">airpods</a>
+                                </div>
+                                )}
                             </div>
                             {/* Cart + mobile toggle */}
                             <div className="dz-navbar_actions">
@@ -142,7 +151,7 @@ export default function Navbar({ isHomePage = true }) {
                                     </svg>
                                 </button>
 
-                                <Link to="/cart" className="dz-navbar_cart d-flex align-items-center" aria-label="Cart">
+                                <Link to="/" className="dz-navbar_cart d-flex align-items-center d-none d-lg-block" aria-label="Cart">
                                     <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path fillRule="evenodd" clipRule="evenodd" d="M4.51345 5H1.33325V3H6.15306L7.21972 8.33333H30.5315L27.5012 25H8.51345L4.51345 5ZM7.61972 10.3333L10.1531 23H25.832L28.135 10.3333H7.61972Z" fill="white"></path>
                                         <path d="M11.9999 28C11.9999 28.7364 11.403 29.3333 10.6666 29.3333C9.93021 29.3333 9.33325 28.7364 9.33325 28C9.33325 27.2636 9.93021 26.6667 10.6666 26.6667C11.403 26.6667 11.9999 27.2636 11.9999 28Z" fill="white"></path>
@@ -153,7 +162,7 @@ export default function Navbar({ isHomePage = true }) {
                         </div>
 
                         {mobileMenuOpen && (
-                            <ul className="dz-navbar__mobileLinks d-lg-none list-unstyled d-flex flex-column gap-2 pt-2 pb-3 mb-0 border-top border-white border-opacity-25">
+                            <ul className="dz-navbar_mobileLinks text-decoration-none d-lg-none list-unstyled d-flex flex-column gap-2 pt-2 pb-3 mb-0 border-top border-white border-opacity-25">
                                 <li>
                                     <a href="#save-more">Save More on App</a>
                                 </li>

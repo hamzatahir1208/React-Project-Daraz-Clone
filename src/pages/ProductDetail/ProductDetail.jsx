@@ -42,77 +42,91 @@ export default function ProductDetail() {
   }
 
   return (
-    <div className="product-detail-container">
-      <div className="container">
-        {/* Breadcrumb */}
-        <nav aria-label="breadcrumb" className="mb-3">
-          <ol className="breadcrumb style-none" style={{ fontSize: '13px' }}>
-            <li className="breadcrumb-item">
-              <Link to="/" className="text-decoration-none text-secondary">Home</Link>
-            </li>
-            <li className="breadcrumb-item active text-truncate" style={{ maxWidth: '400px' }} aria-current="page">
-              {product.title}
-            </li>
-          </ol>
-        </nav>
+    <>
+      <div className="cat-menu-dropdown px-6">
+        <div className="dropdown-item">
+          <div className="dropdown-headding ">
+            <span className='nav-item'>
+              Categories
+            </span>
+          </div>
+          <div className="dropdown-menu">
 
-        <div className="product-detail-card">
-          <div className="row g-4">
-            {/* Product Image Column */}
-            <div className="col-auto">
-              <ProductGallery product={product} />
-            </div>
-
-            {/* Product Info Column */}
-            <div className="col">
-              <h1 className="product-info-title">{product.title}</h1>
-              
-              <div className="product-meta-row d-flex align-items-center flex-wrap gap-3">
-                <div>
-                  <span className="product-rating-stars">★★★★★</span>
-                  <span>{product.rating} Rating</span>
-                  <span className="ms-1 text-muted">({product.ratingCount} Ratings)</span>
-                </div>
-                <div>|</div>
-                <div>
-                  Brand: <span className="product-meta-link">{product.brand || 'No Brand'}</span>
-                </div>
-                <div>|</div>
-                <div>
-                  Location: <span className="fw-medium text-dark">{product.location || 'Pakistan'}</span>
-                </div>
-              </div>
-
-              <div className="product-price-section">
-                <div className="product-current-price">Rs. {product.discountPrice}</div>
-                <div className="product-original-price-wrap">
-                  <span className="product-original-price">Rs. {product.price}</span>
-                  <span className="product-discount-tag">{product.discountPercent}</span>
-                </div>
-              </div>
-
-              <div className="d-flex align-items-center my-4">
-                <button type="button" className="btn btn-buy-now">Buy Now</button>
-                <button type="button" className="btn btn-add-cart">Add to Cart</button>
-              </div>
-
-              <div className="product-description-box">
-                <h3 className="product-description-title">Product Details</h3>
-                <p className="product-description-text">{product.description}</p>
-              </div>
-            </div>
-
-            {/* Delivery & Seller Column */}
-            <div className="col-auto">
-              <DeliveryInfo delivery={product.delivery} />
-              <SellerInfo seller={product.seller} />
-            </div>
           </div>
         </div>
-
-        {/* Questions & Answers Section */}
-        <QnaSection product={product} />
       </div>
-    </div>
+      <div className="product-detail-container">
+        <div className="px-6">
+          {/* Breadcrumb */}
+          <nav aria-label="breadcrumb" className="mb-3">
+            <ol className="breadcrumb style-none" style={{ fontSize: '13px' }}>
+              <li className="breadcrumb-item">
+                <Link to="/" className="text-decoration-none text-secondary">Home</Link>
+              </li>
+              <li className="breadcrumb-item active text-truncate" style={{ maxWidth: '400px' }} aria-current="page">
+                {product.title}
+              </li>
+            </ol>
+          </nav>
+
+          <div className="product-detail-card">
+            <div className="row g-4">
+              {/* Product Image Column */}
+              <div className="col-auto">
+                <ProductGallery product={product} />
+              </div>
+
+              {/* Product Info Column */}
+              <div className="col">
+                <h1 className="product-info-title">{product.title}</h1>
+
+                <div className="product-meta-row d-flex align-items-center flex-wrap gap-3">
+                  <div>
+                    <span className="product-rating-stars">★★★★★</span>
+                    <span>{product.rating} Rating</span>
+                    <span className="ms-1 text-muted">({product.ratingCount} Ratings)</span>
+                  </div>
+                  <div>|</div>
+                  <div>
+                    Brand: <span className="product-meta-link">{product.brand || 'No Brand'}</span>
+                  </div>
+                  <div>|</div>
+                  <div>
+                    Location: <span className="fw-medium text-dark">{product.location || 'Pakistan'}</span>
+                  </div>
+                </div>
+
+                <div className="product-price-section">
+                  <div className="product-current-price">Rs. {product.discountPrice}</div>
+                  <div className="product-original-price-wrap">
+                    <span className="product-original-price">Rs. {product.price}</span>
+                    <span className="product-discount-tag">{product.discountPercent}</span>
+                  </div>
+                </div>
+
+                <div className="d-flex align-items-center my-4">
+                  <button type="button" className="btn btn-buy-now">Buy Now</button>
+                  <button type="button" className="btn btn-add-cart">Add to Cart</button>
+                </div>
+
+                <div className="product-description-box">
+                  <h3 className="product-description-title">Product Details</h3>
+                  <p className="product-description-text">{product.description}</p>
+                </div>
+              </div>
+
+              {/* Delivery & Seller Column */}
+              <div className="col-auto">
+                <DeliveryInfo delivery={product.delivery} />
+                <SellerInfo seller={product.seller} />
+              </div>
+            </div>
+          </div>
+
+          {/* Questions & Answers Section */}
+          <QnaSection product={product} />
+        </div>
+      </div>
+    </>
   );
 }

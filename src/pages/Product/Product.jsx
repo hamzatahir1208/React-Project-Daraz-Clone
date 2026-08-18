@@ -50,7 +50,7 @@ export default function Product() {
     <>
       <Navbar />
       <div className="product-detail-container">
-        <div className="container">
+        <div className="container ">
           {/* Breadcrumb */}
           <nav aria-label="breadcrumb" className="mb-3">
             <ol className="breadcrumb style-none" style={{ fontSize: '13px' }}>
