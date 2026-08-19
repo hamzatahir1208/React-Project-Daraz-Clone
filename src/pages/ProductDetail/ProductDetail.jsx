@@ -5,7 +5,7 @@ import ProductGallery from '../../components/ProductDetail/ProductGallery/Produc
 import DeliveryInfo from '../../components/ProductDetail/DeliveryInfo/DeliveryInfo';
 import SellerInfo from '../../components/ProductDetail/SellerInfo/SellerInfo';
 import QnaSection from '../../components/ProductDetail/QnaSection/QnaSection';
-import '../Product/Product.css';
+import './Product.css';
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -42,58 +42,73 @@ export default function ProductDetail() {
   }
 
   return (
-    <>
+    <div className="wrapper">
       <div className="cat-menu-dropdown px-6">
         <div className="dropdown-item">
-          <div className="dropdown-headding ">
-            <span className='nav-item'>
+          <div className="dropdown-headding nav-item dropdown">
+            <a className="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               Categories
-            </span>
+            </a>
           </div>
           <div className="dropdown-menu">
 
           </div>
         </div>
       </div>
+      <div className="px-6 breadcrumb-wrapper">
+        <nav aria-label="breadcrumb" className="breadcrumb-body">
+          <ol className="breadcrumb style-none">
+            <li className="breadcrumb-item">
+              <Link to="/" className="text-decoration-none text-secondary">Health & Beauty</Link>
+            </li>
+            <li className="breadcrumb-item active text-truncate" aria-current="page">
+              {product.title}
+            </li>
+          </ol>
+        </nav>
+      </div>
       <div className="product-detail-container">
         <div className="px-6">
-          {/* Breadcrumb */}
-          <nav aria-label="breadcrumb" className="mb-3">
-            <ol className="breadcrumb style-none" style={{ fontSize: '13px' }}>
-              <li className="breadcrumb-item">
-                <Link to="/" className="text-decoration-none text-secondary">Home</Link>
-              </li>
-              <li className="breadcrumb-item active text-truncate" style={{ maxWidth: '400px' }} aria-current="page">
-                {product.title}
-              </li>
-            </ol>
-          </nav>
-
           <div className="product-detail-card">
-            <div className="row g-4">
-              {/* Product Image Column */}
+            <div className="row g-0">
               <div className="col-auto">
                 <ProductGallery product={product} />
               </div>
 
-              {/* Product Info Column */}
-              <div className="col">
+              <div className="col product-info">
+
                 <h1 className="product-info-title">{product.title}</h1>
 
-                <div className="product-meta-row d-flex align-items-center flex-wrap gap-3">
-                  <div>
-                    <span className="product-rating-stars">★★★★★</span>
-                    <span>{product.rating} Rating</span>
-                    <span className="ms-1 text-muted">({product.ratingCount} Ratings)</span>
+                <div className="product-meta-row d-flex justify-content-between gap-3">
+                  {/* <div> */}
+
+                  <div className='my-auto'>
+                    <span className="product-rating-stars">
+                      <img src="/icons/star.png" alt="" className="star" />
+                      <img src="/icons/star.png" alt="" className="star" />
+                      <img src="/icons/star.png" alt="" className="star" />
+                      <img src="/icons/star.png" alt="" className="star" />
+                      <img src="/icons/star.png" alt="" className="star" />
+                    </span>
+                    <span>Ratings 5950</span>
+                    <span className='ms-1 text-muted'>|</span>
+                    <span className="ms-1"> 304 Answered Questions</span>
                   </div>
-                  <div>|</div>
+
                   <div>
-                    Brand: <span className="product-meta-link">{product.brand || 'No Brand'}</span>
+                    <div className="meta-icons">
+                      <span className='i-left'><i class="bi bi-share-fill"></i></span>
+                      <span><i class="bi bi-heart"></i></span>
+                    </div>
                   </div>
-                  <div>|</div>
-                  <div>
-                    Location: <span className="fw-medium text-dark">{product.location || 'Pakistan'}</span>
-                  </div>
+                </div>
+                <div className='product-meta-brand d-flex justify-content-start gap-1'>
+                  <p className='text-dull'> Brand: </p>
+                  <span className="ms-1">{product.brand || 'No Brand'}</span>
+                  <span className='ms-1 text-muted'>|</span>
+                  <span className="ms-1"> More Products from</span>
+                  <span className="ms-1">{product.brand || 'No Brand'}</span>
+
                 </div>
 
                 <div className="product-price-section">
@@ -104,18 +119,12 @@ export default function ProductDetail() {
                   </div>
                 </div>
 
-                <div className="d-flex align-items-center my-4">
-                  <button type="button" className="btn btn-buy-now">Buy Now</button>
+                <div className="add-buy-button">
+                  <button type="button" className="btn btn-add-buy">Buy Now</button>
                   <button type="button" className="btn btn-add-cart">Add to Cart</button>
-                </div>
-
-                <div className="product-description-box">
-                  <h3 className="product-description-title">Product Details</h3>
-                  <p className="product-description-text">{product.description}</p>
                 </div>
               </div>
 
-              {/* Delivery & Seller Column */}
               <div className="col-auto">
                 <DeliveryInfo delivery={product.delivery} />
                 <SellerInfo seller={product.seller} />
@@ -123,10 +132,10 @@ export default function ProductDetail() {
             </div>
           </div>
 
-          {/* Questions & Answers Section */}
           <QnaSection product={product} />
         </div>
       </div>
-    </>
+    </div>
+
   );
 }

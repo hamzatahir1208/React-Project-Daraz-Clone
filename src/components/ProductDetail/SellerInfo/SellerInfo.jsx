@@ -10,7 +10,7 @@ export default function SellerInfo({ seller }) {
           <h4 className="seller-name">{seller?.name || 'Daraz Store'}</h4>
         </div>
         <button type="button" className="btn-chat-seller">
-          💬 CHAT
+          <span className='btn-chat-seller-icon' ><i class="bi bi-wechat"></i></span>Chat Now
         </button>
       </div>
 
@@ -31,7 +31,7 @@ export default function SellerInfo({ seller }) {
 
       <div className="pdp-seller-info__footer">
         <a href="#visit-store" className="seller-store-link" onClick={(e) => e.preventDefault()}>
-          VISIT STORE
+          Go to Store
         </a>
       </div>
     </div>

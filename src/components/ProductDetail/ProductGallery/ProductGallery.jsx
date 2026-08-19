@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import './ProductGallery.css';
+
+const ZOOM_FACTOR = 3;
 
 export default function ProductGallery({ product }) {
   const images = (product?.images && product.images.length > 0)
@@ -8,11 +10,16 @@ export default function ProductGallery({ product }) {
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isZoomed, setIsZoomed] = useState(false);
-  const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
+  const [lensStyle, setLensStyle] = useState({});
+  const [zoomBgStyle, setZoomBgStyle] = useState({});
   const [sliderIndex, setSliderIndex] = useState(0);
+
+  const imgRef = useRef(null);
 
   const maxVisibleThumbnails = 5;
   const showArrows = images.length > maxVisibleThumbnails;
+
+  const activeImage = images[activeIndex] || images[0];
 
   const handleMouseEnter = () => {
     setIsZoomed(true);
@@ -20,16 +27,38 @@ export default function ProductGallery({ product }) {
 
   const handleMouseLeave = () => {
     setIsZoomed(false);
-    setZoomOrigin({ x: 50, y: 50 });
+    setLensStyle({});
+    setZoomBgStyle({});
   };
 
   const handleMouseMove = (e) => {
-    const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - left) / width) * 100;
-    const y = ((e.clientY - top) / height) * 100;
-    setZoomOrigin({
-      x: Math.max(0, Math.min(100, x)),
-      y: Math.max(0, Math.min(100, y))
+    const img = imgRef.current;
+    if (!img) return;
+
+    const rect = img.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const lensWidth = rect.width / ZOOM_FACTOR;
+    const lensHeight = rect.height / ZOOM_FACTOR;
+
+    let lensX = x - lensWidth / 2;
+    let lensY = y - lensHeight / 2;
+
+    lensX = Math.max(0, Math.min(lensX, rect.width - lensWidth));
+    lensY = Math.max(0, Math.min(lensY, rect.height - lensHeight));
+
+    setLensStyle({
+      width: `${lensWidth}px`,
+      height: `${lensHeight}px`,
+      left: `${lensX}px`,
+      top: `${lensY}px`,
+    });
+
+    setZoomBgStyle({
+      backgroundImage: `url(${activeImage})`,
+      backgroundSize: `${rect.width * ZOOM_FACTOR}px ${rect.height * ZOOM_FACTOR}px`,
+      backgroundPosition: `-${lensX * ZOOM_FACTOR}px -${lensY * ZOOM_FACTOR}px`,
     });
   };
 
@@ -41,15 +70,13 @@ export default function ProductGallery({ product }) {
     setSliderIndex((prev) => Math.min(images.length - maxVisibleThumbnails, prev + 1));
   };
 
-  const activeImage = images[activeIndex] || images[0];
-
   return (
     <div className="pdp-block__gallery">
       <div className="item-gallery" data-spm="gallery">
-        {/* Main Preview Container */}
         <div className="gallery-preview-panel">
           <div
             className="gallery-preview-panel__content"
+            ref={imgRef}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
             onMouseMove={handleMouseMove}
@@ -58,22 +85,16 @@ export default function ProductGallery({ product }) {
               className="pdp-mod-common-image gallery-preview-panel__image"
               src={activeImage}
               alt={product?.title || 'Product Image'}
-              style={
-                isZoomed
-                  ? {
-                      transform: 'scale(2.2)',
-                      transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`
-                    }
-                  : {
-                      transform: 'scale(1)',
-                      transformOrigin: 'center center'
-                    }
-              }
             />
+
+            {isZoomed && (
+              <div className="gallery-zoom-lens" style={lensStyle} />
+            )}
           </div>
         </div>
-
-        {/* Thumbnail Slider */}
+        {isZoomed && (
+          <div className="gallery-zoom-result" style={zoomBgStyle} />
+        )}
         <div className="next-slick next-slick-outer next-slick-horizontal item-gallery-slider">
           <div className="next-slick-inner next-slick-initialized">
             {showArrows && (
@@ -98,9 +119,8 @@ export default function ProductGallery({ product }) {
                 {images.map((imgUrl, index) => (
                   <div
                     key={index}
-                    className={`item-gallery__thumbnail ${
-                      index === activeIndex ? 'item-gallery__thumbnail_state_active' : ''
-                    }`}
+                    className={`item-gallery__thumbnail ${index === activeIndex ? 'item-gallery__thumbnail_state_active' : ''
+                      }`}
                     onClick={() => setActiveIndex(index)}
                     onMouseEnter={() => setActiveIndex(index)}
                   >
@@ -119,9 +139,8 @@ export default function ProductGallery({ product }) {
             {showArrows && (
               <button
                 type="button"
-                className={`next-slick-arrow next-slick-next ${
-                  sliderIndex >= images.length - maxVisibleThumbnails ? 'disabled' : ''
-                }`}
+                className={`next-slick-arrow next-slick-next ${sliderIndex >= images.length - maxVisibleThumbnails ? 'disabled' : ''
+                  }`}
                 onClick={handleNext}
                 disabled={sliderIndex >= images.length - maxVisibleThumbnails}
                 aria-label="Next thumbnails"

@@ -1,8 +1,11 @@
 .pdp-block__gallery {
+  padding: 7px 0 0 7px;
   width: 338px;
   display: inline-block;
   vertical-align: top;
   box-sizing: border-box;
+  z-index: 1000;
+
 }
 
 .item-gallery {
@@ -15,7 +18,7 @@
   width: 338px;
   height: 338px;
   position: relative;
-  border: 1px solid #eff0f5;
+  border: 1px solid #fff;
   background-color: #fff;
   border-radius: 2px;
   overflow: hidden;
@@ -23,8 +26,8 @@
 }
 
 .gallery-preview-panel__content {
-  width: 100%;
-  height: 100%;
+  width: 331px;
+  height: 330px;
   position: relative;
   overflow: hidden;
   cursor: crosshair;
@@ -146,4 +149,26 @@
 
 .next-slick-next {
   right: 0;
+}
+
+.gallery-preview-panel {
+  position: relative;
+  display: flex; 
+}
+
+.gallery-zoom-lens {
+  position: absolute;
+  background-color: rgba(128, 174, 174, 0.16);
+  pointer-events: none; 
+  z-index: 5;
+}
+
+.gallery-zoom-result {
+  position: absolute;
+  top: 0;
+  left: 343px;
+  width: 500px;
+  height: 400px;
+  border: 1px solid #ddd;
+  background-repeat: no-repeat;
 }

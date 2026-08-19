@@ -15,7 +15,7 @@
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
-  font-size: 16px ;
+  font-size: 16px;
   /* letter-spacing: 0.18px; */
   /* color-scheme: light dark;
   color: var(--text);
@@ -26,8 +26,9 @@
   -moz-osx-font-smoothing: grayscale; */
 
 }
-#root{
-  overflow-x: hidden;
+
+#root {
+  /* overflow-x: hidden; */
 }
 body {
   margin: 0;
