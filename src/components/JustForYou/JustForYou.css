@@ -24,8 +24,7 @@
 }
 
 .just-for-you-card:hover {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
-  /* transform: translateY(-2px); */
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.22);
 }
 
 .just-for-you-image-wrap {
@@ -127,11 +126,11 @@
   width: 387px;
   transition: all 0.2s ease-in-out;
 }
-
+/* 
 .just-for-you-load-more-btn:hover {
   background-color: #1a9cb8;
   color: #ffffff;
-}
+} */
 
 .card-hover {
   background: #fff;

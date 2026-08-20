@@ -3,7 +3,6 @@
   font-weight: 200;
   width: 100%;
   padding: 0;
-  /* margin-top: 40px; */
   background-color: #f4f4f6;
   font-family: "Noto Sans", sans-serif;
 }
@@ -17,14 +16,15 @@
   text-decoration: underline;
 }
 
-/* Part 1: .footer-first */
+/* footer-first */
 .footer-first {
   font-family: 'NotoSans-Regular';
   background-color: #f4f4f6;
   color: #fff;
   padding: 4px 0 25px;
 }
-.w-h-100{
+
+.w-h-100 {
   width: '100%';
   height: '100%';
 }
@@ -45,14 +45,13 @@
 
 .footer-first .footer-li {
   font-weight: 200;
-  /* line-height: 20px; */
   line-height: 1.42em !important;
   list-style: none;
   font-size: 12px;
 }
 
-.footer-first .footer-li > a,
-.footer-first .footer-li > span {
+.footer-first .footer-li>a,
+.footer-first .footer-li>span {
   color: #0f136d;
   font-size: 12px;
 }
@@ -91,7 +90,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  width: 300px; 
+  width: 300px;
   padding-top: 48px;
 }
 
@@ -110,11 +109,11 @@
 .footer-first .lzd-footer-app-downloads .icon-huawei-footer {
   height: 42px;
   width: 126px;
-      margin-top: 8px;
-    margin-left: 20px;
+  margin-top: 8px;
+  margin-left: 20px;
 }
 
-/* Part 2: .footer-second */
+/* footer-second */
 .footer-second {
   font-family: 'NotoSans-Regular';
   background-color: #ffffff;
@@ -150,13 +149,15 @@
 .lzd-footer-inner {
   overflow: hidden;
 }
-.footer-third{
+
+.footer-third {
   font-family: 'NotoSans-Regular';
   padding: 3.946% 0 2.6307%;
   color: #afa29c;
   font-weight: 400;
 }
-.w-256{
+
+.w-256 {
   width: 256px;
 }
 
@@ -178,7 +179,7 @@
   width: 256px;
 }
 
-/* Part 3: .footer-third (Homepage Extra Content: SEO text & Top categories) */
+/* footer-third */
 
 .footer-third .lzd-footer-third-new {
   font-size: 12px;
@@ -216,9 +217,9 @@
 
 .footer-third .lzd-footer-category-tag:hover {
   text-decoration: underline;
-} 
+}
 
-/* Part 4: .footer-fourth */
+/* footer-fourth */
 .footer-fourth {
   font-family: 'NotoSans-Regular';
   background-color: #ffffff;
@@ -228,7 +229,7 @@
 }
 
 .footer-fourth .lzd-footer-title {
-  
+
   color: #2a2a2a;
   font-size: 16px;
   font-weight: 300;
@@ -288,4 +289,49 @@
   line-height: 30px;
   text-align: right;
   margin-bottom: 25px;
+}
+
+/* footer button  */
+.im-app.im-app-mod {
+  width: 160px;
+  height: 40px;
+  border-radius: 2px 2px 0 0;
+  box-shadow: 0 2px 4px;
+  color: #003e52;
+  cursor: pointer;
+}
+
+.im-app {
+  font-family: "Roboto", sans-serif;
+  background: #fff;
+  border: none;
+  border-radius: 2px 2px 0 0;
+  position: fixed;
+  bottom: 0;
+  right: 50px;
+  z-index: 1000000;
+  transform-origin: right bottom;
+}
+.im-app-btn{
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: transparent;
+  height: 100%;
+  cursor: pointer;
+  width: 160px;
+}
+
+.im-app-btn .button-mod-box {
+  display: flex;
+  align-items: center;
+  min-width: 135px;
+}
+
+.im-app-btn .im-app-title {
+  margin-left: 8px;
+  display: inline-block;
+  font-size: 18px;
+  color: #044254;
 }

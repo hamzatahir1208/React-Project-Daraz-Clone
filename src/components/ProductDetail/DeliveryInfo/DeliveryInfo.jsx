@@ -2,16 +2,8 @@ import React, { useState } from 'react';
 import './DeliveryInfo.css';
 
 export default function DeliveryInfo({ delivery }) {
-  const [showLocationModal, setShowLocationModal] = useState(false);
-  const [currentLocation, setCurrentLocation] = useState(
-    delivery?.location || 'Sindh, Karachi - Gulshan-e-Iqbal, Block 15'
-  );
-  const [selectedCity, setSelectedCity] = useState(delivery?.city || 'Karachi');
-
-  const handleSaveLocation = (e) => {
-    e.preventDefault();
-    setShowLocationModal(false);
-  };
+  const [currentLocation, setCurrentLocation] = useState( delivery?.location || '' );
+  const [selectedCity, setSelectedCity] = useState(delivery?.city || '');
 
   return (
     <div className="pdp-delivery-option">
@@ -30,7 +22,6 @@ export default function DeliveryInfo({ delivery }) {
           <button
             type="button"
             className="location__link-change"
-            onClick={() => setShowLocationModal(true)}
           >
             CHANGE
           </button>
@@ -110,41 +101,6 @@ export default function DeliveryInfo({ delivery }) {
           </div>
         </div>
       </div>
-
-      {showLocationModal && (
-        <div className="location-modal-backdrop" onClick={() => setShowLocationModal(false)}>
-          <div className="location-modal-content" onClick={(e) => e.stopPropagation()}>
-            <div className="location-modal-header">
-              <h3>Select Delivery Location</h3>
-              <button type="button" className="close-btn" onClick={() => setShowLocationModal(false)}>×</button>
-            </div>
-            <form onSubmit={handleSaveLocation} className="location-modal-form">
-              <label style={{ fontSize: '13px', fontWeight: 500 }}>City</label>
-              <select value={selectedCity} onChange={(e) => setSelectedCity(e.target.value)} className="location-select">
-                <option value="Karachi">Karachi</option>
-                <option value="Lahore">Lahore</option>
-                <option value="Islamabad">Islamabad</option>
-                <option value="Rawalpindi">Rawalpindi</option>
-                <option value="Faisalabad">Faisalabad</option>
-                <option value="Peshawar">Peshawar</option>
-              </select>
-
-              <label style={{ fontSize: '13px', fontWeight: 500, marginTop: '12px' }}>Full Address / Area</label>
-              <input
-                type="text"
-                className="location-input"
-                value={currentLocation}
-                onChange={(e) => setCurrentLocation(e.target.value)}
-                required
-              />
-
-              <div className="location-modal-footer">
-                <button type="submit" className="btn-save-location">SAVE LOCATION</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

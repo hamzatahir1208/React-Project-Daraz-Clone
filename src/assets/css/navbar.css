@@ -9,16 +9,11 @@
   font-family: "Roboto", sans-serif;
 }
 
-/* ---------------- Topbar ---------------- */
+/*Topbar */
 
 .dz-topbar {
   background-color: var(--dz-orange-dark);
   opacity: 1;
-  /* overflow: hidden; */
-  /* transition: */
-  /* max-height 2s ease, */
-  /* opacity 2s ease, */
-  /* padding 2s ease; */
   line-height: 1.14em;
 }
 
@@ -53,11 +48,10 @@
 }
 
 .dz-topbar__links a:hover {
-  color: #fff;
-  text-decoration: underline;
+  color: var(--dz-orange-soft);
 }
 
-/* ---------------- Main navbar ---------------- */
+/*Main navbar */
 
 .dz-navbar {
   background-color: var(--dz-orange);
@@ -103,7 +97,6 @@
   box-sizing: border-box;
   border: none;
   border-radius: 2px;
-  /* padding: 0; */
 }
 
 .dz-navbar__search input::placeholder {
@@ -121,16 +114,10 @@
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
-
-  /* display: block;
-    text-decoration: none; */
   width: 45px !important;
   height: 45px !important;
-  /* text-indent: -9999px; */
   border: none;
-  /* border-radius: 0 2px 2px 0; */
   outline: none;
-  /* background-size: 22px; */
   box-shadow: none;
 }
 
@@ -140,7 +127,6 @@
 
 .homepage-only-height {
   background-color: var(--dz-orange);
-  /* display: inline-block; */
   height: 18px !important;
   transition: all 0.3s ease;
 }

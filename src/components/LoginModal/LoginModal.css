@@ -177,18 +177,13 @@
 
 .login-password-toggle {
   position: absolute;
-  right: 16px;
+  right: 19px;
   top: 50%;
   transform: translateY(-50%);
   background: transparent;
   border: none;
   cursor: pointer;
   padding: 0;
-}
-
-.login-password-toggle svg {
-  color: #9e9e9e !important;
-  stroke-width: 0.1px;
 }
 
 .login-forgot-wrap {
@@ -282,7 +277,6 @@
   font-weight: 400;
   color: #858b9c;
   cursor: pointer;
-  /* margin-right: -2px; */
   padding: 0px;
   transition: opacity 0.15s ease;
 }

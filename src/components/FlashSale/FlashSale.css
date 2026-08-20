@@ -3,6 +3,9 @@
 .flash-sale-section {
   padding-top: 24px;
 }
+.flash-sale-header{
+  padding-bottom: 1px;
+}
 
 .flash-sale-title {
   font-family: "NotoSans-Regular";
@@ -46,22 +49,20 @@
   display: inline-block;
   transition: all 0.2s ease-in-out;
 }
-
+/* 
 .flash-sale-shop-all-btn:hover {
   background-color: #f57224;
   color: #ffffff;
-}
+} */
 
 .flash-sale-card {
   height: 290px;
-  /* padding: 0 6px; */
   position: relative;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .flash-sale-card:hover {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  /* transform: translateY(-2px); */
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.22);
 }
 
 .flash-sale-image-wrap {

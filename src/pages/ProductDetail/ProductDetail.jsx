@@ -5,12 +5,44 @@ import ProductGallery from '../../components/ProductDetail/ProductGallery/Produc
 import DeliveryInfo from '../../components/ProductDetail/DeliveryInfo/DeliveryInfo';
 import SellerInfo from '../../components/ProductDetail/SellerInfo/SellerInfo';
 import QnaSection from '../../components/ProductDetail/QnaSection/QnaSection';
+import Dropdown from '../../components/Dropdown/Dropdown';
+import Details from '../../components/ProductDetail/Details/Details';
+import Reviews from '../../components/ProductDetail/Reviews/Reviews';
 import './Product.css';
 
 export default function ProductDetail() {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [quantity, setQuantity] = useState(1);
+  const [selectedSku, setSelectedSku] = useState(0);
+
+
+  const increaseQuantity = () => {
+    setQuantity((prev) => Math.min(prev + 1, 10));
+  };
+
+  const decreaseQuantity = () => {
+    setQuantity((prev) => Math.max(prev - 1, 1));
+  };
+
+  const handleInputChange = (e) => {
+    const value = e.target.value;
+    if (value === "") {
+      setQuantity("");
+      return;
+    }
+    const number = Number(value);
+    if (!isNaN(number)) {
+      setQuantity(Math.min(Math.max(number, 1), 10));
+    }
+  };
+
+  const handleInputBlur = () => {
+    if (quantity === "" || quantity < 1) {
+      setQuantity(1);
+    }
+  };
 
   useEffect(() => {
     setLoading(true);
@@ -43,17 +75,8 @@ export default function ProductDetail() {
 
   return (
     <div className="wrapper">
-      <div className="cat-menu-dropdown px-6">
-        <div className="dropdown-item">
-          <div className="dropdown-headding nav-item dropdown">
-            <a className="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              Categories
-            </a>
-          </div>
-          <div className="dropdown-menu">
-
-          </div>
-        </div>
+      <div className="cat-menu-dropdown px-6 sticky">
+        <Dropdown/>
       </div>
       <div className="px-6 breadcrumb-wrapper">
         <nav aria-label="breadcrumb" className="breadcrumb-body">
@@ -80,7 +103,6 @@ export default function ProductDetail() {
                 <h1 className="product-info-title">{product.title}</h1>
 
                 <div className="product-meta-row d-flex justify-content-between gap-3">
-                  {/* <div> */}
 
                   <div className='my-auto'>
                     <span className="product-rating-stars">
@@ -119,6 +141,65 @@ export default function ProductDetail() {
                   </div>
                 </div>
 
+                <div className="product-sku">
+                  <h6 className="sku-title">Sku</h6>
+
+                  <div className='sku-hug'>
+                    {product.variations.map((option, index) => {
+                      const isSelected = selectedSku === index;
+
+                      return (
+                        <div className="sku-option-group" key={index}>
+                          <div className="sku-option-header">
+                            <span className="sku-option-name">
+                              {/* {option.name} */}
+                            </span>
+                          </div>
+                          <div className="sku-options">
+                            <button
+                              type="button"
+                              className={`sku-option ${isSelected ? "sku-option-selected" : ""
+                                }`}
+                              onClick={() => setSelectedSku(index)}
+                            >
+                              <img
+                                src={option.image}
+                                alt={option.name}
+                                className="sku-option-image"
+                              />
+
+                              {isSelected && (
+                                <span className="sku-selected-check"></span>
+                              )}
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="product-quantity">
+                  <h6 className="quantity-title">Quantity</h6>
+
+                  <div className="quantity-selector">
+                    <button type="button" className="quantity-btn quantity-decrease"
+                      onClick={decreaseQuantity} disabled={quantity <= 1}  >
+                      −
+                    </button>
+
+                    <input type="number" className="quantity-input" value={quantity}
+                      min="1" max="10" onChange={handleInputChange} onBlur={handleInputBlur}
+                    />
+
+                    <button type="button" className="quantity-btn quantity-increase"
+                      onClick={increaseQuantity} disabled={quantity >= 10}
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
                 <div className="add-buy-button">
                   <button type="button" className="btn btn-add-buy">Buy Now</button>
                   <button type="button" className="btn btn-add-cart">Add to Cart</button>
@@ -132,6 +213,8 @@ export default function ProductDetail() {
             </div>
           </div>
 
+          <Details product ={product}/>
+          <Reviews product={product} />
           <QnaSection product={product} />
         </div>
       </div>

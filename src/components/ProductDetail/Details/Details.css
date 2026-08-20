@@ -1,0 +1,90 @@
+.product-details-card {
+    font-family: 'Roboto';
+    background: #ffffff;
+    width: 988px;
+    margin-top: 12px;
+    box-sizing: border-box;
+}
+
+.pd-header {
+    background: #f8f8f8;
+    padding: 18px 24px;
+    border-bottom: 1px solid #eee;
+}
+
+.pd-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a2e;
+}
+
+.pd-body {
+    padding: 0 24px;
+}
+
+.pd-bullet-list {
+    list-style: disc;
+    margin: 0;
+    padding: 18px 0 18px 20px;
+    font-size: 14px;
+    color: #1a1a2e;
+}
+
+.pd-bullet-list li {
+    margin-bottom: 4px;
+}
+
+.pd-divider {
+    height: 1px;
+    background: #eee;
+    margin: 0 -24px;
+}
+
+.pd-name {
+    font-size: 14px;
+    color: #1a1a2e;
+    margin: 0;
+    padding: 18px 0;
+}
+
+.pd-spec-section {
+    padding: 0 24px 24px;
+}
+
+.pd-spec-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin: 22px 0 18px;
+}
+
+.pd-spec-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.pd-spec-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 40px;
+}
+
+.pd-spec-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.pd-spec-label {
+    font-size: 13px;
+    color: #9a9a9a;
+}
+
+.pd-spec-value {
+    font-size: 14px;
+    color: #1a1a2e;
+    word-break: break-word;
+}
