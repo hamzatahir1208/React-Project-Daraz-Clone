@@ -1,7 +1,7 @@
 .custom-nav-category-container {
     position: relative;
     width: 200px;
-    font-family: 'Roboto';
+    font-family: "Roboto-Medium", sans-serif;
     user-select: none;
 }
 
@@ -30,7 +30,7 @@
 .custom-menu-dropdown {
     color: #757575;
     cursor: pointer;
-    font-family: 'Roboto';
+    font-family: 'Roboto-Regular';
     font-size: 13px;
     line-height: 27px;
     font-weight: 400;

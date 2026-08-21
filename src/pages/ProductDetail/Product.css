@@ -12,15 +12,8 @@
   background-color: #fff;
 }
 
-/* category dropdown  */
-.cat-menu-dropdown {
-  height: 40px;
-  z-index: 220;
-}
-/* end  */
-
 .breadcrumb-wrapper {
-  font-family: "Roboto", sans-serif;
+  font-family: "Roboto-Regular", sans-serif;
   height: 48.8px;
   background-color: #eff0f5;
   border-bottom: 1px solid #eff0f5;
@@ -353,7 +346,7 @@
 }
 
 .sku-option {
-  position: relative;
+  position: static;
   width: 33px;
   height: 33px;
   padding: 2px;

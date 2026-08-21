@@ -5,7 +5,6 @@ import ProductGallery from '../../components/ProductDetail/ProductGallery/Produc
 import DeliveryInfo from '../../components/ProductDetail/DeliveryInfo/DeliveryInfo';
 import SellerInfo from '../../components/ProductDetail/SellerInfo/SellerInfo';
 import QnaSection from '../../components/ProductDetail/QnaSection/QnaSection';
-import Dropdown from '../../components/Dropdown/Dropdown';
 import Details from '../../components/ProductDetail/Details/Details';
 import Reviews from '../../components/ProductDetail/Reviews/Reviews';
 import './Product.css';
@@ -75,9 +74,7 @@ export default function ProductDetail() {
 
   return (
     <div className="wrapper">
-      <div className="cat-menu-dropdown px-6 sticky">
-        <Dropdown/>
-      </div>
+
       <div className="px-6 breadcrumb-wrapper">
         <nav aria-label="breadcrumb" className="breadcrumb-body">
           <ol className="breadcrumb style-none">

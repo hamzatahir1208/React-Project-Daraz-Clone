@@ -16,19 +16,10 @@
   --mono: ui-monospace, Consolas, monospace;
 
   font-size: 16px;
-  /* letter-spacing: 0.18px; */
-  /* color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale; */
-
 }
 
 #root {
-  /* overflow-x: hidden; */
+  /* line-height: 1.2; */
 }
 body {
   margin: 0;

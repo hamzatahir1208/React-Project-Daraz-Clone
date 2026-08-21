@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import LoginModal from "../LoginModal/LoginModal";
 import "../../assets/css/navbar.css";
 import logo from "../../assets/logo.png";
+import Dropdown from "../Dropdown/Dropdown";
 
 export default function Navbar({ isHomePage = true }) {
     const [isScrolled, setIsScrolled] = useState(false);
@@ -125,13 +126,13 @@ export default function Navbar({ isHomePage = true }) {
                                     </div>
                                 </form>
                                 {!isHomePage && (
-                                <div class="hotBorder--3N6k">
-                                    <a class="hotItem--10sm" href="#">watch for boys</a>
-                                    <a class="hotItem--10sm" href="#">makeup</a>
-                                    <a class="hotItem--10sm" href="#">kashmiri bangles</a>
-                                    <a class="hotItem--10sm" href="#">bags for girls</a>
-                                    <a class="hotItem--10sm" href="">airpods</a>
-                                </div>
+                                    <div class="hotBorder--3N6k">
+                                        <a class="hotItem--10sm" href="#">watch for boys</a>
+                                        <a class="hotItem--10sm" href="#">makeup</a>
+                                        <a class="hotItem--10sm" href="#">kashmiri bangles</a>
+                                        <a class="hotItem--10sm" href="#">bags for girls</a>
+                                        <a class="hotItem--10sm" href="">airpods</a>
+                                    </div>
                                 )}
                             </div>
                             {/* Cart + mobile toggle */}
@@ -161,6 +162,7 @@ export default function Navbar({ isHomePage = true }) {
                             </div>
                         </div>
 
+
                         {mobileMenuOpen && (
                             <ul className="dz-navbar_mobileLinks text-decoration-none d-lg-none list-unstyled d-flex flex-column gap-2 pt-2 pb-3 mb-0 border-top border-white border-opacity-25">
                                 <li>
@@ -187,7 +189,14 @@ export default function Navbar({ isHomePage = true }) {
 
                 </nav>
                 <div id="homePageOnlyHeight" className={`homepage-only-height ${isHomeScrolled ? "dz-topbar--hidden" : ""}`} ></div>
+                {!isHomePage && (
+
+                    <div className="cat-menu-dropdown px-6 sticky">
+                        <Dropdown />
+                    </div>
+                )}
             </header>
+
 
             {/* Login Modal */}
             <LoginModal

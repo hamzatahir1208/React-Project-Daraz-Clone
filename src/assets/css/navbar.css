@@ -6,9 +6,18 @@
 
 .dz-header {
   width: 100%;
-  font-family: "Roboto", sans-serif;
+  font-family: "Roboto-Regular", sans-serif;
 }
-
+.cat-menu-dropdown {
+  height: 40px;
+  z-index: 220;
+}
+.sticky {
+  position: sticky;
+  top: 80px;
+  z-index: 1020;
+  background-color: #fff;
+}
 /*Topbar */
 
 .dz-topbar {

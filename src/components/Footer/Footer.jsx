@@ -1,8 +1,7 @@
 import React from 'react';
 import './Footer.css';
 import verifiedBy from '../../assets/verified-by.png';
-import {CUSTOMER_CARE_LINKS, DARAZ_LINKS, PAYMENT_METHODS, INTERNATIONAL_VENTURES, SOCIAL_LINKS, APP_STORE_LINKS, 
-    SEO_SECTIONS,CATEGORY_GROUPS_LEFT, CATEGORY_GROUPS_RIGHT } from '../../data/footer';
+import { getFooterData } from '../../services/footerService';
 
 function CategoryLinkList({ group, marginClass = 'lzd-footer-categoty-margin' }) {
   const lastId = group.links[group.links.length - 1]?.id;
@@ -79,7 +78,8 @@ function SeoSection({ section }) {
   return null;
 }
 
-export default function Footer({ isHomePage = true }) {
+export default function Footer({ isHomePage = false }) {
+  const { customerCareLinks, darazLinks, paymentMethods, internationalVentures, socialLinks, appStoreLinks, seoSections, categoryGroupsLeft, categoryGroupsRight }= getFooterData();
   return (
     <footer className="new-desktop-footer daraz-pc-theme-style">
       {/* 1 */}
@@ -89,7 +89,7 @@ export default function Footer({ isHomePage = true }) {
             <div className="col-3">
               <h3 className="footer-title">Customer Care</h3>
               <ul className="footer-list">
-                {CUSTOMER_CARE_LINKS.map((link) => (
+                {customerCareLinks.map((link) => (
                   <li key={link.id} className="footer-li">
                     <a href={link.href}>{link.title}</a>
                   </li>
@@ -100,7 +100,7 @@ export default function Footer({ isHomePage = true }) {
             <div className="col-3">
               <h3 className="footer-title">Daraz</h3>
               <ul className="footer-list">
-                {DARAZ_LINKS.map((item) => (
+                {darazLinks.map((item) => (
                   <li key={item.id} className="footer-li">
                     {item.isText ? (
                       <span>{item.title}</span>
@@ -126,7 +126,7 @@ export default function Footer({ isHomePage = true }) {
                   <div className="text">Download App</div>
                 </div>
                 <div className="store-links">
-                  {APP_STORE_LINKS.map((store) => (
+                  {appStoreLinks.map((store) => (
                     <a
                       key={store.id}
                       className={store.className}
@@ -154,7 +154,7 @@ export default function Footer({ isHomePage = true }) {
             <div className="col-4">
               <h3 className="lzd-footer-h3">Payment Methods</h3>
               <div className="payment-card-list">
-                {PAYMENT_METHODS.map((pm) => (
+                {paymentMethods.map((pm) => (
                   <span key={pm.id} className="lzd-icon-payment-daraz">
                     <img src={pm.src} alt={pm.alt} />
                   </span>
@@ -178,7 +178,7 @@ export default function Footer({ isHomePage = true }) {
             <div className="row g-0">
               {/* LEFT – SEO content */}
               <div className="col-lg-6 lzd-footer-left">
-                {SEO_SECTIONS.map((section) => (
+                {seoSections.map((section) => (
                   <SeoSection key={section.id} section={section} />
                 ))}
               </div>
@@ -187,7 +187,7 @@ export default function Footer({ isHomePage = true }) {
               <div className="col-lg-3">
                 <div className="lzd-footer-top-category lzd-footer-category-left">
                   <h3 className="lzd-footer-title">Top Categories &amp; Brands</h3>
-                  {CATEGORY_GROUPS_LEFT.map((group) => (
+                  {categoryGroupsLeft.map((group) => (
                     <CategoryLinkList key={group.id} group={group} />
                   ))}
                   <div className="lzd-footer-categoty-border" />
@@ -196,7 +196,7 @@ export default function Footer({ isHomePage = true }) {
 
               <div className="col-lg-3">
                 <div className="lzd-footer-top-category lzd-footer-category-right">
-                  {CATEGORY_GROUPS_RIGHT.map((group) => (
+                  {categoryGroupsRight.map((group) => (
                     <CategoryLinkList
                       key={group.id}
                       group={group}
@@ -217,7 +217,7 @@ export default function Footer({ isHomePage = true }) {
             <div className="col-6">
               <h3 className="lzd-footer-title">Daraz International</h3>
               <div className="lzd-footer-venture-list">
-                {INTERNATIONAL_VENTURES.map((country) => (
+                {internationalVentures.map((country) => (
                   <a
                     key={country.id}
                     href={country.href}
@@ -237,7 +237,7 @@ export default function Footer({ isHomePage = true }) {
             <div className="col-3">
               <h3 className="lzd-footer-title">Follow Us</h3>
               <div className="lzd-follow-us-icon-list">
-                {SOCIAL_LINKS.map((social) => (
+                {socialLinks.map((social) => (
                   <a
                     key={social.id}
                     href={social.href}
