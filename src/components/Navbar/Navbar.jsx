@@ -1,11 +1,11 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import LoginModal from "../LoginModal/LoginModal";
 import "../../assets/css/navbar.css";
 import logo from "../../assets/logo.png";
 import Dropdown from "../Dropdown/Dropdown";
 
-export default function Navbar({ isHomePage = true }) {
+export default function Navbar({ isHomePage = false }) {
     const [isScrolled, setIsScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
@@ -126,12 +126,12 @@ export default function Navbar({ isHomePage = true }) {
                                     </div>
                                 </form>
                                 {!isHomePage && (
-                                    <div class="hotBorder--3N6k">
-                                        <a class="hotItem--10sm" href="#">watch for boys</a>
-                                        <a class="hotItem--10sm" href="#">makeup</a>
-                                        <a class="hotItem--10sm" href="#">kashmiri bangles</a>
-                                        <a class="hotItem--10sm" href="#">bags for girls</a>
-                                        <a class="hotItem--10sm" href="">airpods</a>
+                                    <div className="hotBorder--3N6k">
+                                        <a className="hotItem--10sm" href="#">watch for boys</a>
+                                        <a className="hotItem--10sm" href="#">makeup</a>
+                                        <a className="hotItem--10sm" href="#">kashmiri bangles</a>
+                                        <a className="hotItem--10sm" href="#">bags for girls</a>
+                                        <a className="hotItem--10sm" href="">airpods</a>
                                     </div>
                                 )}
                             </div>

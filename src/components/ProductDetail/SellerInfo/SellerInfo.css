@@ -29,6 +29,7 @@
 }
 
 .btn-chat-seller {
+  font-family: 'Roboto-Medium', 'sans-serif';
   border: none;
   background: transparent;
   color: #136cff;
@@ -81,12 +82,21 @@
 }
 
 .seller-store-link {
+  font-family: 'Roboto-Medium', 'sans-serif';
   color: #136cff;
-  font-size: 14px;
-  font-weight: 400;
+  font-size: 13px;
+  font-weight: 500;
   text-decoration: none;
+  text-transform: uppercase;
 }
 
 .seller-store-link:hover {
   text-decoration: underline;
+}
+
+.seller-icon{
+  float: left;
+  width: 16px;
+  height: 16px;
+  margin-top: 0;
 }

@@ -7,23 +7,40 @@ const Stars = ({ rating, className = '' }) => (
     ))}
   </span>
 );
+const MAX_RATING = 5;
 
 const Reviews = ({ product }) => {
   if (!product) return null;
 
   const { name, reviews = [] } = product;
+
+  let totalRating = 0;
+  const ratingCounts = Array(MAX_RATING + 1).fill(0);
+
+  for (const review of reviews) {
+    const rating = review.rating || 0;
+
+    totalRating += rating;
+
+    if (rating >= 1 && rating <= MAX_RATING) {
+      ratingCounts[rating]++;
+    }
+  }
+
   const totalRatings = reviews.length;
-  const avgRating = totalRatings
-    ? reviews.reduce((sum, r) => sum + (r.rating || 0), 0) / totalRatings
-    : 0;
+  const avgRating = totalRatings ? totalRating / totalRatings : 0;
   const roundedAvg = Math.round(avgRating);
 
-  const breakdown = [5, 4, 3, 2, 1].map((star) => ({
-    star,
-    count: reviews.filter((r) => r.rating === star).length,
-  }));
-  const maxCount = Math.max(...breakdown.map((b) => b.count), 1);
+  const breakdown = [];
 
+  for (let star = MAX_RATING; star >= 1; star--) {
+    breakdown.push({
+      star,
+      count: ratingCounts[star],
+    });
+  }
+
+  const maxCount = Math.max(...breakdown.map((item) => item.count), 1);
   return (
     <div className="reviews-card">
       <div className="rv-header">

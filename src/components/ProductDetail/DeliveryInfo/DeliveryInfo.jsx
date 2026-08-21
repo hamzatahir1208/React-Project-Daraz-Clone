@@ -5,7 +5,6 @@ export default function DeliveryInfo({ delivery }) {
   return (
     <div className="delivery-card">
 
-      {/* Delivery Options header */}
       <div className="section-header section-padding">
         <span className="section-title">Delivery Options</span>
         <i className="info-icon">
@@ -15,7 +14,6 @@ export default function DeliveryInfo({ delivery }) {
         </i>
       </div>
 
-      {/* Location row */}
       <div className="location-row section-padding">
         <i className="location-icon">
           <svg viewBox="0 0 1024 1024" aria-hidden="true">
@@ -33,7 +31,6 @@ export default function DeliveryInfo({ delivery }) {
         </div>
       </div>
 
-      {/* Standard Delivery / Collection / COD */}
       <div className="delivery-options section-padding">
 
         <div className="delivery-row ">
@@ -77,7 +74,6 @@ export default function DeliveryInfo({ delivery }) {
 
       </div>
 
-      {/* Return & Warranty header */}
       <div className="section-header warranty-block section-padding">
         <span className="section-title">Return & Warranty</span>
         <i className="info-icon">
@@ -95,7 +91,6 @@ export default function DeliveryInfo({ delivery }) {
         </i>
         <div className="warranty-text">
           <div className="warranty-title">{delivery?.returnPolicy}</div>
-          {/* <div className="warranty-subtitle">Change of mind is not applicable</div> */}
         </div>
       </div>
 
@@ -110,7 +105,6 @@ export default function DeliveryInfo({ delivery }) {
         </div>
       </div>
 
-      {/* App download promo */}
       <div className="module ">
           <div className="guideApp">
             <div className='d-flex'>

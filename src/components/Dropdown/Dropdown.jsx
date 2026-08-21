@@ -22,7 +22,7 @@ const Dropdown = () => {
   const [activeCategory, setActiveCategory] = useState(null);
 
   return (
-    <div 
+    <div
       className="custom-nav-category-container"
       onMouseEnter={() => setIsOpen(true)}
       onMouseLeave={() => {
@@ -41,13 +41,15 @@ const Dropdown = () => {
             {/* Level 1 */}
             <ul className="root-list">
               {categoriesData.map((cat) => (
-                <li 
-                  key={cat.id} 
+                <li
+                  key={cat.id}
                   className={`root-item ${activeCategory?.id === cat.id ? 'active' : ''}`}
                   onMouseEnter={() => setActiveCategory(cat)}
                 >
                   <a href="#">{cat.name}</a>
-                  <span className="arrow"><i className="bi bi-chevron-right"></i></span>
+                  {activeCategory?.id === cat.id && (
+                    <span className="arrow"><i className="bi bi-chevron-right"></i></span>
+                  )}
                 </li>
               ))}
             </ul>

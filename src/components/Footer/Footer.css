@@ -4,7 +4,8 @@
   width: 100%;
   padding: 0;
   background-color: #f4f4f6;
-  font-family: "Noto Sans", sans-serif;
+  font-family: "Roboto", sans-serif;
+  /* font-family: "NotoSans-Regular", sans-serif; */
 }
 
 .new-desktop-footer a {
@@ -18,15 +19,15 @@
 
 /* footer-first */
 .footer-first {
-  font-family: 'NotoSans-Regular';
+  /* font-family: 'NotoSans-Regular'; */
   background-color: #f4f4f6;
   color: #fff;
   padding: 4px 0 25px;
 }
 
 .w-h-100 {
-  width: '100%';
-  height: '100%';
+  width: 100%;
+  height: 100%;
 }
 
 .footer-first .footer-title {
@@ -115,11 +116,11 @@
 
 /* footer-second */
 .footer-second {
-  font-family: 'NotoSans-Regular';
+  /* font-family: 'NotoSans-Regular'; */
   background-color: #ffffff;
-  padding: 20px 0 25px;
-  border-top: 1px solid #e8e8e8;
-  border-bottom: 1px solid #e8e8e8;
+  padding: 24px 0 25px;
+  /* border-top: 1px solid #e8e8e8; */
+  /* border-bottom: 1px solid #e8e8e8; */
 }
 
 .footer-second .lzd-footer-h3 {
@@ -151,7 +152,7 @@
 }
 
 .footer-third {
-  font-family: 'NotoSans-Regular';
+  /* font-family: 'NotoSans-Regular'; */
   padding: 3.946% 0 2.6307%;
   color: #afa29c;
   font-weight: 400;
@@ -180,14 +181,16 @@
 }
 
 /* footer-third */
+.footer-third {
+  line-height: 1.15 !important;
 
+}
 .footer-third .lzd-footer-third-new {
   font-size: 12px;
-  line-height: 18px;
   color: #888888;
   margin-bottom: 16px;
   font-weight: 200;
-  line-height: 1.17em;
+  /* line-height: 1.17em; */
 
 }
 
@@ -221,11 +224,11 @@
 
 /* footer-fourth */
 .footer-fourth {
-  font-family: 'NotoSans-Regular';
+  /* font-family: 'NotoSans-Regular'; */
   background-color: #ffffff;
   color: #606060;
   padding: 40px 0;
-  border-top: 1px solid #e8e8e8;
+  /* border-top: 1px solid #e8e8e8; */
 }
 
 .footer-fourth .lzd-footer-title {
@@ -234,7 +237,7 @@
   font-size: 16px;
   font-weight: 300;
   line-height: 20px;
-  margin: 5px 10px 4.5px 0px;
+  margin: 5px 10px 5px 0px;
 }
 
 .footer-fourth .lzd-footer-venture-list {
@@ -257,7 +260,7 @@
 }
 
 .footer-fourth .lzd-footer-venture-list .lzd-footer-country-text {
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   font-weight: 400;
   font-size: 14px;
   color: #888;

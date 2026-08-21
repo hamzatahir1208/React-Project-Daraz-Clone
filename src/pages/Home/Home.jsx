@@ -1,4 +1,3 @@
-import React from 'react';
 import HeroSwiper from '../../components/Swiper/HeroSwiper';
 import FlashSale from '../../components/FlashSale/FlashSale';
 import Categories from '../../components/Categories/Categories';
@@ -15,16 +14,13 @@ function Home() {
         <div className='view'>
           <div id="recyclerview" className="rax-scrollview rax-scrollview-vertical">
             <div className="rax-scrollview-webcontainer home-content">
-              {/* Hero Section Container  */}
               <div className="hero-section">
                 <div className="container p-0">
                   <div className="d-flex flex-row align-items-center">
-                    {/* Left Banner Swiper */}
                     <HeroSwiper />
 
-                    {/* Right Download Module */}
                     <div className="pc-download-module">
-                      {/* Part 1: Header */}
+                      {/* Header */}
                       <div className="module-header">
                         <div className="logo">
                           <img src={heroLogo} alt="Daraz App Logo" />
@@ -35,13 +31,11 @@ function Home() {
                       {/* Content */}
                       <div className="module-content">
                         <div className="score">
-                          {/* <div className="star"> */}
                             <img
                               src={starIcon}
                               alt="star"
                               className='score-img'
                             />
-                          {/* </div> */}
                           <span className="rated-txt">4.8 Rated</span>
                         </div>
                         <div className="enjoy-tips-wrap">
@@ -69,7 +63,6 @@ function Home() {
                         </div>
                       </div>
 
-                      {/* QR Code & Store Download Buttons */}
                       <div className="module-qr">
                         <div className="qr-content">
                           <div className="qr-code-image">
@@ -103,7 +96,6 @@ function Home() {
                 </a>
               </div>
 
-              {/* Subsequent Homepage Modules */}
               <FlashSale />
               <Categories />
               <JustForYou />

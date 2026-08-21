@@ -1,26 +1,26 @@
 @font-face {
-    font-family: 'Roboto';
-    font-style: normal;
-    font-weight: 300;
-    font-stretch: 100%;
-    font-display: swap;
-    src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3GUBGEe.woff2) format('woff2');
-    unicode-range: U +0460 -052F, U +1C80 -1C8A, U +20B4, U +2DE0 -2DFF, U + A640-A69F, U + FE2E-FE2F;
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3GUBGEe.woff2) format('woff2');
+  unicode-range: U +0460 -052F, U +1C80 -1C8A, U +20B4, U +2DE0 -2DFF, U + A640-A69F, U + FE2E-FE2F;
 }
+
 .delivery-card {
   width: 330px;
   background: #fafafa;
-  /* padding: 20px 16px; */
   border-radius: 2px;
   box-sizing: border-box;
   font-family: "Roboto", sans-serif;
-  /* word-spacing: 0.5px; */
 }
-.section-padding{
+
+.section-padding {
   padding: 0 16px;
 }
 
-/* ---------- Section title row (Delivery Options / Return & Warranty) ---------- */
+/* Delivery Options */
 
 .section-header {
   overflow: hidden;
@@ -43,12 +43,11 @@
   cursor: pointer;
 
 }
-.info-icon svg{
-        vertical-align: initial !important;
+
+.info-icon svg {
+  vertical-align: initial !important;
 
 }
-
-/* ---------- Location row ---------- */
 
 .location-row {
   overflow: hidden;
@@ -76,12 +75,7 @@
   cursor: pointer;
 }
 
-.change-btn:hover {
-  text-decoration: underline;
-}
-
 .location-text {
-  /* font-family: "Roboto", sans-serif; */
   font-size: 14px;
   margin: 4.5px 70px 0 30px;
   line-height: 1.15;
@@ -93,8 +87,6 @@
   word-break: break-word;
 }
 
-/* ---------- Delivery options block (Standard Delivery / Collection / COD) ---------- */
-
 .delivery-options {
   border-top: 1px solid #eeeeee;
   padding-top: 8px;
@@ -103,9 +95,9 @@
 .delivery-row {
   overflow: hidden;
   margin-top: 9px;
-    /* margin-left: 6px; */
 }
-.standeard-row{
+
+.standeard-row {
   margin-top: 12px !important;
 }
 
@@ -125,9 +117,9 @@
 .delivery-price {
   float: right;
   margin-top: 9px;
-    margin-left: 6px;
+  margin-left: 6px;
   font-size: 14px;
-    font-family: "Roboto-Medium";
+  font-family: "Roboto-Medium";
   font-weight: 500;
   color: #212121;
 }
@@ -147,7 +139,6 @@
   color: #9e9e9e;
 }
 
-/* Cash on delivery row has no price, so text can take full width */
 .cod-text {
   margin-left: 35px;
   margin-top: 7.5px;
@@ -155,7 +146,7 @@
   color: #212121;
 }
 
-/* ---------- Return & Warranty block ---------- */
+/* Return & Warranty block */
 
 .warranty-block {
   border-top: 1px solid #eeeeee;
@@ -196,7 +187,7 @@
   margin-top: 3px;
 }
 
-/* ---------- App download promo ---------- */
+/*App download promo*/
 
 .guideApp {
   padding: 10px 0 10px;
@@ -244,36 +235,39 @@
 }
 
 .wrap-guideApp p {
-    color: #9e9e9e;
-    font-size: 12px;
-    margin-top: 8px;
-    line-height: 1.14;
+  color: #9e9e9e;
+  font-size: 12px;
+  margin-top: 8px;
+  line-height: 1.14;
 }
-.module{
+
+.module {
   padding: 14.5px 20px;
 }
-.guideApp-mobile{
+
+.guideApp-mobile {
   font-size: 11px;
 }
 
-.guideApp-mobile i{
-    border: 1px solid #666;
-    margin-top: 8px;
-    margin-right: 0px;
-    width: 11px;
-    height: 15px;
-    display: inline-block;
-    position: relative;
-    border-radius: 2px;
-}
-.guideApp-mobile i:before {
-    position: absolute;
-    content: ".";
-    top: 0;
-    left: 4px;
+.guideApp-mobile i {
+  border: 1px solid #666;
+  margin-top: 8px;
+  margin-right: 0px;
+  width: 11px;
+  height: 15px;
+  display: inline-block;
+  position: relative;
+  border-radius: 2px;
 }
 
-/* ---------- Location Modal (unchanged) ---------- */
+.guideApp-mobile i:before {
+  position: absolute;
+  content: ".";
+  top: 0;
+  left: 4px;
+}
+
+/* Location Modal  */
 
 .location-modal-backdrop {
   position: fixed;

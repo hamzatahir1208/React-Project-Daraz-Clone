@@ -4,9 +4,7 @@ import './ProductGallery.css';
 const ZOOM_FACTOR = 3;
 
 export default function ProductGallery({ product }) {
-  const images = (product?.images && product.images.length > 0)
-    ? product.images
-    : (product?.image ? [product.image] : []);
+  const images = (product?.images && product.images.length > 0) ? product.images : [];
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isZoomed, setIsZoomed] = useState(false);
@@ -19,7 +17,7 @@ export default function ProductGallery({ product }) {
   const maxVisibleThumbnails = 5;
   const showArrows = images.length > maxVisibleThumbnails;
 
-  const activeImage = images[activeIndex] || images[0];
+  const activeImage = images[activeIndex];
 
   const handleMouseEnter = () => {
     setIsZoomed(true);

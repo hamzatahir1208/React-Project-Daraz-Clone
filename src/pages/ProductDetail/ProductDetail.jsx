@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getProductById } from '../../services/productService';
 import ProductGallery from '../../components/ProductDetail/ProductGallery/ProductGallery';
@@ -149,7 +149,6 @@ export default function ProductDetail() {
                         <div className="sku-option-group" key={index}>
                           <div className="sku-option-header">
                             <span className="sku-option-name">
-                              {/* {option.name} */}
                             </span>
                           </div>
                           <div className="sku-options">

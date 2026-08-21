@@ -1,5 +1,4 @@
 .product-details-card {
-    font-family: 'Roboto';
     background: #ffffff;
     width: 988px;
     margin-top: 12px;
@@ -13,9 +12,10 @@
 }
 
 .pd-title {
+    font-family: 'Roboto-Medium', 'sans-serif';
     margin: 0;
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 500;
     color: #1a1a2e;
 }
 

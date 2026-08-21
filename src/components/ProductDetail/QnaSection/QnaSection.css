@@ -13,14 +13,13 @@
 }
 
 .pdp-qna-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   padding-bottom: 16px;
+  background-color: #fafafa;
   border-bottom: 1px solid #eff0f5;
 }
 
 .pdp-qna-title {
+  font-family: 'Roboto-Medium', 'sans-serif';
   font-size: 16px;
   font-weight: 500;
   color: #212121;
@@ -41,6 +40,10 @@
 
 .btn-ask-question:hover {
   background: #13849c;
+}
+.qa-icon{
+  width: 22px;
+  height: 22px;
 }
 
 /* Ask Input Form */
@@ -123,7 +126,7 @@
 .pdp-qna-row {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 20px;
 }
 
 .pdp-qna-question {
