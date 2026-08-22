@@ -6,54 +6,56 @@ import logo from "../../assets/logo.png";
 import Dropdown from "../Dropdown/Dropdown";
 
 export default function Navbar({ isHomePage = false }) {
-    const [isScrolled, setIsScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
     const [modalMode, setModalMode] = useState("login");
+    const [isScrolled, setIsScrolled] = useState(false);
+    const [isHomeScrolled, setIsHomeScrolled] = useState(true);
+
     const ticking = useRef(false);
+    const lastScrollY = useRef(0);
+
+    const SHOW_THRESHOLD = 0;
+    const HOME_HIDE_THRESHOLD = 20;
+    const TOPBAR_HIDE_THRESHOLD = 550;
 
     useEffect(() => {
+
         const handleScroll = () => {
-            if (!ticking.current) {
-                window.requestAnimationFrame(() => {
-                    const jfyElement = document.getElementById("flash-sale");
-                    const threshold = jfyElement ? (jfyElement.offsetTop - 120) : 750;
-                    setIsScrolled(window.scrollY >= threshold);
-                    ticking.current = false;
-                });
-                ticking.current = true;
-            }
+            if (ticking.current) return;
+
+            ticking.current = true;
+
+            requestAnimationFrame(() => {
+                const scrollY = window.scrollY;
+                if (scrollY >= TOPBAR_HIDE_THRESHOLD) {
+                    setIsScrolled(true);
+                }
+                
+                if (scrollY >= HOME_HIDE_THRESHOLD) {
+                    setIsHomeScrolled(true);
+                }
+                if (scrollY <= SHOW_THRESHOLD) {
+                    setIsScrolled(false);
+                    setIsHomeScrolled(false);
+                }
+
+                lastScrollY.current = scrollY;
+                ticking.current = false;
+                if (!isHomePage){
+                    setIsHomeScrolled(true);
+                    
+                }
+            });
         };
 
         window.addEventListener("scroll", handleScroll, { passive: true });
+
         handleScroll();
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
 
-    const [isHomeScrolled, setIsHomeScrolled] = useState(false);
-    const homeTicking = useRef(false);
-
-    useEffect(() => {
-        if (!isHomePage) {
-            setIsHomeScrolled(true);
-            return;
-        }
-
-        const threshold = 50;
-
-        const handleHomeScroll = () => {
-            if (!homeTicking.current) {
-                window.requestAnimationFrame(() => {
-                    setIsHomeScrolled(window.scrollY >= threshold);
-                    homeTicking.current = false;
-                });
-                homeTicking.current = true;
-            }
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
         };
-
-        window.addEventListener("scroll", handleHomeScroll, { passive: true });
-        handleHomeScroll();
-        return () => window.removeEventListener("scroll", handleHomeScroll);
     }, [isHomePage]);
 
 
