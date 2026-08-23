@@ -2,6 +2,7 @@ import HeroSwiper from '../../components/Swiper/HeroSwiper';
 import FlashSale from '../../components/FlashSale/FlashSale';
 import Categories from '../../components/Categories/Categories';
 import JustForYou from '../../components/JustForYou/JustForYou';
+import NavToTop from '../../components/NavToTop/NavToTop';
 import '../../assets/css/heroSection.css';
 import heroLogo from '../../assets/images/hero-logo.jpg';
 import starIcon from '../../assets/images/star.png';
@@ -103,6 +104,7 @@ function Home() {
           </div>
         </div>
       </div>
+      <NavToTop />
     </section>
   );
 }

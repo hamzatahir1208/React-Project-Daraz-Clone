@@ -10,7 +10,7 @@ export default function Categories() {
   }, []);
 
   return (
-    <section className="categories-section">
+    <section id="categories" className="categories-section">
       <div className="container p-0">
         <div className="categories-header">
           <h2 className="categories-title">Categories</h2>

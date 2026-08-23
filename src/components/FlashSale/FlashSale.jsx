@@ -19,7 +19,7 @@ export default function FlashSale() {
           <h2 className="flash-sale-title">Flash Sale</h2>
         </div>
         <div className="flash-sale-box">
-          <div className="flash-sale-sub-header d-flex justify-content-between align-items-center">
+          <div className="flash-sale-sub-header d-flex justify-content-between">
             <div className="d-flex align-items-center">
               <span className="flash-sale-status-text">On Sale Now</span>
             </div>
@@ -27,7 +27,7 @@ export default function FlashSale() {
               SHOP ALL PRODUCTS
             </a>
           </div>
-          <div className="row g-0">
+          <div className="row gy-0 gx-2">
             {products.map((product) => (
               <div key={product.id} className="col-lg-2 col-md-4 col-6">
                 <Link to={`/product/${product.id}`} className="flash-sale-card d-block text-decoration-none">
@@ -41,7 +41,10 @@ export default function FlashSale() {
                       <span className="flash-sale-price-value">{product.discountPrice}</span>
                     </div>
                     <div className="flash-sale-original-price-box d-flex align-items-center">
-                      <span className="flash-sale-original-price">Rs.{product.price}</span>
+                      <span className="flash-sale-original-price">
+                        <span>Rs.</span>
+                        <span>{product.price}</span>
+                      </span>
                       <span className="flash-sale-discount">{product.discountPercent}</span>
                     </div>
                   </div>

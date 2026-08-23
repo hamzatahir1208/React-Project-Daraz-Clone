@@ -8,7 +8,6 @@ export default function JustForYou() {
 
   useEffect(() => {
     getAllProducts().then((data) => {
-      // Show products for Just For You section (filtering non-flash sale or showing all)
       const jfyProducts = data.filter((item) => !item.isFlashSale);
       setProducts(jfyProducts.length ? jfyProducts : data);
     });
@@ -21,9 +20,9 @@ export default function JustForYou() {
           <h2 className="just-for-you-title">Just For You</h2>
         </div>
         <div className="just-for-you-box">
-          <div className="row g-0 just-for-you-wrap">
+          <div className="row gy-3 gx-3">
             {products.map((product) => (
-              <div key={product.id} className="col-6 col-lg-2 col-md-4 card-hover ">
+              <div key={product.id} className="col-6 col-lg-2 col-md-4">
                 <Link to={`/product/${product.id}`} className="just-for-you-card d-block text-decoration-none">
                   <div className="just-for-you-image-wrap">
                     <img src={product.image} alt={product.title} className="just-for-you-image" />
@@ -35,26 +34,26 @@ export default function JustForYou() {
                       <span className="just-for-you-price-value">{product.discountPrice}</span>
                       <span className="just-for-you-discount">{product.discountPercent}</span>
                     </div>
-                    {/* <div className="just-for-you-original-price-box d-flex align-items-center mb-1">
-                      <span className="just-for-you-original-price">Rs.{product.price}</span>
-                      
-                    </div> */}
+
                     <div className="just-for-you-rating-box d-flex align-items-center justify-content-between">
-                      <div className="d-flex align-items-center">
-                        <span className="just-for-you-stars">★★★★★</span>
+                      <div className="d-flex">
+                        <span className="just-for-you-stars">
+                          {Array.from({ length: Math.ceil(product.rating) }).map((_, i) => (
+                            <img key={i} src="/icons/star.png" alt="" className="star" />
+                          ))}
+                        </span>
                         <span className="just-for-you-reviews">({product.ratingCount})</span>
                       </div>
-                      {/* <span className="just-for-you-location">{product.location}</span> */}
                     </div>
                   </div>
                 </Link>
               </div>
             ))}
           </div>
-          <div className="just-for-you-load-more text-center py-4">
-            <button type="button" className="just-for-you-load-more-btn">
+          <div className="just-for-you-load-more text-center">
+            <div className="just-for-you-load-more-btn">
               LOAD MORE
-            </button>
+            </div>
           </div>
         </div>
       </div>

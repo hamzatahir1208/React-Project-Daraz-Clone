@@ -17,6 +17,7 @@ function CategoryLinkList({ group, marginClass = 'lzd-footer-categoty-margin' })
           <a className="lzd-footer-category-tag" href={link.href}>
             {link.title}
           </a>
+          {/* {link.id === 'cat-graphic-cards' && <br />} */}
           {link.id !== lastId ? ', ' : null}
         </React.Fragment>
       ))}
@@ -50,9 +51,13 @@ function SeoSection({ section }) {
           <React.Fragment key={block.id}>
             <b className="fw-semibold">{block.title}</b>
             <br />
-            {block.text}
-            <br />
-            <br />
+            <b className="seo-text">{block.text}</b>
+            {block.id !== 'seo-block-vendors' && (
+              <>
+                <br />
+                <br />
+              </>
+            )}
           </React.Fragment>
         ))}
       </div>
@@ -79,14 +84,14 @@ function SeoSection({ section }) {
 }
 
 export default function Footer({ isHomePage = false }) {
-  const { customerCareLinks, darazLinks, paymentMethods, internationalVentures, socialLinks, appStoreLinks, seoSections, categoryGroupsLeft, categoryGroupsRight }= getFooterData();
+  const { customerCareLinks, darazLinks, paymentMethods, internationalVentures, socialLinks, appStoreLinks, seoSections, categoryGroupsLeft, categoryGroupsRight } = getFooterData();
   return (
     <footer className="new-desktop-footer daraz-pc-theme-style">
       {/* 1 */}
       <div className="footer-first">
-        <div className="container p-0">
+        <div className="container p-5 p-lg-0">
           <div className="row g-0">
-            <div className="col-3">
+            <div className="col-lg-3 col-md-6">
               <h3 className="footer-title">Customer Care</h3>
               <ul className="footer-list">
                 {customerCareLinks.map((link) => (
@@ -97,7 +102,7 @@ export default function Footer({ isHomePage = false }) {
               </ul>
             </div>
 
-            <div className="col-3">
+            <div className="col-lg-3 col-md-6">
               <h3 className="footer-title">Daraz</h3>
               <ul className="footer-list">
                 {darazLinks.map((item) => (
@@ -112,7 +117,7 @@ export default function Footer({ isHomePage = false }) {
               </ul>
             </div>
 
-            <div className="col-6">
+            <div className="col-lg-6 col-md-12">
               <div className="lzd-footer-app-downloads">
                 <div className="icon-logo-lazada-footer">
                   <img
@@ -148,10 +153,10 @@ export default function Footer({ isHomePage = false }) {
       </div>
 
       {/* 2 */}
-      <div className="footer-second">
+      <div className="footer-second px-6">
         <div className="container p-0">
           <div className="row g-0">
-            <div className="col-4">
+            <div className="col-lg-3 col-md-6 col-sm-12">
               <h3 className="lzd-footer-h3">Payment Methods</h3>
               <div className="payment-card-list">
                 {paymentMethods.map((pm) => (
@@ -161,7 +166,7 @@ export default function Footer({ isHomePage = false }) {
                 ))}
               </div>
             </div>
-            <div className="col-4">
+            <div className="col-lg-3 col-md-6 col-sm-12">
               <h3 className="lzd-footer-h3">Verified by</h3>
               <div className="lzd-footer-verified-item">
                 <img src={verifiedBy} alt="Verified by Daraz" />
@@ -213,7 +218,7 @@ export default function Footer({ isHomePage = false }) {
       {/* 4 */}
       <div className="footer-fourth">
         <div className="container p-0">
-          <div className="row g-0 align-items-center">
+          <div className="row g-0">
             <div className="col-6">
               <h3 className="lzd-footer-title">Daraz International</h3>
               <div className="lzd-footer-venture-list">

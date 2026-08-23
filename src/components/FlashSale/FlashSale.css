@@ -3,7 +3,8 @@
 .flash-sale-section {
   padding-top: 24px;
 }
-.flash-sale-header{
+
+.flash-sale-header {
   padding-bottom: 1px;
 }
 
@@ -14,7 +15,7 @@
   font-weight: 400;
   height: 38px;
   line-height: 38px;
-  margin: 0 0 0 0;
+  margin: 0 0 -1.5px 0;
 }
 
 .flash-sale-box {
@@ -24,15 +25,15 @@
 
 .flash-sale-sub-header {
   border-bottom: 1px solid #d5d5d5;
-  height: 60px;
+  height: 61.5px;
   margin-bottom: 10px;
-  padding: 0 11px 0 20px;
 }
 
 .flash-sale-status-text {
   color: #f57224;
   font-size: 14px;
   font-weight: 500;
+  margin-left: 20px;
 }
 
 .flash-sale-shop-all-btn {
@@ -43,17 +44,13 @@
   font-size: 14px;
   font-weight: 500;
   height: 35px;
-  line-height: 33px;
+  line-height: 35px;
   padding: 0 10px;
   text-decoration: none;
   display: inline-block;
   transition: all 0.2s ease-in-out;
+  margin: 14px 11px 0 0;
 }
-/* 
-.flash-sale-shop-all-btn:hover {
-  background-color: #f57224;
-  color: #ffffff;
-} */
 
 .flash-sale-card {
   height: 290px;
@@ -99,17 +96,18 @@
 .flash-sale-price-box {
   color: #f57224;
   letter-spacing: -0.56px;
-  margin-bottom: 4px;
+  margin-bottom: 4.5px;
+  line-height: 20px;
 }
 
 .flash-sale-currency,
 .flash-sale-price-value {
   font-size: 18px;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .flash-sale-currency {
-  margin-right: 2px;
+  margin-right: 0;
 }
 
 .flash-sale-original-price-box {

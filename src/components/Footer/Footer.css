@@ -4,8 +4,8 @@
   width: 100%;
   padding: 0;
   background-color: #f4f4f6;
-  font-family: "Roboto", sans-serif;
-  /* font-family: "NotoSans-Regular", sans-serif; */
+  /* font-family: "Roboto", sans-serif; */
+  font-family: "NotoSans-Regular", sans-serif;
 }
 
 .new-desktop-footer a {
@@ -22,7 +22,7 @@
   /* font-family: 'NotoSans-Regular'; */
   background-color: #f4f4f6;
   color: #fff;
-  padding: 4px 0 25px;
+  padding: 20px 0 25px;
 }
 
 .w-h-100 {
@@ -57,70 +57,173 @@
   font-size: 12px;
 }
 
-.footer-first .lzd-footer-app-downloads {
-  display: flex;
-  align-items: center;
-  margin-top: -20px;
+.lzd-footer-app-downloads {
+  position: relative;
+  width: 100%;
+  height: 120px;
 }
 
-.footer-first .lzd-footer-app-downloads .icon-logo-lazada-footer {
-  height: 42px;
+/* Lazada icon */
+.icon-logo-lazada-footer {
+  position: absolute;
+  left: 0px;
+  top: 25px;
   width: 42px;
-  flex-shrink: 0;
+  height: 42px;
 }
 
-.footer-first .lzd-footer-app-downloads .lzd-app-download-text {
-  padding: 0 15px;
-  flex-shrink: 0;
+.icon-logo-lazada-footer img {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
-.footer-first .lzd-footer-app-downloads .lzd-app-download-text .title {
-  color: #f36f36;
+/* Happy Shopping / Download App */
+.lzd-app-download-text {
+  position: absolute;
+  left: 57px;
+  top: 25px;
+  line-height: 1;
+}
+
+.lzd-app-download-text .title {
   font-size: 16px;
-  font-weight: 300;
+  line-height: 18px;
+  color: #f36f36;
 }
 
-.footer-first .lzd-footer-app-downloads .lzd-app-download-text .text {
-  color: #0f136d;
+.lzd-app-download-text .text {
   font-size: 14px;
-  font-weight: 300;
-  padding-top: 0;
+  line-height: 20px;
+  color: #0f136d;
 }
 
-.footer-first .lzd-footer-app-downloads .store-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  width: 300px;
-  padding-top: 48px;
+/* App store buttons */
+.store-links {
+  position: absolute;
+  left: 218px;
+  top: 26px;
 }
 
-.footer-first .lzd-footer-app-downloads .icon-appStore-footer {
-  height: 42px;
+/* Har store link */
+.store-links a {
+  display: block;
   width: 126px;
-  margin-left: 20px;
+  height: 42px;
 }
 
-.footer-first .lzd-footer-app-downloads .icon-android-footer {
-  height: 43px;
+.store-links a img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* First two stores side-by-side */
+.store-links a:nth-child(1),
+.store-links a:nth-child(2) {
+  position: absolute;
+  top: 0;
+}
+
+/* App Store */
+.store-links a:nth-child(1) {
+  left: 0;
+}
+
+/* Google Play */
+.store-links a:nth-child(2) {
+  left: 136px;
   width: 128px;
-  margin-left: 10px;
+  height: 43px;
+  top: -1px;
 }
 
-.footer-first .lzd-footer-app-downloads .icon-huawei-footer {
-  height: 42px;
-  width: 126px;
-  margin-top: 8px;
-  margin-left: 20px;
+/* AppGallery */
+.store-links a:nth-child(3) {
+  position: absolute;
+  left: 0;
+  top: 52px;
 }
 
-/* footer-second */
 .footer-second {
-  /* font-family: 'NotoSans-Regular'; */
+  height: 140px;
+  background: #fff;
+  padding: 20px 0 134px;
+}
+
+.footer-second .container {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;
+  padding: 0 !important;
+  margin: 0;
+}
+
+.footer-second .col-lg-4:first-child {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 380px;
+}
+
+.lzd-footer-h3 {
+  margin: 0px 0 10px;
+  padding: 0;
+  font-size: 16px;
+  line-height: 2.2em;
+  font-weight: 400;
+  color: #0f2340;
+}
+
+.payment-card-list {
+  width: 330px;
+  line-height: 0;
+}
+
+.lzd-icon-payment-daraz {
+  display: inline-block;
+  /* width: 100%; */
+  height: 28px;
+  margin-right: 7px;
+  margin-bottom: 4px;
+  vertical-align: top;
+}
+
+.lzd-icon-payment-daraz img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.footer-second .col-lg-4:nth-child(2) {
+  position: absolute;
+  left: 380px;
+  top: 0;
+  width: 200px;
+}
+
+.footer-second .col-lg-4:nth-child(2) .lzd-footer-h3 {
+  margin-bottom: 10px;
+}
+
+.lzd-footer-verified-item {
+  width: 73px;
+  height: 42px;
+}
+
+.lzd-footer-verified-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 
+.footer-second {
   background-color: #ffffff;
   padding: 24px 0 25px;
-  /* border-top: 1px solid #e8e8e8; */
-  /* border-bottom: 1px solid #e8e8e8; */
 }
 
 .footer-second .lzd-footer-h3 {
@@ -146,20 +249,22 @@
   height: 41px;
 }
 
-/* yuuu */
 .lzd-footer-inner {
   overflow: hidden;
-}
+} */
 
 .footer-third {
-  /* font-family: 'NotoSans-Regular'; */
-  padding: 3.946% 0 2.6307%;
+  padding: 60px 0 18px;
   color: #afa29c;
   font-weight: 400;
 }
 
 .w-256 {
   width: 256px;
+}
+
+.seo-text {
+  white-space: pre-line !important;
 }
 
 .footer-third .lzd-footer-left {
@@ -185,28 +290,29 @@
   line-height: 1.15 !important;
 
 }
+
 .footer-third .lzd-footer-third-new {
   font-size: 12px;
   color: #888888;
-  margin-bottom: 16px;
+  margin-bottom: 5px;
   font-weight: 200;
-  /* line-height: 1.17em; */
+  line-height: 1.15em;
 
 }
 
 .footer-third .lzd-footer-third-new p {
   font-weight: 200;
-  line-height: 1.17em;
-  margin-bottom: 10px;
-  margin-top: 4px;
+  line-height: 14px;
+  margin-bottom: 12px;
+  margin-top: 6px;
 }
 
 .footer-third .lzd-footer-title-small {
   color: #606060;
   font-size: 11px;
-  font-weight: 600;
-  line-height: 16px;
-  margin: 12px 0 4px;
+  font-weight: 300;
+  line-height: 15px;
+  margin: 12px 0 0;
   text-transform: uppercase;
 }
 
@@ -215,11 +321,22 @@
   font-size: 11px;
   color: #888888;
   text-decoration: none;
-  margin-right: 4px;
+  height: 15px;
+  margin-right: 3px;
+  line-height: 15px;
+
 }
 
 .footer-third .lzd-footer-category-tag:hover {
   text-decoration: underline;
+}
+
+.footer-third .col-lg-3:last-child .lzd-footer-top-category {
+  padding-right: 23.5% !important;
+}
+
+.footer-third .col-lg-3:last-child .lzd-footer-title-small {
+  margin-top: 15px !important;
 }
 
 /* footer-fourth */
@@ -241,31 +358,38 @@
 }
 
 .footer-fourth .lzd-footer-venture-list {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
+  line-height: 0;
 }
 
-.footer-fourth .lzd-footer-venture-list .lzd-footer-country-with-text {
-  display: flex;
-  align-items: center;
+.footer-fourth .lzd-footer-country-with-text {
+  display: inline-block;
   margin-right: 15px;
+  margin-bottom: 10px;
   text-decoration: none;
+  vertical-align: middle;
+  white-space: nowrap;
 }
 
-.footer-fourth .lzd-footer-venture-list .lzd-footer-country-image {
-  height: 28px;
+.footer-fourth .lzd-footer-country-image {
+  display: inline-block;
   width: 28px;
+  height: 28px;
   border-radius: 50%;
+  vertical-align: middle;
 }
 
-.footer-fourth .lzd-footer-venture-list .lzd-footer-country-text {
-  font-family: 'Roboto', sans-serif;
+.footer-fourth .lzd-footer-country-text {
+  display: inline-block;
+  margin-left: 7px;
+  margin-top: 0;
+
+  font-family: 'Roboto-Regular', sans-serif;
   font-weight: 400;
   font-size: 14px;
+  line-height: 28px;
   color: #888;
-  margin-left: 7px;
-  margin-top: 1px;
+
+  vertical-align: middle;
 }
 
 .footer-fourth .lzd-follow-us-icon-list {
@@ -315,7 +439,8 @@
   z-index: 1000000;
   transform-origin: right bottom;
 }
-.im-app-btn{
+
+.im-app-btn {
   border: none;
   display: flex;
   align-items: center;
@@ -337,4 +462,6 @@
   display: inline-block;
   font-size: 18px;
   color: #044254;
+  margin-top: 1.5px;
+  line-height: 1.15;
 }

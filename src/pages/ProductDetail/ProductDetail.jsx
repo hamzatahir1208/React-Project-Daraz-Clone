@@ -102,14 +102,12 @@ export default function ProductDetail() {
                 <div className="product-meta-row d-flex justify-content-between gap-3">
 
                   <div className='my-auto'>
-                    <span className="product-rating-stars">
-                      <img src="/icons/star.png" alt="" className="star" />
-                      <img src="/icons/star.png" alt="" className="star" />
-                      <img src="/icons/star.png" alt="" className="star" />
-                      <img src="/icons/star.png" alt="" className="star" />
-                      <img src="/icons/star.png" alt="" className="star" />
+                    <span className="product-rating-stars d-flex align-items-center">
+                      {Array.from({ length: Math.round(product.rating) }).map((_, i) => (
+                        <img key={i} src="/icons/star.png" alt="" className="star" />
+                      ))}
+                      <span className='ms-1'>Ratings {product.rating}</span>
                     </span>
-                    <span>Ratings 5950</span>
                     <span className='ms-1 text-muted'>|</span>
                     <span className="ms-1"> 304 Answered Questions</span>
                   </div>
@@ -209,7 +207,7 @@ export default function ProductDetail() {
             </div>
           </div>
 
-          <Details product ={product}/>
+          <Details product={product} />
           <Reviews product={product} />
           <QnaSection product={product} />
         </div>

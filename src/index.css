@@ -21,6 +21,23 @@
 #root {
   /* line-height: 1.2; */
 }
+
+.gx-2 {
+  --bs-gutter-x: 12px !important;
+}
+
+.gy-2 {
+  --bs-gutter-y: 12px !important;
+}
+
+.gx-3 {
+  --bs-gutter-x: 11px !important;
+}
+
+.gy-3 {
+  --bs-gutter-y: 20px !important;
+}
+
 body {
   margin: 0;
   font-family: "Roboto", sans-serif;
