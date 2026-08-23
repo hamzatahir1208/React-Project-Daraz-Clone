@@ -4,20 +4,18 @@ import LoginModal from "../LoginModal/LoginModal";
 import "../../assets/css/navbar.css";
 import logo from "../../assets/logo.png";
 import Dropdown from "../Dropdown/Dropdown";
+import { NAVBAR_SCROLL, MODAL_MODES, ROUTES } from "../../constants";
+import { searchIcon, hamburgerIcon, cartIcon } from "../../assets/icons";
 
 export default function Navbar({ isHomePage = false }) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
-    const [modalMode, setModalMode] = useState("login");
+    const [modalMode, setModalMode] = useState(MODAL_MODES.LOGIN);
     const [isScrolled, setIsScrolled] = useState(false);
     const [isHomeScrolled, setIsHomeScrolled] = useState(true);
 
     const ticking = useRef(false);
     const lastScrollY = useRef(0);
-
-    const SHOW_THRESHOLD = 0;
-    const HOME_HIDE_THRESHOLD = 20;
-    const TOPBAR_HIDE_THRESHOLD = 550;
 
     useEffect(() => {
 
@@ -28,14 +26,14 @@ export default function Navbar({ isHomePage = false }) {
 
             requestAnimationFrame(() => {
                 const scrollY = window.scrollY;
-                if (scrollY >= TOPBAR_HIDE_THRESHOLD) {
+                if (scrollY >= NAVBAR_SCROLL.TOPBAR_HIDE_THRESHOLD) {
                     setIsScrolled(true);
                 }
                 
-                if (scrollY >= HOME_HIDE_THRESHOLD) {
+                if (scrollY >= NAVBAR_SCROLL.HOME_HIDE_THRESHOLD) {
                     setIsHomeScrolled(true);
                 }
-                if (scrollY <= SHOW_THRESHOLD) {
+                if (scrollY <= NAVBAR_SCROLL.SHOW_THRESHOLD) {
                     setIsScrolled(false);
                     setIsHomeScrolled(false);
                 }
@@ -59,7 +57,7 @@ export default function Navbar({ isHomePage = false }) {
     }, [isHomePage]);
 
 
-    const openLogin = (e, mode = "login") => {
+    const openLogin = (e, mode = MODAL_MODES.LOGIN) => {
         e.preventDefault();
         setModalMode(mode);
         setIsLoginModalOpen(true);
@@ -82,10 +80,10 @@ export default function Navbar({ isHomePage = false }) {
                                 <a href="#help">HELP &amp; SUPPORT</a>
                             </li>
                             <li>
-                                <a href="#login" onClick={(e) => openLogin(e, "login")}>LOGIN</a>
+                                <a href="#login" onClick={(e) => openLogin(e, MODAL_MODES.LOGIN)}>LOGIN</a>
                             </li>
                             <li>
-                                <a href="#signup" onClick={(e) => openLogin(e, "register")}>SIGN UP</a>
+                                <a href="#signup" onClick={(e) => openLogin(e, MODAL_MODES.REGISTER)}>SIGN UP</a>
                             </li>
                             <li className="d-none d-lg-block">
                                 <a href="#lang">زبان تبدیل کریں</a>
@@ -99,7 +97,7 @@ export default function Navbar({ isHomePage = false }) {
                     <div className="container-fluid g-0">
                         <div className="dz-navbar__inner d-flex align-items-center gap-2 gap-lg-0 g-0 px-6">
                             <div className="logo_wrapper">
-                                <Link to="/" className="dz-navbar__logo d-flex align-items-center gap-2 flex-shrink-0">
+                                <Link to={ROUTES.HOME} className="dz-navbar__logo d-flex align-items-center gap-2 flex-shrink-0">
                                     <img src={logo} alt="Logo" height="40" />
                                 </Link>
                             </div>
@@ -123,7 +121,7 @@ export default function Navbar({ isHomePage = false }) {
                                             aria-label="Search"
                                             className="dz-navbar_searchBtn "
                                         >
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                                            <img src={searchIcon} alt="Search" width="22" height="22" />
                                         </button>
                                     </div>
                                 </form>
@@ -144,22 +142,11 @@ export default function Navbar({ isHomePage = false }) {
                                     aria-label="Toggle menu"
                                     onClick={() => setMobileMenuOpen((o) => !o)}
                                 >
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                                        <path
-                                            d="M3 6h18M3 12h18M3 18h18"
-                                            stroke="#fff"
-                                            strokeWidth="2"
-                                            strokeLinecap="round"
-                                        />
-                                    </svg>
+                                    <img src={hamburgerIcon} alt="Menu" width="22" height="22" />
                                 </button>
 
-                                <Link to="/" className="dz-navbar_cart d-flex align-items-center d-none d-lg-block" aria-label="Cart">
-                                    <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path fillRule="evenodd" clipRule="evenodd" d="M4.51345 5H1.33325V3H6.15306L7.21972 8.33333H30.5315L27.5012 25H8.51345L4.51345 5ZM7.61972 10.3333L10.1531 23H25.832L28.135 10.3333H7.61972Z" fill="white"></path>
-                                        <path d="M11.9999 28C11.9999 28.7364 11.403 29.3333 10.6666 29.3333C9.93021 29.3333 9.33325 28.7364 9.33325 28C9.33325 27.2636 9.93021 26.6667 10.6666 26.6667C11.403 26.6667 11.9999 27.2636 11.9999 28Z" fill="white"></path>
-                                        <path d="M25.3333 29.3333C26.0696 29.3333 26.6666 28.7364 26.6666 28C26.6666 27.2636 26.0696 26.6667 25.3333 26.6667C24.5969 26.6667 23.9999 27.2636 23.9999 28C23.9999 28.7364 24.5969 29.3333 25.3333 29.3333Z" fill="white"></path>
-                                    </svg>
+                                <Link to={ROUTES.HOME} className="dz-navbar_cart d-flex align-items-center d-none d-lg-block" aria-label="Cart">
+                                    <img src={cartIcon} alt="Cart" width="30" height="30" />
                                 </Link>
                             </div>
                         </div>
@@ -177,10 +164,10 @@ export default function Navbar({ isHomePage = false }) {
                                     <a href="#help">Help &amp; Support</a>
                                 </li>
                                 <li>
-                                    <a href="#login" onClick={(e) => openLogin(e, "login")}>Login</a>
+                                    <a href="#login" onClick={(e) => openLogin(e, MODAL_MODES.LOGIN)}>Login</a>
                                 </li>
                                 <li>
-                                    <a href="#signup" onClick={(e) => openLogin(e, "register")}>Sign Up</a>
+                                    <a href="#signup" onClick={(e) => openLogin(e, MODAL_MODES.REGISTER)}>Sign Up</a>
                                 </li>
                                 <li>
                                     <a href="#lang">زبان تبدیل کریں</a>

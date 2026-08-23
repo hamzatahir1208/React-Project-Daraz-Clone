@@ -57,8 +57,8 @@ const Dropdown = () => {
             {/* Level 2 */}
             {activeCategory && (
               <ul className="sub-list">
-                {activeCategory.subcategories.map((sub, index) => (
-                  <li key={index} className="sub-item">
+                {activeCategory.subcategories.map((sub) => (
+                  <li key={sub} className="sub-item">
                     <a href="#">{sub}</a>
                   </li>
                 ))}

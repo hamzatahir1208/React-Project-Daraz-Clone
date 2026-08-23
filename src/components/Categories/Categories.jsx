@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import categoryData from '../../data/categories.json';
+import { SECTIONS } from '../../constants';
 import './Categories.css';
 
 export default function Categories() {
@@ -10,7 +11,7 @@ export default function Categories() {
   }, []);
 
   return (
-    <section id="categories" className="categories-section">
+    <section id={SECTIONS.CATEGORIES} className="categories-section">
       <div className="container p-0">
         <div className="categories-header">
           <h2 className="categories-title">Categories</h2>

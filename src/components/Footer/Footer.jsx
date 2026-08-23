@@ -2,6 +2,8 @@ import React from 'react';
 import './Footer.css';
 import verifiedBy from '../../assets/verified-by.png';
 import { getFooterData } from '../../services/footerService';
+import { EXTERNAL_URLS } from '../../constants';
+import { messagesIcon } from '../../assets/icons';
 
 function CategoryLinkList({ group, marginClass = 'lzd-footer-categoty-margin' }) {
   const lastId = group.links[group.links.length - 1]?.id;
@@ -121,7 +123,7 @@ export default function Footer({ isHomePage = false }) {
               <div className="lzd-footer-app-downloads">
                 <div className="icon-logo-lazada-footer">
                   <img
-                    src="https://img.lazcdn.com/us/domino/e07f9602-da7e-4d31-9c4f-df69a2e95325_PK-60-60.png"
+                    src={EXTERNAL_URLS.FOOTER_DOWNLOAD_APP_LOGO}
                     alt="Download App"
                     className="w-h-100"
                   />
@@ -266,7 +268,7 @@ export default function Footer({ isHomePage = false }) {
       <div tabIndex={0} className="im-app im-app-mod">
         <button className="im-app-btn" type="button">
           <div className="button-mod-box">
-            <img src="/icons/messages.svg" alt="" />
+            <img src={messagesIcon} alt="Messages" />
             <div className="im-app-title">Messages</div>
           </div>
         </button>

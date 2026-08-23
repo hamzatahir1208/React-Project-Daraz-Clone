@@ -1,28 +1,24 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getProductById } from '../../services/productService';
-import ProductGallery from '../../components/ProductDetail/ProductGallery/ProductGallery';
-import DeliveryInfo from '../../components/ProductDetail/DeliveryInfo/DeliveryInfo';
-import SellerInfo from '../../components/ProductDetail/SellerInfo/SellerInfo';
-import QnaSection from '../../components/ProductDetail/QnaSection/QnaSection';
-import Details from '../../components/ProductDetail/Details/Details';
-import Reviews from '../../components/ProductDetail/Reviews/Reviews';
+import { ProductGallery, DeliveryInfo, SellerInfo, QnaSection, Details, Reviews } from '../../components/ProductDetail';
+import { PRODUCT_QUANTITY, CONTENT, ROUTES } from '../../constants';
 import './Product.css';
 
 export default function ProductDetail() {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [quantity, setQuantity] = useState(1);
+  const [quantity, setQuantity] = useState(PRODUCT_QUANTITY.MIN);
   const [selectedSku, setSelectedSku] = useState(0);
 
 
   const increaseQuantity = () => {
-    setQuantity((prev) => Math.min(prev + 1, 10));
+    setQuantity((prev) => Math.min(prev + PRODUCT_QUANTITY.STEP, PRODUCT_QUANTITY.MAX));
   };
 
   const decreaseQuantity = () => {
-    setQuantity((prev) => Math.max(prev - 1, 1));
+    setQuantity((prev) => Math.max(prev - PRODUCT_QUANTITY.STEP, PRODUCT_QUANTITY.MIN));
   };
 
   const handleInputChange = (e) => {
@@ -33,13 +29,13 @@ export default function ProductDetail() {
     }
     const number = Number(value);
     if (!isNaN(number)) {
-      setQuantity(Math.min(Math.max(number, 1), 10));
+      setQuantity(Math.min(Math.max(number, PRODUCT_QUANTITY.MIN), PRODUCT_QUANTITY.MAX));
     }
   };
 
   const handleInputBlur = () => {
-    if (quantity === "" || quantity < 1) {
-      setQuantity(1);
+    if (quantity === "" || quantity < PRODUCT_QUANTITY.MIN) {
+      setQuantity(PRODUCT_QUANTITY.MIN);
     }
   };
 
@@ -67,7 +63,7 @@ export default function ProductDetail() {
       <div className="container text-center py-5" style={{ minHeight: '60vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
         <h2 className="display-6 fw-bold text-danger mb-3">Product Not Found</h2>
         <p className="text-muted">The product with ID <strong>"{id}"</strong> could not be found.</p>
-        <Link to="/" className="btn btn-warning mt-3 px-4 py-2 text-white fw-bold">Back to Home</Link>
+        <Link to={ROUTES.HOME} className="btn btn-warning mt-3 px-4 py-2 text-white fw-bold">Back to Home</Link>
       </div>
     );
   }
@@ -79,7 +75,7 @@ export default function ProductDetail() {
         <nav aria-label="breadcrumb" className="breadcrumb-body">
           <ol className="breadcrumb style-none">
             <li className="breadcrumb-item">
-              <Link to="/" className="text-decoration-none text-secondary">Health & Beauty</Link>
+              <Link to={ROUTES.HOME} className="text-decoration-none text-secondary">Health & Beauty</Link>
             </li>
             <li className="breadcrumb-item active text-truncate" aria-current="page">
               {product.title}
@@ -104,7 +100,7 @@ export default function ProductDetail() {
                   <div className='my-auto'>
                     <span className="product-rating-stars d-flex align-items-center">
                       {Array.from({ length: Math.round(product.rating) }).map((_, i) => (
-                        <img key={i} src="/icons/star.png" alt="" className="star" />
+                        <img key={`star-${i + 1}`} src="/icons/star.png" alt="" className="star" />
                       ))}
                       <span className='ms-1'>Ratings {product.rating}</span>
                     </span>
@@ -129,9 +125,9 @@ export default function ProductDetail() {
                 </div>
 
                 <div className="product-price-section">
-                  <div className="product-current-price">Rs. {product.discountPrice}</div>
+                  <div className="product-current-price">{CONTENT.CURRENCY} {product.discountPrice}</div>
                   <div className="product-original-price-wrap">
-                    <span className="product-original-price">Rs. {product.price}</span>
+                    <span className="product-original-price">{CONTENT.CURRENCY} {product.price}</span>
                     <span className="product-discount-tag">{product.discountPercent}</span>
                   </div>
                 </div>
@@ -144,7 +140,7 @@ export default function ProductDetail() {
                       const isSelected = selectedSku === index;
 
                       return (
-                        <div className="sku-option-group" key={index}>
+                        <div className="sku-option-group" key={option.id || `variation-${index}`}>
                           <div className="sku-option-header">
                             <span className="sku-option-name">
                             </span>
@@ -178,16 +174,16 @@ export default function ProductDetail() {
 
                   <div className="quantity-selector">
                     <button type="button" className="quantity-btn quantity-decrease"
-                      onClick={decreaseQuantity} disabled={quantity <= 1}  >
+                      onClick={decreaseQuantity} disabled={quantity <= PRODUCT_QUANTITY.MIN}  >
                       −
                     </button>
 
                     <input type="number" className="quantity-input" value={quantity}
-                      min="1" max="10" onChange={handleInputChange} onBlur={handleInputBlur}
+                      min={PRODUCT_QUANTITY.MIN} max={PRODUCT_QUANTITY.MAX} onChange={handleInputChange} onBlur={handleInputBlur}
                     />
 
                     <button type="button" className="quantity-btn quantity-increase"
-                      onClick={increaseQuantity} disabled={quantity >= 10}
+                      onClick={increaseQuantity} disabled={quantity >= PRODUCT_QUANTITY.MAX}
                     >
                       +
                     </button>

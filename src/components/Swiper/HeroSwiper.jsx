@@ -5,6 +5,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
+import { HERO_SWIPER_CONFIG } from '../../constants';
 import '../../assets/css/heroSection.css';
 import './heroSwiper.css';
 
@@ -23,7 +24,7 @@ export default function HeroSwiper() {
     <div className="hero-swiper-wrap">
       <Swiper
         modules={[Navigation, Pagination, Autoplay]}
-        autoplay={{ delay: 3000, disableOnInteraction: false }}
+        autoplay={{ delay: HERO_SWIPER_CONFIG.AUTOPLAY_DELAY, disableOnInteraction: false }}
         loop
         navigation={{
           prevEl: '.swiper-button-prev',
@@ -32,7 +33,7 @@ export default function HeroSwiper() {
         pagination={{ clickable: true }}
       >
         {slides.map((slide, index) => (
-          <SwiperSlide key={index}>
+          <SwiperSlide key={slide}>
             <img
               src={slide}
               alt={`slide-${index}`}

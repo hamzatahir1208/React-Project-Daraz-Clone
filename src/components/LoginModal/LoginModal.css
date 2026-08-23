@@ -105,7 +105,8 @@
   color: #2e3346;
 }
 
-.login-modal-close-btn svg {
+.login-modal-close-btn svg,
+.login-modal-close-btn img {
   width: 24px;
   height: 24px;
   display: block;

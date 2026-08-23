@@ -116,7 +116,7 @@ export default function ProductGallery({ product }) {
               >
                 {images.map((imgUrl, index) => (
                   <div
-                    key={index}
+                    key={imgUrl}
                     className={`item-gallery__thumbnail ${index === activeIndex ? 'item-gallery__thumbnail_state_active' : ''
                       }`}
                     onClick={() => setActiveIndex(index)}

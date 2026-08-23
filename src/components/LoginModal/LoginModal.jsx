@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
+import { MODAL_TABS, CONTENT, EXTERNAL_URLS } from '../../constants';
+import { closeIcon, eyeIcon, eyeCloseIcon, googleIcon, facebookIcon } from '../../assets/icons';
 import './LoginModal.css';
 
-export default function LoginModal({ isOpen = true, onClose = () => { }, initialTab = 'password' }) {
+export default function LoginModal({ isOpen = true, onClose = () => { }, initialTab = MODAL_TABS.PASSWORD }) {
   const [activeTab, setActiveTab] = useState(initialTab);
   const [isClosing, setIsClosing] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -9,7 +11,7 @@ export default function LoginModal({ isOpen = true, onClose = () => { }, initial
     account: '',
     password: '',
     phone: '',
-    countryCode: '🇵🇰+92',
+    countryCode: CONTENT.DEFAULT_COUNTRY_CODE,
   });
 
   if (!isOpen) return null;
@@ -60,25 +62,23 @@ export default function LoginModal({ isOpen = true, onClose = () => { }, initial
           onClick={handleClose}
           aria-label="Close"
         >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <img src={closeIcon} alt="Close" />
         </button>
 
         {/* Tabs Header */}
         <div className="login-modal-tabs">
           <button
             type="button"
-            className={`login-tab ${activeTab === 'password' ? 'active' : ''}`}
-            onClick={() => setActiveTab('password')}
+            className={`login-tab ${activeTab === MODAL_TABS.PASSWORD ? 'active' : ''}`}
+            onClick={() => setActiveTab(MODAL_TABS.PASSWORD)}
           >
             Password
           </button>
           <span className="login-tab-divider" />
           <button
             type="button"
-            className={`login-tab ${activeTab === 'phone' ? 'active' : ''}`}
-            onClick={() => setActiveTab('phone')}
+            className={`login-tab ${activeTab === MODAL_TABS.PHONE ? 'active' : ''}`}
+            onClick={() => setActiveTab(MODAL_TABS.PHONE)}
           >
             Phone Number
           </button>
@@ -86,7 +86,7 @@ export default function LoginModal({ isOpen = true, onClose = () => { }, initial
 
         {/* Form Body */}
         <div className="login-modal-body">
-          {activeTab === 'password' ? (
+          {activeTab === MODAL_TABS.PASSWORD ? (
             <form className="login-form-password" onSubmit={handlePasswordSubmit}>
               <div className="login-field-group">
                 <input
@@ -117,7 +117,7 @@ export default function LoginModal({ isOpen = true, onClose = () => { }, initial
                   aria-label="Toggle password visibility"
                 >
                   <img
-                    src={showPassword ? '/icons/eye.svg' : '/icons/eye-close.svg'}
+                    src={showPassword ? eyeIcon : eyeCloseIcon}
                     alt="Toggle password visibility"
                     className="pass-icon"
                   />
@@ -144,7 +144,7 @@ export default function LoginModal({ isOpen = true, onClose = () => { }, initial
                   Sign up
                 </a>
               </p>
-              {activeTab === 'password' ? (
+              {activeTab === MODAL_TABS.PASSWORD ? (
                 <div className="login-divider-text ">Or, login with</div>
               ) : (
                 <div className=" phone-divider-text">Or, login with</div>
@@ -152,11 +152,11 @@ export default function LoginModal({ isOpen = true, onClose = () => { }, initial
 
               <div className="login-social-row">
                 <button type="button" className="login-social-item">
-                  <img src="/icons/google.svg" alt="Google" className="social-icon" />
+                  <img src={googleIcon} alt="Google" className="social-icon" />
                   <span>Google</span>
                 </button>
                 <button type="button" className="login-social-item">
-                  <img src="/icons/facebook.svg" alt="Facebook" className="social-icon" />
+                  <img src={facebookIcon} alt="Facebook" className="social-icon" />
                   <span>Facebook</span>
                 </button>
               </div>
@@ -164,7 +164,7 @@ export default function LoginModal({ isOpen = true, onClose = () => { }, initial
           ) : (
             <form className="login-form-phone" onSubmit={handlePhoneSubmit}>
               <div className="login-phone-row">
-                <div className="login-country-code">🇵🇰 +92</div>
+                <div className="login-country-code">{CONTENT.DEFAULT_COUNTRY_CODE_DISPLAY}</div>
                 <input
                   type="tel"
                   name="phone"
@@ -179,7 +179,7 @@ export default function LoginModal({ isOpen = true, onClose = () => { }, initial
               <button type="submit" className="login-whatsapp-btn">
                 <img
                   className="w-icon"
-                  src="https://lzd-img-global.slatic.net/g/tps/imgextra/i2/O1CN01a3DUz31SqzLbTfmQ2_!!6000000002299-2-tps-54-54.png"
+                  src={EXTERNAL_URLS.LOGIN_WHATSAPP_ICON}
                   alt="WhatsApp"
                 />
                 <span>Send code via Whatsapp</span>
@@ -196,11 +196,11 @@ export default function LoginModal({ isOpen = true, onClose = () => { }, initial
 
               <div className="login-social-row">
                 <button type="button" className="login-social-item">
-                  <img src="/icons/google.svg" alt="Google" className="social-icon" />
+                  <img src={googleIcon} alt="Google" className="social-icon" />
                   <span>Google</span>
                 </button>
                 <button type="button" className="login-social-item">
-                  <img src="/icons/facebook.svg" alt="Facebook" className="social-icon" />
+                  <img src={facebookIcon} alt="Facebook" className="social-icon" />
                   <span>Facebook</span>
                 </button>
               </div>

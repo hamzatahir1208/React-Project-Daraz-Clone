@@ -19,8 +19,8 @@ const Details = ({ product }) => {
       <div className="pd-body">
         {details.length > 0 && (
           <ul className="pd-bullet-list">
-            {details.map((item, idx) => (
-              <li key={idx}>{item}</li>
+            {details.map((item) => (
+              <li key={item}>{item}</li>
             ))}
           </ul>
         )}
@@ -37,10 +37,10 @@ const Details = ({ product }) => {
           <h4 className="pd-spec-title">Specifications of {name}</h4>
 
           <div className="pd-spec-grid">
-            {specRows.map((row, rIdx) => (
-              <div className="pd-spec-row" key={rIdx}>
-                {row.map((spec, cIdx) => (
-                  <div className="pd-spec-item" key={cIdx}>
+            {specRows.map((row) => (
+              <div className="pd-spec-row" key={row.map((s) => s.label).join('-')}>
+                {row.map((spec) => (
+                  <div className="pd-spec-item" key={spec.label}>
                     <span className="pd-spec-label">{spec.label}</span>
                     <span className="pd-spec-value">{spec.value}</span>
                   </div>

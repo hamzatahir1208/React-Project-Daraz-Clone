@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { NAV_TO_TOP, SECTIONS } from '../../constants';
 import './NavToTop.css';
 
 const navItems = [
-  { id: 'flash-sale', label: 'Flash Sale', icon: 'bi-fire' },
-  { id: 'categories', label: 'Categories', icon: 'bi-grid-3x3-gap-fill' },
-  { id: 'justForYou', label: 'Just For You', icon: 'bi-person' },
+  { id: SECTIONS.FLASH_SALE, label: 'Flash Sale', icon: 'bi-fire' },
+  { id: SECTIONS.CATEGORIES, label: 'Categories', icon: 'bi-grid-3x3-gap-fill' },
+  { id: SECTIONS.JUST_FOR_YOU, label: 'Just For You', icon: 'bi-person' },
 ];
 
 const NavToTop = () => {
@@ -16,7 +17,7 @@ const NavToTop = () => {
       const scrollPosition = window.scrollY;
 
       // Toggle visibility based on scroll depth
-      if (scrollPosition > 200) {
+      if (scrollPosition > NAV_TO_TOP.SHOW_THRESHOLD) {
         setIsVisible(true);
       } else {
         setIsVisible(false);
@@ -24,13 +25,13 @@ const NavToTop = () => {
 
       // Determine active section based on scroll position
       let currentActive = '';
-      const viewportMid = window.innerHeight / 3;
+      const viewportMid = window.innerHeight / NAV_TO_TOP.VIEWPORT_MID_DIVISOR;
 
       for (const item of navItems) {
         const el = document.getElementById(item.id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= viewportMid && rect.bottom >= 100) {
+          if (rect.top <= viewportMid && rect.bottom >= NAV_TO_TOP.RECT_BOTTOM_MIN) {
             currentActive = item.id;
           }
         }
@@ -50,7 +51,7 @@ const NavToTop = () => {
   const scrollToSection = (id) => {
     const element = document.getElementById(id);
     if (element) {
-      const offset = 80;
+      const offset = NAV_TO_TOP.SCROLL_OFFSET;
       const bodyRect = document.body.getBoundingClientRect().top;
       const elementRect = element.getBoundingClientRect().top;
       const elementPosition = elementRect - bodyRect;
