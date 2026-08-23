@@ -36,6 +36,8 @@
 }
 
 .info-icon {
+  position: relative;
+  top: -1px;
   float: right;
   width: 14px;
   height: 14px;
@@ -65,7 +67,7 @@
 .change-btn {
   float: right;
   margin-left: 8px;
-  margin-top: 12px;
+  margin-top: 11px;
   background: none;
   border: none;
   padding: 0;
@@ -77,8 +79,9 @@
 
 .location-text {
   font-size: 14px;
-  margin: 4.5px 70px 0 30px;
+  margin: 5px 70px 0 30.5px;
   line-height: 1.15;
+  word-spacing: 0.5px;
 }
 
 .location-address {
@@ -98,19 +101,25 @@
 }
 
 .standeard-row {
-  margin-top: 12px !important;
+  margin-top: 15px !important;
 }
 
 .delivery-row-last {
-  margin-top: 12px !important;
+  margin-top: 16px !important;
   padding-bottom: 0;
+  line-height: 23px;
+  word-spacing: 0.5px;
+}
+
+.delivery-row-last .delivery-icon {
+  margin-top: 2.5px;
 }
 
 .delivery-icon {
   float: left;
   width: 24px;
   height: 24px;
-  margin-top: 2.5px;
+  margin-top: 2px;
   color: #9e9e9e;
 }
 
@@ -137,6 +146,13 @@
 .delivery-date {
   font-size: 12px;
   color: #9e9e9e;
+  line-height: 15px;
+}
+
+.delivery-date-at {
+  font-size: 12px;
+  color: #9e9e9e;
+  line-height: 14px;
 }
 
 .cod-text {
@@ -146,11 +162,9 @@
   color: #212121;
 }
 
-/* Return & Warranty block */
-
 .warranty-block {
   border-top: 1px solid #eeeeee;
-  margin-top: 20px;
+  margin-top: 18px;
   padding-top: 16px;
 }
 

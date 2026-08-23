@@ -98,6 +98,16 @@
    src: url(//g.lazcdn.com/g/lzdfe/static/0.0.48/iconfont-hp.eot?#iefix) format("embedded-opentype"), url(//g.lazcdn.com/g/lzdfe/static/0.0.48/iconfont-hp.woff) format("woff"), url(//g.lazcdn.com/g/lzdfe/static/0.0.48/iconfont-hp.ttf) format("truetype")
  }
 
+ @font-face {
+   font-family: 'Roboto';
+   font-style: normal;
+   font-weight: 300;
+   font-stretch: 100%;
+   font-display: swap;
+   src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3GUBGEe.woff2) format('woff2');
+   unicode-range: U +0460 -052F, U +1C80 -1C8A, U +20B4, U +2DE0 -2DFF, U + A640-A69F, U + FE2E-FE2F;
+ }
+
 
  @font-face {
    font-family: Roboto-Regular;
@@ -209,4 +219,15 @@
    font-weight: 500;
    src: local("Roboto Medium"), local("Roboto-Medium"), url(https://g.lazcdn.com/g/lzdfe/static/0.0.29/Roboto-Medium/latin.woff2) format("woff2");
    unicode-range: u+00??, u+0131, u+0152-0153, u+02bb-02bc, u+02c6, u+02da, u+02dc, u+2000-206f, u+2074, u+20ac, u+2122, u+2191, u+2193, u+2212, u+2215, u+feff, u+fffd
+ }
+
+ /* Route-based Root Font System */
+ body.page-home,
+ .page-home {
+   font-family: "NotoSans-Regular", sans-serif;
+ }
+
+ body.page-product,
+ .page-product {
+   font-family: "Roboto", sans-serif;
  }

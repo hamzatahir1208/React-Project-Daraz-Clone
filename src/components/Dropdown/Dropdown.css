@@ -6,19 +6,23 @@
 }
 
 .custom-nav-category-label {
+    font-family: 'Roboto-Medium', sans-serif;
     display: flex;
     align-items: center;
-    padding: 10px 20px;
+    padding: 11px 20px;
     cursor: pointer;
     color: #0f136d;
     font-size: 14px;
     font-weight: 500;
+    opacity: .85;
 }
 
 .icon {
     margin-left: 12px;
 }
-.icon i, .arrow i {
+
+.icon i,
+.arrow i {
     text-shadow: 1.5px 0 0 currentColor;
 }
 

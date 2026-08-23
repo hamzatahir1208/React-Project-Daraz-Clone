@@ -56,7 +56,7 @@ export default function DeliveryInfo({ delivery }) {
           <div className="delivery-price">Rs. {delivery?.fee}</div>
           <div className="delivery-text">
             <div className="delivery-title">Standard Collection Point</div>
-            <div className="delivery-date">Guaranteed by {delivery?.estimatedDays}</div>
+            <div className="delivery-date-at">Guaranteed by {delivery?.estimatedDays}</div>
           </div>
         </div>
 
@@ -106,19 +106,19 @@ export default function DeliveryInfo({ delivery }) {
       </div>
 
       <div className="module ">
-          <div className="guideApp">
-            <div className='d-flex'>
-              <div className="guideApp-qrcode">
-                <img src="/images/QR.png" alt="" />
-              </div>
-              <div className="wrap-guideApp">
-                <img src="https://img.drz.lazcdn.com/g/tps/imgextra/i1/O1CN01XrNYQP1paGCVispyM_!!6000000005376-2-tps-82-82.png" alt="QR code" />
-                <p>Download app to enjoy exclusive discounts!</p>
-              </div>
+        <div className="guideApp">
+          <div className='d-flex'>
+            <div className="guideApp-qrcode">
+              <img src="/images/QR.png" alt="" />
             </div>
-            <p class="guideApp-mobile"><i ></i> Scan with mobile</p>
+            <div className="wrap-guideApp">
+              <img src="https://img.drz.lazcdn.com/g/tps/imgextra/i1/O1CN01XrNYQP1paGCVispyM_!!6000000005376-2-tps-82-82.png" alt="QR code" />
+              <p>Download app to enjoy exclusive discounts!</p>
+            </div>
           </div>
+          <p class="guideApp-mobile"><i ></i> Scan with mobile</p>
         </div>
+      </div>
 
     </div>
   );

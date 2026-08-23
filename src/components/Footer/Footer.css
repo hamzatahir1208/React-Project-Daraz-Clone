@@ -5,7 +5,7 @@
   padding: 0;
   background-color: #f4f4f6;
   /* font-family: "Roboto", sans-serif; */
-  font-family: "NotoSans-Regular", sans-serif;
+  /* font-family: "NotoSans-Regular", sans-serif; */
 }
 
 .new-desktop-footer a {
@@ -383,7 +383,7 @@
   margin-left: 7px;
   margin-top: 0;
 
-  font-family: 'Roboto-Regular', sans-serif;
+  /* font-family: 'Roboto-Regular', sans-serif; */
   font-weight: 400;
   font-size: 14px;
   line-height: 28px;
@@ -429,7 +429,7 @@
 }
 
 .im-app {
-  font-family: "Roboto", sans-serif;
+  /* font-family: "Roboto", sans-serif; */
   background: #fff;
   border: none;
   border-radius: 2px 2px 0 0;
