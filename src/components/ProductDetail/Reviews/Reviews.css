@@ -1,237 +1,244 @@
 @font-face {
-  font-family: 'Roboto';
+  font-family: "Roboto";
   font-style: normal;
   font-weight: 300;
   font-stretch: 100%;
   font-display: swap;
-  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3GUBGEe.woff2) format('woff2');
-  unicode-range: U +0460 -052F, U +1C80 -1C8A, U +20B4, U +2DE0 -2DFF, U + A640-A69F, U + FE2E-FE2F;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3GUBGEe.woff2)
+    format("woff2");
+  unicode-range:
+    U + 0460 -052F,
+    U + 1C80 -1C8A,
+    U + 20B4,
+    U + 2DE0 -2DFF,
+    U + A640-A69F,
+    U + FE2E-FE2F;
 }
 
 .reviews-card {
-    font-family: "Roboto", sans-serif;
-    background: #ffffff;
-    width: 988px;
-    margin-top: 12px;
-    box-sizing: border-box;
-    color: #1a1a2e;
+  font-family: "Roboto", sans-serif;
+  background: #ffffff;
+  width: 988px;
+  margin-top: 12px;
+  box-sizing: border-box;
+  color: #1a1a2e;
 }
 
 .rv-header {
-    background: #f8f8f8;
-    padding: 18px 24px;
+  background: #f8f8f8;
+  padding: 18px 24px;
 }
 
 .rv-title {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 600;
-    color: #1a1a2e;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a2e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* stars */
 .rv-star {
-    display: inline-flex;
-    gap: 2px;
-    color: #ffc83c;
+  display: inline-flex;
+  gap: 2px;
+  color: #ffc83c;
 }
 
 .rv-star i {
-    font-size: 16px;
+  font-size: 16px;
 }
 
 .rv-star-lg i {
-    font-size: 26px;
+  font-size: 32px;
 }
 
 .rv-star-md i {
-    font-size: 16px;
+  font-size: 16px;
 }
 
 .rv-star-sm i {
-    font-size: 12px;
+  font-size: 16px;
 }
 
 .rv-star i.bi-star {
-    color: #d9d9d9;
+  color: #d9d9d9;
 }
 
-/* summary */
 .rv-summary {
-    display: flex;
-    align-items: flex-start;
-    gap: 60px;
-    padding: 24px;
-    border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: flex-start;
+  gap: 70px;
+  padding: 50px 24px 24px;
+  border-bottom: 1px solid #eee;
 }
 
 .rv-summary-left {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 120px;
 }
 
 .rv-score {
-    font-size: 42px;
-    font-weight: 400;
-    color: #1a1a2e;
-    line-height: 1;
+  font-size: 42px;
+  font-weight: 400;
+  color: #1a1a2e;
+  line-height: 1;
 }
 
 .rv-score-out {
-    font-size: 20px;
-    color: #9a9a9a;
+  font-size: 20px;
+  color: #9a9a9a;
 }
 
 .rv-count {
-    margin: 4px 0 0;
-    font-size: 13px;
-    color: #6b6b6b;
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #6b6b6b;
 }
 
 .rv-breakdown {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    flex: 1;
-    max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  max-width: 340px;
 }
 
 .rv-breakdown-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 35px;
 }
 
 .rv-breakdown-row .rv-star-sm {
-    width: 70px;
-    flex-shrink: 0;
+  width: 70px;
+  flex-shrink: 0;
 }
 
 .rv-bar-track {
-    flex: 1;
-    height: 8px;
-    background: #eee;
-    border-radius: 4px;
-    overflow: hidden;
+  flex: 1;
+  height: 8px;
+  background: #eee;
+  overflow: hidden;
 }
 
 .rv-bar-fill {
-    height: 100%;
-    background: #f5a623;
-    border-radius: 4px;
+  height: 100%;
+  background: #ffc83c;
 }
 
 .rv-breakdown-count {
-    width: 30px;
-    text-align: left;
-    font-size: 13px;
-    color: #1a1a2e;
+  width: 30px;
+  text-align: left;
+  font-size: 12px;
+  color: #1a1a2e;
 }
 
 /* toolbar */
 .rv-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 24px;
-    border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid #eee;
 }
 
 .rv-toolbar-title {
-    font-size: 15px;
-    font-weight: 500;
-    color: #1a1a2e;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1a1a2e;
 }
 
 .rv-toolbar-actions {
-    display: flex;
-    gap: 24px;
+  display: flex;
+  gap: 24px;
 }
 
 .rv-toolbar-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: none;
-    border: none;
-    padding: 0;
-    font-family: inherit;
-    font-size: 13px;
-    color: #6b6b6b;
-    cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  color: #6b6b6b;
+  cursor: pointer;
 }
 
 .rv-toolbar-btn strong {
-    color: #1a1a2e;
-    font-weight: 500;
+  color: #1a1a2e;
+  font-weight: 500;
 }
 
 .rv-toolbar-btn i {
-    font-size: 14px;
+  font-size: 14px;
 }
 
 /* review list */
 .rv-list {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 }
 
 .rv-item {
-    padding: 20px 24px;
-    border-bottom: 1px solid #eee;
+  padding: 20px 24px;
+  border-bottom: 1px solid #eee;
 }
 
 .rv-username {
-    margin: 4px 0 0;
-    font-size: 12px;
-    color: #6b6b6b;
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #6b6b6b;
 }
 
 .rv-comment {
-    margin: 12px 0 0;
-    font-size: 14px;
-    color: #1a1a2e;
-    line-height: 1.5;
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: #1a1a2e;
+  line-height: 1.5;
 }
 
 .rv-images {
-    display: flex;
-    gap: 8px;
-    margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .rv-image {
-    width: 80px;
-    height: 80px;
-    object-fit: cover;
-    border-radius: 4px;
-    background: #f0f0f0;
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #f0f0f0;
 }
 
 .rv-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
 }
 
 .rv-helpful {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    color: #6b6b6b;
-    cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #6b6b6b;
+  cursor: pointer;
 }
 
 .rv-helpful i {
-    font-size: 15px;
+  font-size: 15px;
 }
 
 .rv-menu {
-    color: #6b6b6b;
-    cursor: pointer;
-    font-size: 16px;
+  color: #6b6b6b;
+  cursor: pointer;
+  font-size: 16px;
 }

@@ -191,6 +191,18 @@
   margin-top: 6px;
   display: block;
 }
-.ad-card{
+.ad-card {
   margin-top: 24px;
+  width: 100%;
+}
+
+.ad-card a {
+  display: block;
+  width: 100%;
+}
+
+.ad-card img {
+  display: block;
+  width: 100%;
+  height: auto;
 }

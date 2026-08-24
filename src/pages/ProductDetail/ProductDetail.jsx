@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { getProductById } from '../../services/productService';
 import { ProductGallery, DeliveryInfo, SellerInfo, QnaSection, Details, Reviews } from '../../components/ProductDetail';
 import { PRODUCT_QUANTITY, CONTENT, ROUTES } from '../../constants';
+import { shareIcon, heartIcon } from '../../assets/icons/index';
 import './Product.css';
 
 export default function ProductDetail() {
@@ -62,7 +63,7 @@ export default function ProductDetail() {
     return (
       <div className="container text-center py-5" style={{ minHeight: '60vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
         <h2 className="display-6 fw-bold text-danger mb-3">Product Not Found</h2>
-        <p className="text-muted">The product with ID <strong>"{id}"</strong> could not be found.</p>
+        <p className="text-muted">The product with ID <strong>{id}</strong> could not be found.</p>
         <Link to={ROUTES.HOME} className="btn btn-warning mt-3 px-4 py-2 text-white fw-bold">Back to Home</Link>
       </div>
     );
@@ -95,26 +96,30 @@ export default function ProductDetail() {
 
                 <h1 className="product-info-title">{product.title}</h1>
 
-                <div className="product-meta-row d-flex justify-content-between gap-3">
+                <div className="product-meta-row d-flex">
 
-                  <div className='my-auto'>
-                    <span className="product-rating-stars d-flex align-items-center">
+                  {/* <div className='my-auto'> */}
+                    <span className="product-rating-stars d-flex">
                       {Array.from({ length: Math.round(product.rating) }).map((_, i) => (
                         <img key={`star-${i + 1}`} src="/icons/star.png" alt="" className="star" />
                       ))}
-                      <span className='ms-1'>Ratings {product.rating}</span>
+                      <span className='ms-2 star-rating'>Ratings {product.rating}</span>
                     </span>
                     <span className='ms-1 text-muted'>|</span>
-                    <span className="ms-1"> 304 Answered Questions</span>
-                  </div>
+                    <span className="ms-1 star-rating"> 304 Answered Questions</span>
+                  {/* </div> */}
 
-                  <div>
+                  {/* <div> */}
                     <div className="meta-icons">
-                      <span className='i-left'><i class="bi bi-share-fill"></i></span>
-                      <span><i class="bi bi-heart"></i></span>
+                      <span className='i-left'>
+                        <img className='share-icon' src={shareIcon} alt="share" />
+                      </span>
+                      <span>
+                        <img className='heart-icon' src={heartIcon} alt="like" />
+                      </span>
                     </div>
                   </div>
-                </div>
+                {/* </div> */}
                 <div className='product-meta-brand d-flex justify-content-start gap-1'>
                   <p className='text-dull'> Brand: </p>
                   <span className="ms-1">{product.brand || 'No Brand'}</span>
@@ -140,7 +145,7 @@ export default function ProductDetail() {
                       const isSelected = selectedSku === index;
 
                       return (
-                        <div className="sku-option-group" key={option.id || `variation-${index}`}>
+                        <div className="sku-option-group" key={option.id}>
                           <div className="sku-option-header">
                             <span className="sku-option-name">
                             </span>

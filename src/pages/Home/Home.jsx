@@ -7,7 +7,7 @@ import './Home.css';
 
 function Home() {
   return (
-    <section id={SECTIONS.CONTENT} className="home-main-section">
+    <section id={SECTIONS.CONTENT} className="home-main-section px-lg-0 px-3">
       <div className="mui-zebra-page">
         <div className='view'>
           <div id="recyclerview" className="rax-scrollview rax-scrollview-vertical">

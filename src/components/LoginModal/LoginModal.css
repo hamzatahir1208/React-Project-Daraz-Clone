@@ -36,7 +36,6 @@
   }
 }
 
-/* 2. Modal Box Container */
 .login-modal-container {
   /* font-family: "NotoSans-Regular", Roboto, -apple-system, BlinkMacSystemFont, sans-serif; */
   background-color: #ffffff;
@@ -59,7 +58,6 @@
   animation: modalSlideOut 0.2s ease-in-out forwards;
 }
 
-/* Reference keyframes dialog-show / dialog-hide */
 @keyframes modalSlideIn {
   0% {
     opacity: 0;
@@ -84,7 +82,6 @@
   }
 }
 
-/* 3. Close Button */
 .login-modal-close-btn {
   position: absolute;
   top: 18.5px;
@@ -112,7 +109,6 @@
   display: block;
 }
 
-/* 4. Header Tabs */
 .login-modal-tabs {
   display: flex;
   flex-direction: row;
@@ -145,7 +141,6 @@
   color: #5c6273;
 }
 
-/* Vertical Tab Separator */
 .login-tab-divider {
   background-color: #e3e7f1;
   height: 18px;
@@ -153,14 +148,12 @@
   flex: none;
 }
 
-/* 5. Modal Body & Forms */
 .login-modal-body {
   flex: 1;
   width: 100%;
   box-sizing: border-box;
 }
 
-/* Password Form Layout */
 .login-form-password {
   margin-top: 36px;
   padding: 0 36px 24px;
@@ -168,7 +161,6 @@
   box-sizing: border-box;
 }
 
-/* Phone Form Layout */
 .login-form-phone {
   margin-top: 72px;
   padding: 0 24px 24px;
@@ -176,7 +168,6 @@
   box-sizing: border-box;
 }
 
-/* Field Group */
 .login-field-group {
   margin-bottom: 18px;
   position: relative;
@@ -188,7 +179,6 @@
   margin-bottom: 6px;
 }
 
-/* Input Fields */
 .login-field-input {
   width: 100%;
   height: 48px;
@@ -220,7 +210,6 @@
   border-color: #1e71ff;
 }
 
-/* Password Toggle Button */
 .login-password-toggle {
   position: absolute;
   right: 18px;
@@ -241,7 +230,6 @@
   display: block;
 }
 
-/* Forgot Password Link */
 .login-forgot-wrap {
   text-align: right;
   margin-top: 6px;
@@ -259,7 +247,6 @@
   color: #1e71ff;
 }
 
-/* Login Submit Button */
 .login-submit-btn {
   width: 100%;
   height: 40px;
@@ -286,7 +273,6 @@
   opacity: 0.9;
 }
 
-/* Sign Up Text & Link */
 .login-signup-text {
   text-align: center;
   font-size: 14px;
@@ -307,7 +293,6 @@
   text-decoration: underline;
 }
 
-/* Divider Text ("Or, login with") */
 .login-divider-text {
   text-align: center;
   font-size: 14px;
@@ -316,7 +301,6 @@
   margin-bottom: 19px;
 }
 
-/* Social Buttons Row */
 .login-social-row {
   display: flex;
   align-items: center;
@@ -348,7 +332,6 @@
   display: block;
 }
 
-/* Phone Input Row */
 .login-phone-row {
   display: flex;
   align-items: center;
@@ -377,7 +360,6 @@
   flex: 1;
 }
 
-/* WhatsApp OTP Button */
 .login-whatsapp-btn {
   width: 100%;
   height: 40px;
@@ -404,6 +386,9 @@
   width: 22px;
   height: 22px;
   display: block;
+}
+.login-whatsapp-btn span {
+  margin-left: 22px;
 }
 
 .login-whatsapp-btn:hover {

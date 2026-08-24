@@ -4,7 +4,7 @@ import './ProductGallery.css';
 const ZOOM_FACTOR = 3;
 
 export default function ProductGallery({ product }) {
-  const images = (product?.images && product.images.length > 0) ? product.images : [];
+  const images = (product?.images) ? product.images : [];
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isZoomed, setIsZoomed] = useState(false);
@@ -111,7 +111,7 @@ export default function ProductGallery({ product }) {
               <div
                 className="next-slick-track"
                 style={{
-                  transform: `translateX(-${sliderIndex * (52 + 14)}px)`
+                  transform: `translateX(-${sliderIndex * (66)}px)`
                 }}
               >
                 {images.map((imgUrl, index) => (

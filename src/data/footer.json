@@ -229,7 +229,7 @@
     },
     {
       "id": "app-android",
-      "className": "icon-android-footer",
+      "className": "icon-android-footer d-md-block d-none",
       "href": "#",
       "ariaLabel": "Google Play",
       "src": "https://img.lazcdn.com/us/domino/4812f06f-072d-45be-a930-640edf4caeee_PK-126-42.png",

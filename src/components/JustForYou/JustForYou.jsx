@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { getAllProducts } from '../../services/productService';
 import { SECTIONS, ROUTES, CONTENT } from '../../constants';
@@ -15,7 +15,7 @@ export default function JustForYou() {
   }, []);
 
   return (
-    <section className="just-for-you-section" id={SECTIONS.JUST_FOR_YOU}>
+    <section className="just-for-you-section px-lg-0 px-3" id={SECTIONS.JUST_FOR_YOU}>
       <div className="container p-0">
         <div className="just-for-you-header">
           <h2 className="just-for-you-title">Just For You</h2>

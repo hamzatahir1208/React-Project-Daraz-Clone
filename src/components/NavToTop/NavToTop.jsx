@@ -16,14 +16,12 @@ const NavToTop = () => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY;
 
-      // Toggle visibility based on scroll depth
       if (scrollPosition > NAV_TO_TOP.SHOW_THRESHOLD) {
         setIsVisible(true);
       } else {
         setIsVisible(false);
       }
 
-      // Determine active section based on scroll position
       let currentActive = '';
       const viewportMid = window.innerHeight / NAV_TO_TOP.VIEWPORT_MID_DIVISOR;
 
@@ -72,14 +70,12 @@ const NavToTop = () => {
   };
 
   return (
-    <div className={`hp-pc-lift-nav-container ${isVisible ? 'show' : ''}`}>
-      {/* Scroll-To-Top Button */}
+    <div className={`hp-pc-lift-nav-container ${isVisible ? 'show' : ''} d-lg-block d-none`}>
       <div className="scroll-to-top-box" onClick={scrollToTop}>
         <div className="hp-pc-lift-nav-text">
           <i className="bi bi-chevron-up"></i>
         </div>
       </div>
-      {/* Section Shortcut Buttons */}
       {navItems.map((item) => {
         const isActive = activeSection === item.id;
         return (

@@ -4,8 +4,6 @@
   width: 100%;
   padding: 0;
   background-color: #f4f4f6;
-  /* font-family: "Roboto", sans-serif; */
-  /* font-family: "NotoSans-Regular", sans-serif; */
 }
 
 .new-desktop-footer a {
@@ -17,9 +15,7 @@
   text-decoration: underline;
 }
 
-/* footer-first */
 .footer-first {
-  /* font-family: 'NotoSans-Regular'; */
   background-color: #f4f4f6;
   color: #fff;
   padding: 20px 0 25px;
@@ -63,7 +59,6 @@
   height: 120px;
 }
 
-/* Lazada icon */
 .icon-logo-lazada-footer {
   position: absolute;
   left: 0px;
@@ -78,7 +73,6 @@
   display: block;
 }
 
-/* Happy Shopping / Download App */
 .lzd-app-download-text {
   position: absolute;
   left: 57px;
@@ -98,14 +92,14 @@
   color: #0f136d;
 }
 
-/* App store buttons */
 .store-links {
   position: absolute;
   left: 218px;
   top: 26px;
+  max-width: calc(100% - 218px);
+  box-sizing: border-box;
 }
 
-/* Har store link */
 .store-links a {
   display: block;
   width: 126px;
@@ -118,7 +112,6 @@
   display: block;
 }
 
-/* First two stores side-by-side */
 .store-links a:nth-child(1),
 .store-links a:nth-child(2) {
   position: absolute;
@@ -159,6 +152,9 @@
   padding: 0 !important;
   margin: 0;
 }
+.footer-second .row{
+  gap: 83px;
+}
 
 .footer-second .col-lg-4:first-child {
   position: absolute;
@@ -183,7 +179,6 @@
 
 .lzd-icon-payment-daraz {
   display: inline-block;
-  /* width: 100%; */
   height: 28px;
   margin-right: 7px;
   margin-bottom: 4px;
@@ -219,39 +214,6 @@
   height: 100%;
   object-fit: contain;
 }
-
-/* 
-.footer-second {
-  background-color: #ffffff;
-  padding: 24px 0 25px;
-}
-
-.footer-second .lzd-footer-h3 {
-  color: #183544;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 2.2em;
-  margin-bottom: 12px;
-  margin-top: 0;
-}
-
-.footer-second .payment-card-list .lzd-icon-payment-daraz {
-  display: inline-block;
-  margin: 0 6px 6px 0;
-}
-
-.footer-second .payment-card-list .lzd-icon-payment-daraz img {
-  height: 28px;
-  object-fit: contain;
-}
-
-.footer-second .lzd-footer-verified-item img {
-  height: 41px;
-}
-
-.lzd-footer-inner {
-  overflow: hidden;
-} */
 
 .footer-third {
   padding: 60px 0 18px;
@@ -341,11 +303,9 @@
 
 /* footer-fourth */
 .footer-fourth {
-  /* font-family: 'NotoSans-Regular'; */
   background-color: #ffffff;
   color: #606060;
   padding: 40px 0;
-  /* border-top: 1px solid #e8e8e8; */
 }
 
 .footer-fourth .lzd-footer-title {
@@ -382,8 +342,6 @@
   display: inline-block;
   margin-left: 7px;
   margin-top: 0;
-
-  /* font-family: 'Roboto-Regular', sans-serif; */
   font-weight: 400;
   font-size: 14px;
   line-height: 28px;

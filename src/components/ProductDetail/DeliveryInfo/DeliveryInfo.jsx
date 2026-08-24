@@ -105,7 +105,7 @@ export default function DeliveryInfo({ delivery }) {
               <p>Download app to enjoy exclusive discounts!</p>
             </div>
           </div>
-          <p class="guideApp-mobile"><i ></i> Scan with mobile</p>
+          <p className="guideApp-mobile"><i ></i> Scan with mobile</p>
         </div>
       </div>
 
