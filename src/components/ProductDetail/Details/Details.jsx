@@ -3,12 +3,12 @@ import './Details.css';
 const Details = ({ product }) => {
   if (!product) return null;
 
-  const { name, details = [], specifications = [] } = product;
+  const { title, details = [], specifications = [] } = product;
 
   return (
     <div className="product-details-card">
       <div className="pd-header">
-        <h3 className="pd-title">Product details of {name}</h3>
+        <h3 className="pd-title">Product details of {title.value}</h3>
       </div>
 
       <div className="pd-body">

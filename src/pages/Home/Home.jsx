@@ -8,10 +8,10 @@ import './Home.css';
 function Home() {
   return (
     <section id={SECTIONS.CONTENT} className="home-main-section px-lg-0 px-3">
-      <div className="mui-zebra-page">
+      <div className="home-page">
         <div className='view'>
-          <div id="recyclerview" className="rax-scrollview rax-scrollview-vertical">
-            <div className="rax-scrollview-webcontainer home-content">
+          <div className="scrollview">
+            <div className="home-content">
               <div className="hero-section">
                 <div className="container p-0">
                   <div className="d-flex flex-row align-items-center">

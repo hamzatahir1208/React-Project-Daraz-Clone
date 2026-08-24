@@ -4,10 +4,6 @@
   --dz-orange-soft: #ffe1d2;
 }
 
-.home-content {
-  min-height: 1770px;
-}
-
 .dz-header {
   width: 100%;
   font-family: "Roboto-Regular", sans-serif;
@@ -236,6 +232,9 @@ a:visited {
   overflow: hidden;
   background-color: #e9e9e9;
   box-sizing: border-box;
+}
+.hotItem--10sm:hover{
+  color: var(--dz-orange-soft);
 }
 
 .dz-navbar_mobileLinks {

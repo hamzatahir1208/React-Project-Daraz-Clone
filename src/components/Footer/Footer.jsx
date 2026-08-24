@@ -156,9 +156,8 @@ export default function Footer({ isHomePage = false }) {
 
       {/* 2 */}
       <div className="footer-second px-6">
-        <div className="container p-0">
-          <div className="row g-0">
-            <div className="col-lg-3 col-md-6 col-sm-12">
+        <div className="container p-0 d-flex align-item-center footer-second-row">
+            <div>
               <h3 className="lzd-footer-h3">Payment Methods</h3>
               <div className="payment-card-list">
                 {paymentMethods.map((pm) => (
@@ -168,11 +167,10 @@ export default function Footer({ isHomePage = false }) {
                 ))}
               </div>
             </div>
-            <div className="col-lg-3 col-md-6 col-sm-12 d-lg-block d-none">
+            <div>
               <h3 className="lzd-footer-h3">Verified by</h3>
               <div className="lzd-footer-verified-item">
                 <img src={verifiedBy} alt="Verified by Daraz" />
-              </div>
             </div>
           </div>
         </div>

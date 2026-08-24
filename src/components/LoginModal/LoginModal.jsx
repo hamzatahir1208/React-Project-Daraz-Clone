@@ -35,20 +35,17 @@ export default function LoginModal({ isOpen = true, onClose = () => { }, initial
 
   const handlePasswordSubmit = (e) => {
     e.preventDefault();
-    alert(`Login attempted with: ${formData.account}`);
     handleClose();
   };
 
   const handlePhoneSubmit = (e) => {
     e.preventDefault();
-    alert(`Code sent via WhatsApp to: ${formData.countryCode} ${formData.phone}`);
     handleClose();
   };
 
   return (
     <div
       className={`login-modal-overlay ${isClosing ? 'closing' : ''}`}
-      onClick={handleClose}
     >
       <div
         className={`login-modal-container ${isClosing ? 'closing' : ''}`}
@@ -144,10 +141,8 @@ export default function LoginModal({ isOpen = true, onClose = () => { }, initial
                   Sign up
                 </a>
               </p>
-              {activeTab === MODAL_TABS.PASSWORD ? (
+              {activeTab === 'password' && (
                 <div className="login-divider-text ">Or, login with</div>
-              ) : (
-                <div className=" phone-divider-text">Or, login with</div>
               )}
 
               <div className="login-social-row">
@@ -192,7 +187,9 @@ export default function LoginModal({ isOpen = true, onClose = () => { }, initial
                 </a>
               </p>
 
-              <div className="login-divider-text">Or, login with</div>
+              {activeTab === 'phone' && (
+                <div className="phone-divider-text ">Or, login with</div>
+              )}
 
               <div className="login-social-row">
                 <button type="button" className="login-social-item">

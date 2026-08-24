@@ -4,6 +4,7 @@
   display: inline-block;
   vertical-align: top;
   box-sizing: border-box;
+  position: relative;
   z-index: 1000;
 
 }
@@ -168,7 +169,8 @@
   top: 0;
   left: 343px;
   width: 830px;
-  height: 480px;
+  height: 550px;
   border: 1px solid #ddd;
   background-repeat: no-repeat;
+  background-color: #fff;
 }

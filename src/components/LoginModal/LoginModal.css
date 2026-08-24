@@ -259,7 +259,9 @@
   cursor: pointer;
   text-transform: uppercase;
   margin-top: 24px;
-  transition: background-color 0.15s ease, opacity 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -298,6 +300,14 @@
   font-size: 14px;
   color: #858b9c;
   margin-top: 50px;
+  margin-bottom: 19px;
+}
+
+.phone-divider-text {
+  text-align: center;
+  font-size: 14px;
+  color: #858b9c;
+  margin-top: 77.5px;
   margin-bottom: 19px;
 }
 

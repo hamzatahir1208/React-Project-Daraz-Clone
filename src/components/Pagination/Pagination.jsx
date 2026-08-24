@@ -1,4 +1,3 @@
-import React from 'react';
 import './Pagination.css';
 
 const Pagination = ({
@@ -36,7 +35,6 @@ const Pagination = ({
       ));
     }
 
-    // When totalPages > 5
     if (currentPage <= 3) {
       return (
         <>

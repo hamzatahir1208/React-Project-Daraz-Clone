@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import './ProductGallery.css';
 
 const ZOOM_FACTOR = 3;
@@ -13,6 +13,7 @@ export default function ProductGallery({ product }) {
   const [sliderIndex, setSliderIndex] = useState(0);
 
   const imgRef = useRef(null);
+  const rafRef = useRef(null);
 
   const maxVisibleThumbnails = 5;
   const showArrows = images.length > maxVisibleThumbnails;
@@ -24,18 +25,22 @@ export default function ProductGallery({ product }) {
   };
 
   const handleMouseLeave = () => {
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
     setIsZoomed(false);
     setLensStyle({});
     setZoomBgStyle({});
   };
 
-  const handleMouseMove = (e) => {
+  const updateZoom = useCallback((clientX, clientY) => {
     const img = imgRef.current;
     if (!img) return;
 
     const rect = img.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
 
     const lensWidth = rect.width / ZOOM_FACTOR;
     const lensHeight = rect.height / ZOOM_FACTOR;
@@ -58,7 +63,19 @@ export default function ProductGallery({ product }) {
       backgroundSize: `${rect.width * ZOOM_FACTOR}px ${rect.height * ZOOM_FACTOR}px`,
       backgroundPosition: `-${lensX * ZOOM_FACTOR}px -${lensY * ZOOM_FACTOR}px`,
     });
+  }, [activeImage]);
+
+  const handleMouseMove = (e) => {
+    const { clientX, clientY } = e;
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => updateZoom(clientX, clientY));
   };
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
 
   const handlePrev = () => {
     setSliderIndex((prev) => Math.max(0, prev - 1));
@@ -69,6 +86,7 @@ export default function ProductGallery({ product }) {
   };
 
   return (
+    <>
     <div className="pdp-block__gallery">
       <div className="item-gallery" data-spm="gallery">
         <div className="gallery-preview-panel">
@@ -82,7 +100,7 @@ export default function ProductGallery({ product }) {
             <img
               className="pdp-mod-common-image gallery-preview-panel__image"
               src={activeImage}
-              alt={product?.title || 'Product Image'}
+              alt={product?.title }
             />
 
             {isZoomed && (
@@ -150,5 +168,6 @@ export default function ProductGallery({ product }) {
         </div>
       </div>
     </div>
+    </>
   );
 }

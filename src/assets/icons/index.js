@@ -15,6 +15,7 @@ import locationIcon from './location.svg';
 import messagesIcon from './messages.svg';
 import qnaAnswerIcon from './qna-answer.svg';
 import qnaQuestionIcon from './qna-question.svg';
+import qnaNullIcon from './qna-null.svg';
 import returnPolicyIcon from './return-policy.svg';
 import searchIcon from './search.svg';
 import sellerChatIcon from './seller-chat.svg';
@@ -62,10 +63,9 @@ export {
   infoIcon as InfoIcon,
   locationIcon as LocationIcon,
   messagesIcon as MessagesIcon,
-  qnaAnswerIcon as QnaAnswerIcon,
   qnaAnswerIcon as AnswerIcon,
-  qnaQuestionIcon as QnaQuestionIcon,
   qnaQuestionIcon as QuestionIcon,
+  qnaNullIcon as nullIcon,
   returnPolicyIcon as ReturnPolicyIcon,
   searchIcon as SearchIcon,
   sellerChatIcon as SellerChatIcon,

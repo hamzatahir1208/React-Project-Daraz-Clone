@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { questionIcon, answerIcon } from '../../../assets/icons';
+import { questionIcon, answerIcon, nullIcon } from '../../../assets/icons';
 import Pagination from '../../Pagination/Pagination';
 import './QnaSection.css';
 
@@ -8,16 +8,12 @@ export default function QnaSection({ product }) {
   const [currentPage, setCurrentPage] = useState(1);
 
   return (
-    <div className="pdp-block pdp-block__qna pdp-mod-qna">
       <div className="pdp-qna-card">
         <div className="pdp-qna-header">
           <h2 className="pdp-qna-title">
             Questions About This Product ({qnaList.length})
           </h2>
-
         </div>
-
-
         {qnaList.length > 0 ? (
           <>
             <div className="pdp-qna-list">
@@ -44,31 +40,36 @@ export default function QnaSection({ product }) {
                         {item.answer || 'No answer yet'}
                       </p>
                       <span className="qna-seller-meta">
-                        {product?.seller?.name } - {item.date}
+                        {product?.seller?.name} - {item.date}
                       </span>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
-
+            
+            <div className="qna-footer">
             <Pagination
               currentPage={currentPage}
               totalPages={1201}
               onPageChange={setCurrentPage}
               className="qna-pagination"
             />
+            </div>
           </>
         ) : (
           <div className="pdp-qna-empty">
-            <div className="qna-empty-icon">?</div>
+            <div className="qa-null-wrap">
+              <i className="qa-null-icon">
+                <img src={nullIcon} alt="Answer" />
+              </i>
+            </div>
             <p className="qna-empty-title">There are no questions yet.</p>
             <p className="qna-empty-subtitle">
-              Ask the seller now and their answer will show here.
+              <a href="#">Login</a> or <a href="#">Register</a> to ask the seller now and answer will show here.
             </p>
           </div>
         )}
       </div>
-    </div>
   );
 }
