@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { questionIcon, answerIcon } from '../../../assets/icons';
 import Pagination from '../../Pagination/Pagination';
 import './QnaSection.css';

@@ -2,6 +2,7 @@
   width: 988px;
   margin-top: 12px;
   box-sizing: border-box;
+  max-width: 100%;
 }
 
 .pdp-qna-card {

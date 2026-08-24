@@ -3,6 +3,8 @@
     width: 988px;
     margin-top: 12px;
     box-sizing: border-box;
+    max-width: 100%;
+
 }
 
 .pd-header {
@@ -60,9 +62,9 @@
 }
 
 .pd-spec-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 40px;
 }
 
 .pd-spec-row {

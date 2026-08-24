@@ -70,7 +70,7 @@ export default function ProductDetail() {
   }
 
   return (
-    <div className="wrapper">
+    <div className="wrapper px-lg-0 px-3">
 
       <div className="px-6 breadcrumb-wrapper">
         <nav aria-label="breadcrumb" className="breadcrumb-body">
@@ -98,7 +98,6 @@ export default function ProductDetail() {
 
                 <div className="product-meta-row d-flex">
 
-                  {/* <div className='my-auto'> */}
                     <span className="product-rating-stars d-flex">
                       {Array.from({ length: Math.round(product.rating) }).map((_, i) => (
                         <img key={`star-${i + 1}`} src="/icons/star.png" alt="" className="star" />
@@ -107,9 +106,7 @@ export default function ProductDetail() {
                     </span>
                     <span className='ms-1 text-muted'>|</span>
                     <span className="ms-1 star-rating"> 304 Answered Questions</span>
-                  {/* </div> */}
 
-                  {/* <div> */}
                     <div className="meta-icons">
                       <span className='i-left'>
                         <img className='share-icon' src={shareIcon} alt="share" />
@@ -119,7 +116,6 @@ export default function ProductDetail() {
                       </span>
                     </div>
                   </div>
-                {/* </div> */}
                 <div className='product-meta-brand d-flex justify-content-start gap-1'>
                   <p className='text-dull'> Brand: </p>
                   <span className="ms-1">{product.brand || 'No Brand'}</span>
