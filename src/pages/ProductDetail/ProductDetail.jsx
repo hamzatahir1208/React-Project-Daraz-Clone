@@ -43,7 +43,7 @@ export default function ProductDetail() {
   useEffect(() => {
     setLoading(true);
     getProductById(id).then((data) => {
-      setProduct(data);
+      setProduct(false);
       setLoading(false);
     });
   }, [id]);
@@ -51,7 +51,7 @@ export default function ProductDetail() {
   if (loading) {
     return (
       <div className="container text-center py-5" style={{ minHeight: '60vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-        <div className="spinner-border text-warning" role="status" style={{ width: '3rem', height: '3rem' }}>
+        <div className="spinner-border text-daraz" role="status" style={{ width: '3rem', height: '3rem' }}>
           <span className="visually-hidden">Loading...</span>
         </div>
         <p className="mt-3 text-muted">Loading product details...</p>
@@ -62,9 +62,8 @@ export default function ProductDetail() {
   if (!product) {
     return (
       <div className="container text-center py-5" style={{ minHeight: '60vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-        <h2 className="display-6 fw-bold text-danger mb-3">Product Not Found</h2>
+        <h2 className="display-6 fw-bold text-daraz mb-3">Product Not Found</h2>
         <p className="text-muted">The product with ID <strong>{id}</strong> could not be found.</p>
-        <Link to={ROUTES.HOME} className="btn btn-warning mt-3 px-4 py-2 text-white fw-bold">Back to Home</Link>
       </div>
     );
   }
