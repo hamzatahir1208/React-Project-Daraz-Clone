@@ -43,7 +43,7 @@ export default function ProductDetail() {
   useEffect(() => {
     setLoading(true);
     getProductById(id).then((data) => {
-      setProduct(false);
+      setProduct(data);
       setLoading(false);
     });
   }, [id]);
