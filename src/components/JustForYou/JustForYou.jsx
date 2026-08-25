@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { getAllProducts } from '../../services/productService';
+import { getJustForYouProducts } from '../../services/productService';
 import { SECTIONS, ROUTES, CONTENT } from '../../constants';
 import './JustForYou.css';
 
@@ -8,9 +8,8 @@ export default function JustForYou() {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    getAllProducts().then((data) => {
-      const jfyProducts = data.filter((item) => !item.isFlashSale);
-      setProducts(jfyProducts.length ? jfyProducts : data);
+    getJustForYouProducts().then((data) => {
+      setProducts(data);
     });
   }, []);
 

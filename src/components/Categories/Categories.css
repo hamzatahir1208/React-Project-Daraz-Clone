@@ -17,11 +17,11 @@
 }
 
 .category-col {
-  flex: 0 0 12.5%;
+  flex: 1 1 12.5%;
   max-width: 12.5%;
   border-bottom: 1px solid #e2e2e2;
   border-right: 1px solid #e2e2e2;
-  box-sizing: border-border-box;
+  box-sizing: border-box;
   height: 148.5px;
   padding-top: 16px;
 }

@@ -9,6 +9,11 @@ export const getFlashSaleProducts = async () => {
   return Promise.resolve(flashSaleProducts);
 };
 
+export const getJustForYouProducts = async () => {
+  const flashSaleProducts = productsData.filter((product) => !product.isFlashSale);
+  return Promise.resolve(flashSaleProducts);
+};
+
 export const getProductById = async (id) => {
   const product = productsData.find((item) => String(item.id) === String(id));
   return Promise.resolve(product || null);

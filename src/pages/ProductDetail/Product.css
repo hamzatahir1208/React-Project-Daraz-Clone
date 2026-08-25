@@ -1,6 +1,6 @@
 .product-detail-container {
   background-color: #eff0f5;
-  padding-top: 0;
+  padding-top: 12px;
   padding-bottom: 40px;
   font-family: "Roboto", sans-serif;
 }
@@ -135,8 +135,8 @@
 .heart-icon {
   height: 24px;
   position: absolute;
-  right: 6px;
-  top: -20.5px;
+  right: 5px;
+  top: -21.5px;
 }
 
 .star-rating {

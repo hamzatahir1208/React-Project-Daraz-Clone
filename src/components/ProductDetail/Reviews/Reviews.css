@@ -10,7 +10,7 @@
 
 .rv-header {
   background: #f8f8f8;
-  padding: 18px 24px;
+  padding: 16px 24px;
 }
 
 .rv-title {
@@ -54,8 +54,8 @@
 .rv-summary {
   display: flex;
   align-items: flex-start;
-  gap: 70px;
-  padding: 50px 24px 24px;
+  gap: 68px;
+  padding: 37px 24px 24px;
   border-bottom: 1px solid #eee;
 }
 
@@ -64,22 +64,23 @@
   flex-direction: column;
   gap: 4px;
   min-width: 120px;
+  margin-top: 5px;
 }
 
 .rv-score {
-  font-size: 42px;
+  font-size: 48px;
   font-weight: 400;
   color: #1a1a2e;
   line-height: 1;
 }
 
 .rv-score-out {
-  font-size: 20px;
+  font-size: 32px;
   color: #9a9a9a;
 }
 
 .rv-count {
-  margin: 4px 0 0;
+  margin: 0;
   font-size: 12px;
   color: #6b6b6b;
 }
@@ -87,15 +88,15 @@
 .rv-breakdown {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   flex: 1;
-  max-width: 340px;
+  max-width: 280px;
 }
 
 .rv-breakdown-row {
   display: flex;
   align-items: center;
-  gap: 35px;
+  gap: 25px;
 }
 
 .rv-breakdown-row .rv-star-sm {
@@ -105,7 +106,7 @@
 
 .rv-bar-track {
   flex: 1;
-  height: 8px;
+  height: 10px;
   background: #eee;
   overflow: hidden;
 }
@@ -116,7 +117,7 @@
 }
 
 .rv-breakdown-count {
-  width: 30px;
+  width: 20px;
   text-align: left;
   font-size: 12px;
   color: #1a1a2e;
@@ -127,12 +128,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 24px;
+  padding: 12px 24px;
   border-bottom: 1px solid #eee;
 }
 
 .rv-toolbar-title {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   color: #1a1a2e;
 }
@@ -171,7 +172,7 @@
 }
 
 .rv-item {
-  padding: 20px 24px;
+  padding: 16px 24px;
   border-bottom: 1px solid #eee;
 }
 
@@ -191,7 +192,7 @@
 .rv-images {
   display: flex;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .rv-image {

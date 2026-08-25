@@ -29,7 +29,7 @@ export default function Navbar({ isHomePage = false }) {
                 if (scrollY >= NAVBAR_SCROLL.TOPBAR_HIDE_THRESHOLD) {
                     setIsScrolled(true);
                 }
-                
+
                 if (scrollY >= NAVBAR_SCROLL.HOME_HIDE_THRESHOLD) {
                     setIsHomeScrolled(true);
                 }
@@ -40,9 +40,9 @@ export default function Navbar({ isHomePage = false }) {
 
                 lastScrollY.current = scrollY;
                 ticking.current = false;
-                if (!isHomePage){
+                if (!isHomePage) {
                     setIsHomeScrolled(true);
-                    
+
                 }
             });
         };
@@ -62,6 +62,18 @@ export default function Navbar({ isHomePage = false }) {
         setModalMode(mode);
         setIsLoginModalOpen(true);
     };
+
+    useEffect(() => {
+        if (isLoginModalOpen) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+
+        return () => {
+            document.body.style.overflow = '';
+        };
+    }, [isLoginModalOpen]);
 
     return (
         <>
@@ -156,6 +168,9 @@ export default function Navbar({ isHomePage = false }) {
                             <ul className="dz-navbar_mobileLinks text-decoration-none d-lg-none list-unstyled d-flex flex-column gap-2 pt-2 pb-3 mb-0 border-top border-white border-opacity-25">
                                 <li>
                                     <a href="#save-more">Save More on App</a>
+                                </li>
+                                <li>
+                                    <a href="#cart">Cart</a>
                                 </li>
                                 <li>
                                     <a href="#sell">Sell on Daraz</a>

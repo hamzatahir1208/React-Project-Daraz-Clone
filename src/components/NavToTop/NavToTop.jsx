@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { NAV_TO_TOP, SECTIONS } from '../../constants';
 import './NavToTop.css';
 
@@ -73,7 +73,7 @@ const NavToTop = () => {
     <div className={`hp-pc-lift-nav-container ${isVisible ? 'show' : ''} d-lg-block d-none`}>
       <div className="scroll-to-top-box" onClick={scrollToTop}>
         <div className="hp-pc-lift-nav-text">
-          <i className="bi bi-chevron-up"></i>
+          <i className="bi bi-chevron-up arrow-up"></i>
         </div>
       </div>
       {navItems.map((item) => {
@@ -85,7 +85,7 @@ const NavToTop = () => {
             onClick={() => scrollToSection(item.id)}
           >
             <div className="hp-pc-lift-nav-text">
-              <i className={`bi ${item.icon}`}></i>
+              <i className={`bi ${item.icon} icon-margin`}></i>
               <span className="hovered-text">{item.label}</span>
             </div>
           </div>

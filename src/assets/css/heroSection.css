@@ -1,8 +1,6 @@
-/* Hero Section & Swiper Styling - Exact Scraped Daraz Properties */
 
 .hero-section {
   width: 100%;
-  /* padding-top: 10px; */
 }
 
 .hero-container-inner {
@@ -10,7 +8,6 @@
   margin: 0 auto;
   height: 344px;
 }
-/* Right Download Module - Width 194px, Height 344px */
 .pc-download-module {
   background: linear-gradient(90deg, #fff, hsla(0, 0%, 100%, 0)),
     linear-gradient(179.27deg, #ffedd6 .83%, #ffc3e3 46.78%, #fff 99.57%),
@@ -22,7 +19,6 @@
 }
 
 
-/* Part 1: Header (Logo + Title) */
 .pc-download-module .module-header {
   display: flex;
   align-items: center;
@@ -35,7 +31,6 @@
 }
 
 .pc-download-module .logo img {
-  /* width: 100%; */
   height: 100%;
   object-fit: contain;
 }
@@ -49,7 +44,6 @@
   max-width: 138px;
 }
 
-/* Part 2: Module Content (Banner + Voucher Icons) */
 .pc-download-module .module-content {
   background-image: url('https://img.lazcdn.com/g/tps/imgextra/i2/O1CN01tceZus1IewufOY1tZ_!!6000000000919-2-tps-364-316.png');
   background-repeat: no-repeat;
@@ -134,7 +128,6 @@
   max-width: 82px;
 }
 
-/* Part 3: Module QR Code & Download Buttons */
 .pc-download-module .module-qr {
   margin-top: 6px;
 }

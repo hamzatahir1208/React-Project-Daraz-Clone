@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { MODAL_TABS, CONTENT, EXTERNAL_URLS } from '../../constants';
 import { closeIcon, eyeIcon, eyeCloseIcon, googleIcon, facebookIcon } from '../../assets/icons';
 import './LoginModal.css';
 
-export default function LoginModal({ isOpen = true, onClose = () => { }, initialTab = MODAL_TABS.PASSWORD }) {
+export default function LoginModal({ isOpen = false, onClose = () => { }, initialTab = MODAL_TABS.PASSWORD }) {
   const [activeTab, setActiveTab] = useState(initialTab);
   const [isClosing, setIsClosing] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -52,7 +52,6 @@ export default function LoginModal({ isOpen = true, onClose = () => { }, initial
         onClick={(e) => e.stopPropagation()}
         onAnimationEnd={handleAnimationEnd}
       >
-        {/* Close Button */}
         <button
           type="button"
           className="login-modal-close-btn"
@@ -62,27 +61,27 @@ export default function LoginModal({ isOpen = true, onClose = () => { }, initial
           <img src={closeIcon} alt="Close" />
         </button>
 
-        {/* Tabs Header */}
-        <div className="login-modal-tabs">
-          <button
-            type="button"
-            className={`login-tab ${activeTab === MODAL_TABS.PASSWORD ? 'active' : ''}`}
-            onClick={() => setActiveTab(MODAL_TABS.PASSWORD)}
-          >
-            Password
-          </button>
-          <span className="login-tab-divider" />
-          <button
-            type="button"
-            className={`login-tab ${activeTab === MODAL_TABS.PHONE ? 'active' : ''}`}
-            onClick={() => setActiveTab(MODAL_TABS.PHONE)}
-          >
-            Phone Number
-          </button>
+        <div className="login-modal-region login-modal-region-header">
+          <div className="login-modal-tabs">
+            <button
+              type="button"
+              className={`login-tab ${activeTab === MODAL_TABS.PASSWORD ? 'active' : ''}`}
+              onClick={() => setActiveTab(MODAL_TABS.PASSWORD)}
+            >
+              Password
+            </button>
+            <span className="login-tab-divider" />
+            <button
+              type="button"
+              className={`login-tab ${activeTab === MODAL_TABS.PHONE ? 'active' : ''}`}
+              onClick={() => setActiveTab(MODAL_TABS.PHONE)}
+            >
+              Phone Number
+            </button>
+          </div>
         </div>
 
-        {/* Form Body */}
-        <div className="login-modal-body">
+        <div className="login-modal-region login-modal-region-body">
           {activeTab === MODAL_TABS.PASSWORD ? (
             <form className="login-form-password" onSubmit={handlePasswordSubmit}>
               <div className="login-field-group">
@@ -134,27 +133,12 @@ export default function LoginModal({ isOpen = true, onClose = () => { }, initial
               <button type="submit" className="login-submit-btn">
                 LOGIN
               </button>
-
               <p className="login-signup-text">
                 Don't have an account?
                 <a href="#signup" className="login-signup-link" onClick={(e) => e.preventDefault()}>
                   Sign up
                 </a>
               </p>
-              {activeTab === 'password' && (
-                <div className="login-divider-text ">Or, login with</div>
-              )}
-
-              <div className="login-social-row">
-                <button type="button" className="login-social-item">
-                  <img src={googleIcon} alt="Google" className="social-icon" />
-                  <span>Google</span>
-                </button>
-                <button type="button" className="login-social-item">
-                  <img src={facebookIcon} alt="Facebook" className="social-icon" />
-                  <span>Facebook</span>
-                </button>
-              </div>
             </form>
           ) : (
             <form className="login-form-phone" onSubmit={handlePhoneSubmit}>
@@ -179,33 +163,31 @@ export default function LoginModal({ isOpen = true, onClose = () => { }, initial
                 />
                 <span>Send code via Whatsapp</span>
               </button>
-
               <p className="login-signup-text">
                 Don't have an account?
                 <a href="#signup" className="login-signup-link" onClick={(e) => e.preventDefault()}>
                   Sign up
                 </a>
               </p>
-
-              {activeTab === 'phone' && (
-                <div className="phone-divider-text ">Or, login with</div>
-              )}
-
-              <div className="login-social-row">
-                <button type="button" className="login-social-item">
-                  <img src={googleIcon} alt="Google" className="social-icon" />
-                  <span>Google</span>
-                </button>
-                <button type="button" className="login-social-item">
-                  <img src={facebookIcon} alt="Facebook" className="social-icon" />
-                  <span>Facebook</span>
-                </button>
-              </div>
             </form>
           )}
+        </div>
+
+        <div className="login-modal-region login-modal-region-footer">
+          <div className="login-divider-text">Or, login with</div>
+
+          <div className="login-social-row">
+            <button type="button" className="login-social-item">
+              <img src={googleIcon} alt="Google" className="social-icon" />
+              <span>Google</span>
+            </button>
+            <button type="button" className="login-social-item">
+              <img src={facebookIcon} alt="Facebook" className="social-icon" />
+              <span>Facebook</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
   );
 }
-

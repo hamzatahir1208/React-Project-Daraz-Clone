@@ -238,14 +238,17 @@ a:visited {
 }
 
 .dz-navbar_mobileLinks {
-  background-color: #eccab9;
+  background-color: var(--dz-orange);
   margin-top: 10px;
 }
 
 .dz-navbar_mobileLinks li {
-  padding: 10px;
+  padding: 5px 20px;
+  border-bottom: 1px solid var(--dz-orange);
 }
 
 .dz-navbar_mobileLinks li a {
-  color: #212121;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
 }
