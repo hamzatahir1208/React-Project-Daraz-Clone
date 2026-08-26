@@ -88,11 +88,11 @@ function Home() {
                   </div>
                 </div>
               </div>
-              <div className="ad-card px-6">
+              {/* <div className="ad-card px-6">
                 <a href="#">
                   <img src={EXTERNAL_URLS.HOME_AD_BANNER} alt="Ad" />
                 </a>
-              </div>
+              </div> */}
 
               <FlashSale />
               <Categories />
