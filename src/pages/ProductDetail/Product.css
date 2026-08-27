@@ -27,7 +27,7 @@
   padding-top: 16px;
 }
 
-.breadcrumb-body .breadcrumb-item+.breadcrumb-item::before {
+.breadcrumb-body .breadcrumb-item + .breadcrumb-item::before {
   content: "\f285";
   font-family: "bootstrap-icons";
   font-size: 13px;
@@ -43,7 +43,7 @@
   line-height: 1.13em;
 }
 
-.breadcrumb-text-wrap{
+.breadcrumb-text-wrap {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -416,4 +416,17 @@
   font-size: 8px;
   font-weight: 700;
   line-height: 1;
+}
+
+.loading-card {
+  min-height: "60vh";
+  display: "flex";
+  flex-direction: "column";
+  justify-content: "center";
+  align-items: "center";
+}
+
+.spinner-border {
+  width: "3rem";
+  height: "3rem";
 }

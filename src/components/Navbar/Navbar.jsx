@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import LoginModal from "../LoginModal/LoginModal";
-import "../../assets/css/navbar.css";
+import './Navbar.css';
 import logo from "../../assets/logo.png";
 import Dropdown from "../Dropdown/Dropdown";
 import { NAVBAR_SCROLL, MODAL_MODES, ROUTES } from "../../constants";
@@ -82,22 +82,22 @@ export default function Navbar({ isHomePage = false }) {
                 <div className={`dz-topbar ${isScrolled ? "dz-topbar--hidden" : ""}`}>
                     <div className="container-fluid g-0 px-6">
                         <ul className="dz-topbar__links d-flex justify-content-end align-items-center list-unstyled mb-0 gap-lg-0 gap-md-4 gap-3 g-0">
-                            <li className="d-none d-md-block">
+                            <li className="d-lg-block d-none">
                                 <a href="#save-more">SAVE MORE ON APP</a>
                             </li>
-                            <li>
+                            <li className="d-lg-block d-none">
                                 <a href="#sell">SELL ON DARAZ</a>
                             </li>
-                            <li className="d-none d-sm-block">
+                            <li className="d-lg-block d-none">
                                 <a href="#help">HELP &amp; SUPPORT</a>
                             </li>
-                            <li>
+                            <li className="d-lg-block d-none">
                                 <a href="#login" onClick={(e) => openLogin(e, MODAL_MODES.LOGIN)}>LOGIN</a>
                             </li>
-                            <li>
+                            <li className="d-lg-block d-none">
                                 <a href="#signup" onClick={(e) => openLogin(e, MODAL_MODES.REGISTER)}>SIGN UP</a>
                             </li>
-                            <li className="d-none d-lg-block">
+                            <li className="d-lg-block d-none">
                                 <a href="#lang">زبان تبدیل کریں</a>
                             </li>
                         </ul>

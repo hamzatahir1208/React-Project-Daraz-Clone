@@ -8,9 +8,18 @@
     width: 100%;
 }
 
-/* Left Swiper Slider - Width 988px */
+/* Swiper Slider */
+/* .hero-swiper-wrap {
+  width: 988px;
+  height: 344px;
+  position: relative;
+  background-color: #f6f6f6;
+  overflow: hidden;
+} */
 .hero-swiper-wrap {
   width: 988px;
+  min-width: 0;
+  flex-shrink: 1;
   height: 344px;
   position: relative;
   background-color: #f6f6f6;

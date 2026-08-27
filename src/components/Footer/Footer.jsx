@@ -157,7 +157,7 @@ export default function Footer({ isHomePage = false }) {
       {/* 2 */}
       <div className="footer-second px-6">
         <div className="container p-0 d-flex align-item-center footer-second-row">
-            <div>
+            <div className='px-lg-0 px-3'>
               <h3 className="lzd-footer-h3">Payment Methods</h3>
               <div className="payment-card-list">
                 {paymentMethods.map((pm) => (
@@ -167,7 +167,7 @@ export default function Footer({ isHomePage = false }) {
                 ))}
               </div>
             </div>
-            <div>
+            <div className='px-lg-0 px-3'>
               <h3 className="lzd-footer-h3">Verified by</h3>
               <div className="lzd-footer-verified-item">
                 <img src={verifiedBy} alt="Verified by Daraz" />
@@ -216,7 +216,7 @@ export default function Footer({ isHomePage = false }) {
       {/* 4 */}
       <div className="footer-fourth">
           <div className="row g-0 px-6">
-            <div className="col-lg-6 col-12">
+            <div className="col-lg-6 col-12 px-lg-0 px-3">
               <h3 className="lzd-footer-title">Daraz International</h3>
               <div className="lzd-footer-venture-list">
                 {internationalVentures.map((country) => (
@@ -236,7 +236,7 @@ export default function Footer({ isHomePage = false }) {
               </div>
             </div>
 
-            <div className="col-lg-3 col-6 pt-lg-0 pt-3">
+            <div className="col-lg-3 col-6 pt-lg-0 pt-3 px-lg-0 px-3">
               <h3 className="lzd-footer-title">Follow Us</h3>
               <div className="lzd-follow-us-icon-list">
                 {socialLinks.map((social) => (
@@ -253,7 +253,7 @@ export default function Footer({ isHomePage = false }) {
               </div>
             </div>
 
-            <div className="col-lg-3 col-6 pt-lg-0 pt-3">
+            <div className="col-lg-3 col-6 pt-lg-0 pt-3 px-lg-0 px-3">
               <div className="lzd-footer-copyright">&copy; Daraz 2026</div>
             </div>
           </div>

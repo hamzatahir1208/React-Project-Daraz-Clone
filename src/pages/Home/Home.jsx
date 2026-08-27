@@ -1,6 +1,5 @@
 import { HeroSwiper, FlashSale, Categories, JustForYou, NavToTop } from '../../components';
 import { SECTIONS, EXTERNAL_URLS } from '../../constants';
-import '../../assets/css/heroSection.css';
 import heroLogo from '../../assets/images/hero-logo.jpg';
 import starIcon from '../../assets/images/star.png';
 import './Home.css';
