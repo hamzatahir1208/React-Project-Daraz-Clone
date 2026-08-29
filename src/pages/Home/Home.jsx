@@ -12,11 +12,11 @@ function Home() {
           <div className="scrollview">
             <div className="home-content">
               <div className="hero-section">
-                <div className="container p-0">
-                  <div className="d-flex flex-row align-items-center">
+                <div className="hero-container">
+                  <div className="hero-row">
                     <HeroSwiper />
 
-                    <div className="pc-download-module d-none d-lg-block">
+                    <div className="pc-download-module">
                       {/* Header */}
                       <div className="module-header">
                         <div className="logo">
@@ -89,9 +89,9 @@ function Home() {
                   </div>
                 </div>
                 {/* Mobile / Tablet */}
-                <div className="mobile-download-module d-md-flex d-lg-none align-items-center justify-content-between gap-2">
+                <div className="mobile-download-module">
 
-                  <div className="d-flex align-items-center gap-2 flex-shrink-0 mt-3 mt-md-0">
+                  <div className="d-flex align-items-center gap-2 flex-shrink-0">
                     <img
                       src={heroLogo}
                       alt="Daraz App Logo"
@@ -104,13 +104,13 @@ function Home() {
                   </div>
 
                   {/* Rating */}
-                  <div className="d-flex align-items-center gap-1 flex-shrink-0 mt-3 mt-md-0">
+                  <div className="d-flex align-items-center gap-1 flex-shrink-0">
                     <i className="bi bi-star-fill"></i>
                     <span className="rated-txt">4.8 Rated</span>
                   </div>
 
                   {/* Features */}
-                  <div className="d-flex align-items-center gap-2 flex-shrink-0 mt-3 mt-md-0">
+                  <div className="d-flex align-items-center gap-2 flex-shrink-0">
 
                     <div className="d-flex align-items-center gap-1">
                       <img
@@ -133,7 +133,7 @@ function Home() {
                   </div>
 
                   {/* QR + Download */}
-                  <div className="d-flex align-items-center gap-2 flex-shrink-0 mt-3 mt-md-0">
+                  <div className="d-flex align-items-center gap-2 flex-shrink-0">
 
                     <img
                       src={EXTERNAL_URLS.HERO_QR_CODE}

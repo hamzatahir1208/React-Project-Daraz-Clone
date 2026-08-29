@@ -32,20 +32,30 @@
 /* Hero section  */
 .hero-section {
   width: 100%;
+  container-type: inline-size;
+  container-name: hero;
 }
 
-.hero-container-inner {
-  width: 1188px;
+.hero-container {
+  max-width: 1188px;
+  width: 100%;
   margin: 0 auto;
-  height: 344px;
+}
+
+.hero-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
 }
 
 .pc-download-module {
   background: linear-gradient(90deg, #fff, hsla(0, 0%, 100%, 0)), linear-gradient(179.27deg, #ffedd6 .83%, #ffc3e3 46.78%, #fff 99.57%), linear-gradient(0deg, #fff, #fff);
   height: 343px;
   width: 200px;
+  flex-shrink: 0;
   padding: 6px;
   box-sizing: border-box;
+  display: none;
 }
 
 .pc-download-module .module-header {
@@ -232,8 +242,16 @@
 
 
 .mobile-download-module {
+  display: none;
   width: 100%;
   padding: 8px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 20px;
+  row-gap: 10px;
+  background-color: #fff;
 }
 
 .mobile-app-logo {
@@ -273,4 +291,24 @@
   font-size: 11px;
   white-space: nowrap;
   color: #212529;
+}
+
+/*
+  The ONE deliberate breakpoint in this section.
+  988px (swiper) + 200px (pc module) = 1188px is the real content width
+  the desktop module needs. We switch on the hero row's own available
+  width (container query), not the viewport - so an iPad Pro (1024px
+  viewport, but this container may have less usable width after page
+  chrome/padding) never wrongly gets the desktop module squeezed into
+  a space it doesn't fit, and any device that genuinely has >=1188px
+  of room here gets the pixel-perfect desktop version, unchanged.
+*/
+@container hero (min-width: 1188px) {
+  .pc-download-module {
+    display: block;
+  }
+
+  .mobile-download-module {
+    display: none;
+  }
 }
