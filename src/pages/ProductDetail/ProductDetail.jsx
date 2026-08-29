@@ -12,6 +12,7 @@ export default function ProductDetail() {
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(PRODUCT_QUANTITY.MIN);
   const [selectedSku, setSelectedSku] = useState(0);
+  const [selectedAddress, setSelectedAddress] = useState('');
 
 
   const increaseQuantity = () => {
@@ -44,6 +45,7 @@ export default function ProductDetail() {
     setLoading(true);
     getProductById(id).then((data) => {
       setProduct(data);
+      setSelectedAddress(data?.delivery?.location ?? '');
       setLoading(false);
     });
   }, [id]);
@@ -197,7 +199,11 @@ export default function ProductDetail() {
               </div>
 
               <div className="col-auto">
-                <DeliveryInfo delivery={product.delivery} />
+                <DeliveryInfo
+                  delivery={product.delivery}
+                  selectedAddress={selectedAddress}
+                  onSelectAddress={setSelectedAddress}
+                />
                 <SellerInfo seller={product.seller} />
               </div>
             </div>

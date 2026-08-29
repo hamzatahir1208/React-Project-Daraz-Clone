@@ -1,11 +1,36 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { REVIEWS_CONFIG } from "../../../constants";
+import Popover from "../../Popover/Popover";
 import Pagination from "../../Pagination/Pagination";
+import FilterMenu from "./FilterMenu";
+import SortMenu from "./SortMenu";
 import "./Reviews.css";
 
 const MAX_RATING = REVIEWS_CONFIG.MAX_RATING;
 
 const RATING_LEVELS = [5, 4, 3, 2, 1];
+const EMPTY_REVIEWS = [];
+
+const SORT_LABELS = {
+  relevance: "Relevance",
+  recent: "Recent",
+  "rating-high": "Rating: High to Low",
+  "rating-low": "Rating: Low to High",
+};
+
+const FILTER_LABELS = {
+  all: "All star",
+  5: "5 star",
+  4: "4 star",
+  3: "3 star",
+  2: "2 star",
+  1: "1 star",
+};
+
+const REVIEW_POPOVERS = {
+  SORT: "sort",
+  FILTER: "filter",
+};
 
 const Stars = ({ rating, className = "" }) => (
   <span className={`rv-star ${className}`}>
@@ -19,10 +44,45 @@ const Stars = ({ rating, className = "" }) => (
 
 const Reviews = ({ product }) => {
   const [currentPage, setCurrentPage] = useState(1);
+  const [sortBy, setSortBy] = useState("relevance");
+  const [filterByStar, setFilterByStar] = useState("all");
+  const [activePopover, setActivePopover] = useState(null);
+
+  const { title, reviews = EMPTY_REVIEWS } = product || {};
+
+  const displayedReviews = useMemo(() => {
+    const filteredReviews = filterByStar === "all"
+      ? reviews
+      : reviews.filter((review) => review.rating === filterByStar);
+
+    const sortedReviews = [...filteredReviews];
+
+    if (sortBy === "recent") {
+      sortedReviews.sort((firstReview, secondReview) => (
+        new Date(secondReview.date).getTime() - new Date(firstReview.date).getTime()
+      ));
+    } else if (sortBy === "rating-high") {
+      sortedReviews.sort((firstReview, secondReview) => secondReview.rating - firstReview.rating);
+    } else if (sortBy === "rating-low") {
+      sortedReviews.sort((firstReview, secondReview) => firstReview.rating - secondReview.rating);
+    }
+
+    return sortedReviews;
+  }, [reviews, sortBy, filterByStar]);
+
+  const handleSortSelect = (value) => {
+    setSortBy(value);
+    setCurrentPage(1);
+    setActivePopover(null);
+  };
+
+  const handleFilterSelect = (value) => {
+    setFilterByStar(value);
+    setCurrentPage(1);
+    setActivePopover(null);
+  };
 
   if (!product) return null;
-
-  const { title, reviews = [] } = product;
 
   const ratingStats = reviews.reduce(
     (stats, review) => {
@@ -99,49 +159,75 @@ const Reviews = ({ product }) => {
           <span className="rv-toolbar-title">Product Reviews</span>
 
           <div className="rv-toolbar-actions">
-            <button className="rv-toolbar-btn" type="button">
-              <i className="bi bi-arrow-down-up" />
-              <span>
-                Sort: <strong>Relevance</strong>
-              </span>
-            </button>
+            <Popover
+              className="rv-toolbar-popover"
+              contentClassName="rv-dropdown-menu rv-sort-menu"
+              isOpen={activePopover === REVIEW_POPOVERS.SORT}
+              onOpen={() => setActivePopover(REVIEW_POPOVERS.SORT)}
+              onClose={() => setActivePopover(null)}
+              trigger={(
+                <button className="rv-toolbar-btn" type="button">
+                  <i className="bi bi-arrow-down-up" />
+                  <span>
+                    Sort: <strong>{SORT_LABELS[sortBy]}</strong>
+                  </span>
+                </button>
+              )}
+            >
+              <SortMenu selectedValue={sortBy} onSelect={handleSortSelect} />
+            </Popover>
 
-            <button className="rv-toolbar-btn" type="button">
-              <i className="bi bi-funnel" />
-              <span>
-                Filter: <strong>All star</strong>
-              </span>
-            </button>
+            <Popover
+              className="rv-toolbar-popover"
+              contentClassName="rv-dropdown-menu rv-filter-menu"
+              isOpen={activePopover === REVIEW_POPOVERS.FILTER}
+              onOpen={() => setActivePopover(REVIEW_POPOVERS.FILTER)}
+              onClose={() => setActivePopover(null)}
+              trigger={(
+                <button className="rv-toolbar-btn" type="button">
+                  <i className="bi bi-funnel" />
+                  <span>
+                    Filter: <strong>{FILTER_LABELS[filterByStar]}</strong>
+                  </span>
+                </button>
+              )}
+            >
+              <FilterMenu selectedValue={filterByStar} onSelect={handleFilterSelect} />
+            </Popover>
           </div>
         </div>
 
         <div className="rv-list">
-          {reviews.map((review) => (
-            <div className="rv-item" key={review.id}>
-              <Stars rating={review.rating} className="rv-star-md" />
+          {displayedReviews.length > 0 ? (
+            displayedReviews.map((review) => (
+              <div className="rv-item" key={review.id}>
+                <Stars rating={review.rating} className="rv-star-md" />
 
-              <p className="rv-username">{review.userName}</p>
+                <p className="rv-username">{review.userName}</p>
 
-              <p className="rv-comment">{review.comment}</p>
+                <p className="rv-comment">{review.comment}</p>
 
-              {review.images?.length > 0 && (
-                <div className="rv-images">
-                  {review.images.map((src) => (
-                    <img className="rv-image" src={src} alt="" key={src} />
-                  ))}
+                {review.images?.length > 0 && (
+                  <div className="rv-images">
+                    {review.images.map((src) => (
+                      <img className="rv-image" src={src} alt="" key={src} />
+                    ))}
+                  </div>
+                )}
+
+                <div className="rv-footer">
+                  <span className="rv-helpful">
+                    <i className="bi bi-hand-thumbs-up" />
+                    {review.helpfulCount || 0}
+                  </span>
+
+                  <i className="bi bi-three-dots-vertical rv-menu" />
                 </div>
-              )}
-
-              <div className="rv-footer">
-                <span className="rv-helpful">
-                  <i className="bi bi-hand-thumbs-up" />
-                  {review.helpfulCount || 0}
-                </span>
-
-                <i className="bi bi-three-dots-vertical rv-menu" />
               </div>
-            </div>
-          ))}
+            ))
+          ) : (
+            <p className="rv-empty">No reviews match this star filter.</p>
+          )}
         </div>
 
         <Pagination

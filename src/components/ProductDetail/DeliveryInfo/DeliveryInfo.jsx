@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { CONTENT, EXTERNAL_URLS } from '../../../constants';
 import {
   infoIcon,
@@ -8,29 +9,82 @@ import {
   returnPolicyIcon,
   warrantyIcon,
 } from '../../../assets/icons';
+import Popover from '../../Popover/Popover';
+import LocationPickerContent from './LocationPickerContent';
 import './DeliveryInfo.css';
 
-export default function DeliveryInfo({ delivery }) {
+const POPOVERS = {
+  DELIVERY: 'delivery',
+  LOCATION: 'location',
+  WARRANTY: 'warranty',
+};
+
+export default function DeliveryInfo({ delivery, selectedAddress, onSelectAddress }) {
+  const [activePopover, setActivePopover] = useState(null);
+
+  const closePopover = () => setActivePopover(null);
+
+  const handleAddressSelect = (address) => {
+    onSelectAddress(address);
+    closePopover();
+  };
 
   return (
     <div className="delivery-card">
 
       <div className="section-header section-padding">
         <span className="section-title">Delivery Options</span>
-        <i className="info-icon">
-          <img src={infoIcon} alt="Info" />
-        </i>
+        <Popover
+          className="info-popover-trigger"
+          contentClassName="delivery-info-overlay delivery-options-overlay"
+          isOpen={activePopover === POPOVERS.DELIVERY}
+          onOpen={() => setActivePopover(POPOVERS.DELIVERY)}
+          onClose={closePopover}
+          trigger={(
+            <button type="button" className="info-icon" aria-label="View delivery option details">
+              <img src={infoIcon} alt="" />
+            </button>
+          )}
+        >
+          <h3 className="delivery-overlay-title">Delivery Options</h3>
+          <div className="delivery-overlay-row">
+            <img src={deliveryTruckIcon} alt="" />
+            <div>
+              <strong>Standard Delivery</strong>
+              <span>Guaranteed by {delivery?.estimatedDays}</span>
+            </div>
+            <b>{CONTENT.CURRENCY} {delivery?.fee}</b>
+          </div>
+          <div className="delivery-overlay-row">
+            <img src={collectionPointIcon} alt="" />
+            <div>
+              <strong>Standard Collection Point</strong>
+              <span>Guaranteed by {delivery?.estimatedDays}</span>
+            </div>
+            <b>{CONTENT.CURRENCY} {delivery?.fee}</b>
+          </div>
+          <div className="delivery-overlay-note">
+            {delivery?.cashOnDelivery ? 'Cash on Delivery Available' : 'Cash on Delivery Not Available'}
+          </div>
+        </Popover>
       </div>
 
       <div className="location-row section-padding">
         <i className="location-icon">
           <img src={locationIcon} alt="Location" />
         </i>
-        <button type="button" className="change-btn">
-          CHANGE
-        </button>
+        <Popover
+          className="location-popover-trigger"
+          contentClassName="delivery-info-overlay location-picker-overlay"
+          isOpen={activePopover === POPOVERS.LOCATION}
+          onOpen={() => setActivePopover(POPOVERS.LOCATION)}
+          onClose={closePopover}
+          trigger={<button type="button" className="change-btn">CHANGE</button>}
+        >
+          <LocationPickerContent onSelectAddress={handleAddressSelect} />
+        </Popover>
         <div className="location-text">
-          <span className="location-address">{delivery?.location}</span>
+          <span className="location-address">{selectedAddress}</span>
         </div>
       </div>
 
@@ -71,9 +125,34 @@ export default function DeliveryInfo({ delivery }) {
 
       <div className="section-header warranty-block section-padding">
         <span className="section-title">Return & Warranty</span>
-        <i className="info-icon">
-          <img src={infoIcon} alt="Info" />
-        </i>
+        <Popover
+          className="info-popover-trigger"
+          contentClassName="delivery-info-overlay warranty-info-overlay"
+          isOpen={activePopover === POPOVERS.WARRANTY}
+          onOpen={() => setActivePopover(POPOVERS.WARRANTY)}
+          onClose={closePopover}
+          trigger={(
+            <button type="button" className="info-icon" aria-label="View return and warranty details">
+              <img src={infoIcon} alt="" />
+            </button>
+          )}
+        >
+          <h3 className="delivery-overlay-title">Return &amp; Warranty</h3>
+          <div className="warranty-overlay-row">
+            <img src={returnPolicyIcon} alt="" />
+            <div>
+              <strong>Return policy</strong>
+              <span>{delivery?.returnPolicy}</span>
+            </div>
+          </div>
+          <div className="warranty-overlay-row">
+            <img src={warrantyIcon} alt="" />
+            <div>
+              <strong>Warranty</strong>
+              <span>{delivery?.warranty}</span>
+            </div>
+          </div>
+        </Popover>
       </div>
 
       <div className="warranty-row section-padding">

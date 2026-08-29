@@ -143,6 +143,10 @@
   gap: 24px;
 }
 
+.rv-toolbar-popover {
+  line-height: normal;
+}
+
 .rv-toolbar-btn {
   display: inline-flex;
   align-items: center;
@@ -163,6 +167,48 @@
 
 .rv-toolbar-btn i {
   font-size: 14px;
+}
+
+.rv-dropdown-menu {
+  right: 0;
+  min-width: 130px;
+  padding: 6px 0;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+  white-space: nowrap;
+}
+
+.rv-sort-menu {
+  min-width: 170px;
+}
+
+.rv-filter-menu {
+  min-width: 110px;
+}
+
+.rv-menu-options {
+  display: flex;
+  flex-direction: column;
+}
+
+.rv-menu-option {
+  width: 100%;
+  padding: 9px 14px;
+  background: none;
+  border: 0;
+  color: #424242;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+}
+
+.rv-menu-option:hover,
+.rv-menu-option:focus-visible,
+.rv-menu-option-active {
+  background: #f5f5f5;
+  color: #f57224;
+  outline: none;
 }
 
 /* review list */
@@ -227,4 +273,13 @@
   color: #6b6b6b;
   cursor: pointer;
   font-size: 16px;
+}
+
+.rv-empty {
+  margin: 0;
+  padding: 32px 24px;
+  border-bottom: 1px solid #eee;
+  color: #6b6b6b;
+  font-size: 13px;
+  text-align: center;
 }
