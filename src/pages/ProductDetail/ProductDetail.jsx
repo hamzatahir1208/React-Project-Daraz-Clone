@@ -1,0 +1,214 @@
+import { useState, useEffect } from 'react';
+import { useParams, Link } from 'react-router-dom';
+import { getProductById } from '../../services/productService';
+import { ProductGallery, DeliveryInfo, SellerInfo, QnaSection, Details, Reviews } from '../../components/ProductDetail';
+import { PRODUCT_QUANTITY, CONTENT, ROUTES } from '../../constants';
+import { shareIcon, heartIcon } from '../../assets/icons/index';
+import './Product.css';
+
+export default function ProductDetail() {
+  const { id } = useParams();
+  const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [quantity, setQuantity] = useState(PRODUCT_QUANTITY.MIN);
+  const [selectedSku, setSelectedSku] = useState(0);
+
+
+  const increaseQuantity = () => {
+    setQuantity((prev) => Math.min(prev + PRODUCT_QUANTITY.STEP, PRODUCT_QUANTITY.MAX));
+  };
+
+  const decreaseQuantity = () => {
+    setQuantity((prev) => Math.max(prev - PRODUCT_QUANTITY.STEP, PRODUCT_QUANTITY.MIN));
+  };
+
+  const handleInputChange = (e) => {
+    const value = e.target.value;
+    if (value === "") {
+      setQuantity("");
+      return;
+    }
+    const number = Number(value);
+    if (!isNaN(number)) {
+      setQuantity(Math.min(Math.max(number, PRODUCT_QUANTITY.MIN), PRODUCT_QUANTITY.MAX));
+    }
+  };
+
+  const handleInputBlur = () => {
+    if (quantity === "" || quantity < PRODUCT_QUANTITY.MIN) {
+      setQuantity(PRODUCT_QUANTITY.MIN);
+    }
+  };
+
+  useEffect(() => {
+    setLoading(true);
+    getProductById(id).then((data) => {
+      setProduct(data);
+      setLoading(false);
+    });
+  }, [id]);
+
+  if (loading) {
+    return (
+      <div className="container text-center py-5 loading-card" >
+        <div className="spinner-border text-daraz" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+        <p className="mt-3 text-muted">Loading product details...</p>
+      </div>
+    );
+  }
+
+  if (!product) {
+    return (
+      <div className="container text-center py-5 loading-card" >
+        <h2 className="display-6 fw-bold text-daraz mb-3">Product Not Found</h2>
+        <p className="text-muted">The product with ID <strong>{id}</strong> could not be found.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="wrapper px-lg-0 px-3">
+
+      <div className="px-6 breadcrumb-wrapper">
+        <nav aria-label="breadcrumb" className="breadcrumb-body">
+          <ol className="breadcrumb style-none">
+            <li className="breadcrumb-item">
+              <Link to={ROUTES.HOME} className="text-decoration-none text-secondary">Health & Beauty</Link>
+            </li>
+            <li className="breadcrumb-item active text-truncate" aria-current="page">
+              {product.title}
+            </li>
+          </ol>
+        </nav>
+      </div>
+      <div className="product-detail-container">
+        <div className="px-6">
+          <div className="product-detail-card">
+            <div className="row g-0">
+              <div className="col-auto">
+                <ProductGallery product={product} />
+              </div>
+
+              <div className="col product-info">
+
+                <h1 className="product-info-title">{product.title}</h1>
+
+                <div className="product-meta-row d-flex">
+
+                    <span className="product-rating-stars d-flex">
+                      {Array.from({ length: Math.round(product.rating) }).map((_, i) => (
+                        <img key={`star-${i + 1}`} src="/icons/star.png" alt="" className="star" />
+                      ))}
+                      <span className='ms-2 star-rating'>Ratings {product.rating}</span>
+                    </span>
+                    <span className='ms-1 text-muted'>|</span>
+                    <span className="ms-1 star-rating"> 304 Answered Questions</span>
+
+                    <div className="meta-icons">
+                      <span className='i-left'>
+                        <img className='share-icon' src={shareIcon} alt="share" />
+                      </span>
+                      <span>
+                        <img className='heart-icon' src={heartIcon} alt="like" />
+                      </span>
+                    </div>
+                  </div>
+                <div className='product-meta-brand d-flex justify-content-start gap-1'>
+                  <p className='text-dull'> Brand: </p>
+                  <span className="ms-1">{product.brand || 'No Brand'}</span>
+                  <span className='ms-1 text-muted'>|</span>
+                  <span className="ms-1"> More Products from</span>
+                  <span className="ms-1">{product.brand || 'No Brand'}</span>
+
+                </div>
+
+                <div className="product-price-section">
+                  <div className="product-current-price">{CONTENT.CURRENCY} {product.discountPrice}</div>
+                  <div className="product-original-price-wrap">
+                    <span className="product-original-price">{CONTENT.CURRENCY} {product.price}</span>
+                    <span className="product-discount-tag">{product.discountPercent}</span>
+                  </div>
+                </div>
+
+                <div className="product-sku">
+                  <h6 className="sku-title">Sku</h6>
+
+                  <div className='sku-hug'>
+                    {product.variations.map((option, index) => {
+                      const isSelected = selectedSku === index;
+
+                      return (
+                        <div className="sku-option-group" key={option.id}>
+                          <div className="sku-option-header">
+                            <span className="sku-option-name">
+                            </span>
+                          </div>
+                          <div className="sku-options">
+                            <button
+                              type="button"
+                              className={`sku-option ${isSelected ? "sku-option-selected" : ""
+                                }`}
+                              onClick={() => setSelectedSku(index)}
+                            >
+                              <img
+                                src={option.image}
+                                alt={option.name}
+                                className="sku-option-image"
+                              />
+
+                              {isSelected && (
+                                <span className="sku-selected-check"></span>
+                              )}
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="product-quantity">
+                  <h6 className="quantity-title">Quantity</h6>
+
+                  <div className="quantity-selector">
+                    <button type="button" className="quantity-btn quantity-decrease"
+                      onClick={decreaseQuantity} disabled={quantity <= PRODUCT_QUANTITY.MIN}  >
+                      −
+                    </button>
+
+                    <input type="number" className="quantity-input" value={quantity}
+                      min={PRODUCT_QUANTITY.MIN} max={PRODUCT_QUANTITY.MAX} onChange={handleInputChange} onBlur={handleInputBlur}
+                    />
+
+                    <button type="button" className="quantity-btn quantity-increase"
+                      onClick={increaseQuantity} disabled={quantity >= PRODUCT_QUANTITY.MAX}
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                <div className="add-buy-button">
+                  <button type="button" className="btn btn-add-buy">Buy Now</button>
+                  <button type="button" className="btn btn-add-cart">Add to Cart</button>
+                </div>
+              </div>
+
+              <div className="col-auto">
+                <DeliveryInfo delivery={product.delivery} />
+                <SellerInfo seller={product.seller} />
+              </div>
+            </div>
+          </div>
+
+          <Details product={product} />
+          <Reviews product={product} />
+          <QnaSection product={product} />
+        </div>
+      </div>
+    </div>
+
+  );
+}

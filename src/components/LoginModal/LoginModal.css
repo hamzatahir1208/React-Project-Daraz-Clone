@@ -1,0 +1,421 @@
+.login-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: maskFadeIn 0.2s ease-in-out forwards;
+}
+
+.login-modal-overlay.closing {
+  animation: maskFadeOut 0.2s ease-in-out forwards;
+}
+
+@keyframes maskFadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes maskFadeOut {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.login-modal-container {
+  background-color: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+  display: grid;
+  grid-template-rows: 46px minmax(0, 1fr) 100px;
+  font-size: 14px;
+  width: 444px;
+  height: 445px;
+  max-width: 90vw;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+  animation: modalSlideIn 0.2s ease-in-out forwards;
+  line-height: 1.2;
+}
+
+.login-modal-container.closing {
+  animation: modalSlideOut 0.2s ease-in-out forwards;
+}
+
+@keyframes modalSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalSlideOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+}
+
+.login-modal-close-btn {
+  position: absolute;
+  top: 18.5px;
+  right: 24px;
+  z-index: 19;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #858b9c;
+  transition: color 0.15s ease;
+}
+
+.login-modal-close-btn:hover {
+  color: #2e3346;
+  cursor: unset;
+}
+
+.login-modal-close-btn svg,
+.login-modal-close-btn img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.login-modal-region-header,
+.login-modal-region-body,
+.login-modal-region-footer {
+  box-sizing: border-box;
+  margin: 0;
+  min-height: 0;
+  width: 100%;
+}
+
+.login-modal-region-header {
+  height: 46px;
+  padding: 26px 36px 0;
+  overflow: hidden;
+}
+
+.login-modal-region-body {
+  overflow: hidden;
+}
+
+.login-modal-region-footer {
+  height: 100px;
+  padding: 0 36px 24px;
+  overflow: hidden;
+}
+
+.login-modal-tabs {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.login-tab {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  color: #858b9c;
+  text-align: center;
+  flex: 1;
+  user-select: none;
+}
+
+.login-tab.active {
+  color: #2e3346;
+  font-weight: 500;
+}
+
+.login-tab:hover:not(.active) {
+  color: #5c6273;
+}
+
+.login-tab-divider {
+  background-color: #e3e7f1;
+  height: 18px;
+  width: 1px;
+  flex: none;
+}
+
+.login-form-password {
+  margin: 0;
+  padding: 36px 36px 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.login-form-phone {
+  margin: 0;
+  padding: 72px 24px 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.login-field-group {
+  margin-bottom: 17px;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.login-password-group {
+  margin-bottom: 7px;
+}
+
+.login-field-input {
+  width: 100%;
+  height: 48px;
+  line-height: 48px;
+  padding: 0 18px;
+  border: 1px solid #cbced5;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  outline: none;
+  box-sizing: border-box;
+  color: #2e3346;
+  background-color: #ffffff;
+  transition: border-color 0.15s ease;
+}
+
+.login-field-input-password {
+  padding-top: 2px;
+  padding-right: 48px;
+}
+
+.login-field-input::placeholder {
+  font-family: sans-serif !important;
+  color: #858b9c;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.login-field-input:focus {
+  border-color: #1e71ff;
+}
+
+.login-password-toggle {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pass-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.login-forgot-wrap {
+  text-align: right;
+  margin-top: 6px;
+}
+
+.login-forgot-link {
+  font-size: 14px;
+  color: #858b9c;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+
+.login-submit-btn {
+  width: 100%;
+  height: 40px;
+  background-color: #f57224;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  text-transform: uppercase;
+  margin-top: 24px;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-submit-btn:hover {
+  background-color: #d05813;
+}
+
+.login-submit-btn:active {
+  opacity: 0.9;
+}
+
+.login-signup-text {
+  text-align: center;
+  font-size: 14px;
+  color: #858b9c;
+  margin-top: 12.5px;
+  line-height: 1.15;
+}
+
+.whatsapp-signup-text{
+  margin-top: 11px !important;
+
+}
+
+.login-signup-link {
+  color: #1e71ff;
+  text-decoration: none;
+  font-weight: 400;
+  margin-left: 3px;
+  cursor: pointer;
+}
+
+.login-signup-link:hover {
+  text-decoration: underline;
+}
+
+.login-divider-text {
+  text-align: center;
+  font-size: 14px;
+  color: #858b9c;
+  margin: 17.5px 0 19px;
+}
+
+.login-social-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+.login-social-item {
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  font-weight: 400;
+  color: #858b9c;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s ease;
+}
+
+.login-social-item:hover {
+  color: #2e3346;
+}
+
+.social-icon {
+  width: 22px;
+  height: 22px;
+  margin-right: 6px;
+  display: block;
+}
+
+.login-phone-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.login-country-code {
+  font-family: sans-serif !important;
+  width: 82px;
+  height: 48px;
+  line-height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #cbced5;
+  border-radius: 6px;
+  color: #2e3346;
+  background: #ffffff;
+  font-size: 14px;
+  font-weight: 400;
+  margin-right: 6px;
+  box-sizing: border-box;
+  padding-top: 1px;
+}
+
+.login-phone-input {
+  flex: 1;
+}
+
+.login-whatsapp-btn {
+  width: 100%;
+  height: 40px;
+  background-color: #f57224;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 48.5px;
+  transition: background-color 0.15s ease;
+  line-height: 40px;
+}
+
+.login-whatsapp-btn .w-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+.login-whatsapp-btn span {
+  margin-left: 22px;
+}
+
+.login-whatsapp-btn:hover {
+  background-color: #d05813;
+}

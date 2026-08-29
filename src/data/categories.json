@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "name": "3D Printers",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Lotion, Cream & Scrubs",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Pasta & Pizza Tools",
+    "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Smartphones",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Men Fashion",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Women Clothing",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Watches & Accessories",
+    "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg"
+  },
+  {
+    "id": 8,
+    "name": "Home Electronics",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg"
+  },
+  {
+    "id": 9,
+    "name": "Kitchen Appliances",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg"
+  },
+  {
+    "id": 10,
+    "name": "Beauty & Care",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg"
+  },
+  {
+    "id": 11,
+    "name": "Sports & Outdoors",
+    "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg"
+  },
+  {
+    "id": 12,
+    "name": "Groceries Essentials",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg"
+  },
+  {
+    "id": 13,
+    "name": "Toys & Games",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg"
+  },
+  {
+    "id": 14,
+    "name": "Automotive Parts",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg"
+  },
+  {
+    "id": 15,
+    "name": "Stationery & Craft",
+    "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg"
+  },
+  {
+    "id": 16,
+    "name": "Health & Wellness",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg"
+  }
+]

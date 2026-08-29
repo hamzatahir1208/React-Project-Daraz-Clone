@@ -3,7 +3,13 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 
-createRoot(document.getElementById('root')).render(
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+import 'bootstrap-icons/font/bootstrap-icons.css';
+
+import { DOM_IDS } from './constants';
+
+createRoot(document.getElementById(DOM_IDS.ROOT)).render(
   <StrictMode>
     <App />
   </StrictMode>,

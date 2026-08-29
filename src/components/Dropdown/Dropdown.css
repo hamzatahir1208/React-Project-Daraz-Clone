@@ -1,0 +1,127 @@
+.custom-nav-category-container {
+    position: relative;
+    width: 200px;
+    font-family: "Roboto-Medium", sans-serif;
+    user-select: none;
+}
+
+.custom-nav-category-label {
+    font-family: 'Roboto-Medium', sans-serif;
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    cursor: pointer;
+    color: #0f136d;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: .85;
+}
+
+.icon {
+    margin-left: 12px;
+}
+
+.icon i,
+.arrow i {
+    text-shadow: 1.5px 0 0 currentColor;
+}
+
+.custom-nav-category-label.active {
+    color: #f57224;
+    border-color: #f57224;
+}
+
+.custom-menu-dropdown {
+    color: #757575;
+    cursor: pointer;
+    font-family: 'Roboto-Regular';
+    font-size: 13px;
+    line-height: 27px;
+    font-weight: 400;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+.menu-wrapper {
+    position: relative;
+    box-sizing: border-box;
+}
+
+.root-list {
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+    width: 200px;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+.root-item {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 27px;
+    padding: 0px 15px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    white-space: normal;
+    word-break: break-word;
+}
+
+.root-item:hover,
+.root-item.active {
+    background: #f0f0f0;
+    color: #f57224;
+}
+
+.root-item a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.sub-list {
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 200px;
+    overflow-x: hidden;
+    background: white;
+    border-left: 1px solid #eee;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+    z-index: 1001;
+}
+
+.sub-item {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 27px;
+    padding: 0px 15px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    white-space: normal;
+    word-break: break-word;
+}
+
+.sub-item a {
+    text-decoration: none;
+    color: #555;
+    display: block;
+    white-space: normal;
+    word-break: break-word;
+}
+
+.sub-item a:hover {
+    color: #f57224;
+}

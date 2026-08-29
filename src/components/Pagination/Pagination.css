@@ -1,0 +1,114 @@
+.next-pagination {
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.next-pagination-pages {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.next-pagination-list {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.next-btn.next-pagination-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 40px;
+  padding: 0 8px;
+  margin: 0;
+  font-size: 12px;
+  color: #333333;
+  background-color: #eff0f5;
+  border: 1px solid #dcdde0;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+.next-btn.next-pagination-item:hover:not(:disabled):not(.current) {
+  background-color: #d8d8d8;
+}
+
+.next-btn.next-pagination-item.current {
+  background-color: #1a9cb7;
+  border-color: #1a9cb7;
+  color: #ffffff;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.next-btn.next-pagination-item:disabled {
+  background-color: #d8d8d8;
+  border-color: #d8d8d8;
+  color: #ffffff;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.next-btn.next-pagination-item.prev,
+.next-btn.next-pagination-item.next {
+  padding: 0 6px;
+  min-width: 28px;
+}
+
+.next-btn.next-pagination-item.prev:disabled,
+.next-btn.next-pagination-item.next:disabled {
+  background-color: #d8d8d8;
+  border-color: #d8d8d8;
+  color: #ffffff;
+}
+
+.next-pagination-ellipsis {
+  display: inline-block;
+  padding: 0 4px;
+  color: #999999;
+  font-size: 12px;
+  user-select: none;
+}
+
+/* Specific PDP Container Adjustments from reference pagination.css */
+
+.pdp-ms__pagination .next-pagination-jump .next-input {
+  vertical-align: middle;
+}
+
+.pdp-ms__pagination .next-pagination-jump .next-input input {
+  vertical-align: top;
+}
+
+.pdp-ms__pagination .next-pagination-jump .next-pagination-go {
+  vertical-align: middle;
+}
+
+.pdp-mod-qna .qna-pagination {
+  margin-top: 20px;
+  text-align: right;
+}
+
+.pdp-mod-review .review-pagination {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  text-align: right;
+  padding-right: 25px;
+}
+
+/* Ensure text-align right correctly aligns flex content */
+.qna-pagination,
+.review-pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}

@@ -1,0 +1,17 @@
+import productsData from '../data/products.json';
+
+export const getAllProducts = async () => {
+  return productsData;
+};
+
+export const getFlashSaleProducts = async () => {
+  return productsData.filter((product) => product.isFlashSale);
+};
+
+export const getJustForYouProducts = async () => {
+  return productsData.filter((product) => !product.isFlashSale);
+};
+
+export const getProductById = async (id) => {
+  return productsData.find((item) => String(item.id) === String(id));
+};
