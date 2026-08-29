@@ -17,13 +17,14 @@
   overflow: hidden;
 } */
 .hero-swiper-wrap {
-  width: 988px;
-  min-width: 0;
+  max-width: 988px;
+  width: 100%;
   flex-shrink: 1;
-  height: 344px;
+  /* height: 344px; */
+  aspect-ratio: 988 / 344;
   position: relative;
   background-color: #f6f6f6;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .hero-swiper-wrap .swiper {

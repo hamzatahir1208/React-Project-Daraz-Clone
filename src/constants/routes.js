@@ -2,6 +2,7 @@ export const ROUTES = {
   HOME: '/',
   PRODUCT_DETAIL: 'product/:id',
   PRODUCT_PREFIX: '/product/',
+  CATEGORIES_PREFIX: '#'
 };
 
 export const SECTIONS = {

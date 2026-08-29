@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './Footer.css';
 import verifiedBy from '../../assets/verified-by.png';
 import { getFooterData } from '../../services/footerService';
 import { EXTERNAL_URLS } from '../../constants';
 import { messagesIcon } from '../../assets/icons';
+import { MessageModal } from '../../components';
 
 function CategoryLinkList({ group, marginClass = 'lzd-footer-categoty-margin' }) {
   const lastId = group.links[group.links.length - 1]?.id;
@@ -86,6 +87,7 @@ function SeoSection({ section }) {
 }
 
 export default function Footer({ isHomePage = false }) {
+  const [isMessageModalOpen, setIsMessageModalOpen] = useState(false);
   const { customerCareLinks, darazLinks, paymentMethods, internationalVentures, socialLinks, appStoreLinks, seoSections, categoryGroupsLeft, categoryGroupsRight } = getFooterData();
   return (
     <footer className="new-desktop-footer daraz-pc-theme-style p-lg-0 p-3">
@@ -157,20 +159,20 @@ export default function Footer({ isHomePage = false }) {
       {/* 2 */}
       <div className="footer-second px-6">
         <div className="container p-0 d-flex align-item-center footer-second-row">
-            <div className='px-lg-0 px-3'>
-              <h3 className="lzd-footer-h3">Payment Methods</h3>
-              <div className="payment-card-list">
-                {paymentMethods.map((pm) => (
-                  <span key={pm.id} className="lzd-icon-payment-daraz">
-                    <img src={pm.src} alt={pm.alt} />
-                  </span>
-                ))}
-              </div>
+          <div className='px-lg-0 px-3'>
+            <h3 className="lzd-footer-h3">Payment Methods</h3>
+            <div className="payment-card-list">
+              {paymentMethods.map((pm) => (
+                <span key={pm.id} className="lzd-icon-payment-daraz">
+                  <img src={pm.src} alt={pm.alt} />
+                </span>
+              ))}
             </div>
-            <div className='px-lg-0 px-3'>
-              <h3 className="lzd-footer-h3">Verified by</h3>
-              <div className="lzd-footer-verified-item">
-                <img src={verifiedBy} alt="Verified by Daraz" />
+          </div>
+          <div className='px-lg-0 px-3'>
+            <h3 className="lzd-footer-h3">Verified by</h3>
+            <div className="lzd-footer-verified-item">
+              <img src={verifiedBy} alt="Verified by Daraz" />
             </div>
           </div>
         </div>
@@ -215,58 +217,68 @@ export default function Footer({ isHomePage = false }) {
 
       {/* 4 */}
       <div className="footer-fourth">
-          <div className="row g-0 px-6">
-            <div className="col-lg-6 col-12 px-lg-0 px-3">
-              <h3 className="lzd-footer-title">Daraz International</h3>
-              <div className="lzd-footer-venture-list">
-                {internationalVentures.map((country) => (
-                  <a
-                    key={country.id}
-                    href={country.href}
-                    className="lzd-footer-country-with-text"
-                  >
-                    <img
-                      src={country.img}
-                      alt={country.name}
-                      className="lzd-footer-country-image"
-                    />
-                    <span className="lzd-footer-country-text">{country.name}</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <div className="col-lg-3 col-6 pt-lg-0 pt-3 px-lg-0 px-3">
-              <h3 className="lzd-footer-title">Follow Us</h3>
-              <div className="lzd-follow-us-icon-list">
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.id}
-                    href={social.href}
-                    className="lzd-follow-us-icon-daraz"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <img src={social.src} alt={social.alt} />
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <div className="col-lg-3 col-6 pt-lg-0 pt-3 px-lg-0 px-3">
-              <div className="lzd-footer-copyright">&copy; Daraz 2026</div>
+        <div className="row g-0 px-6">
+          <div className="col-lg-6 col-12 px-lg-0 px-3">
+            <h3 className="lzd-footer-title">Daraz International</h3>
+            <div className="lzd-footer-venture-list">
+              {internationalVentures.map((country) => (
+                <a
+                  key={country.id}
+                  href={country.href}
+                  className="lzd-footer-country-with-text"
+                >
+                  <img
+                    src={country.img}
+                    alt={country.name}
+                    className="lzd-footer-country-image"
+                  />
+                  <span className="lzd-footer-country-text">{country.name}</span>
+                </a>
+              ))}
             </div>
           </div>
+
+          <div className="col-lg-3 col-6 pt-lg-0 pt-3 px-lg-0 px-3">
+            <h3 className="lzd-footer-title">Follow Us</h3>
+            <div className="lzd-follow-us-icon-list">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.id}
+                  href={social.href}
+                  className="lzd-follow-us-icon-daraz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img src={social.src} alt={social.alt} />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="col-lg-3 col-6 pt-lg-0 pt-3 px-lg-0 px-3">
+            <div className="lzd-footer-copyright">&copy; Daraz 2026</div>
+          </div>
+        </div>
       </div>
 
-      <div tabIndex={0} className="im-app im-app-mod">
-        <button className="im-app-btn" type="button">
+      <div tabIndex={0} className={`im-app im-app-mod ${isMessageModalOpen ? "d-none" : ""}`}>
+        <button
+          className="im-app-btn"
+          type="button"
+          onClick={() => setIsMessageModalOpen(true)}
+        >
           <div className="button-mod-box">
             <img src={messagesIcon} alt="Messages" />
             <div className="im-app-title">Messages</div>
           </div>
         </button>
       </div>
+
+      <MessageModal
+        isOpen={isMessageModalOpen}
+        onClose={() => setIsMessageModalOpen(false)}
+        authState="authed"
+      />
     </footer>
   );
 }

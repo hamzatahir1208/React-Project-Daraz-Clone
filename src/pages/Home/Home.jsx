@@ -16,7 +16,7 @@ function Home() {
                   <div className="d-flex flex-row align-items-center">
                     <HeroSwiper />
 
-                    <div className="pc-download-module">
+                    <div className="pc-download-module d-none d-lg-block">
                       {/* Header */}
                       <div className="module-header">
                         <div className="logo">
@@ -28,11 +28,11 @@ function Home() {
                       {/* Content */}
                       <div className="module-content">
                         <div className="score">
-                            <img
-                              src={starIcon}
-                              alt="star"
-                              className='score-img'
-                            />
+                          <img
+                            src={starIcon}
+                            alt="star"
+                            className='score-img'
+                          />
                           <span className="rated-txt">4.8 Rated</span>
                         </div>
                         <div className="enjoy-tips-wrap">
@@ -84,7 +84,79 @@ function Home() {
                         <span className="download-tips two-line-clamp">Download the App Now!</span>
                       </div>
                     </div>
+
+
                   </div>
+                </div>
+                {/* Mobile / Tablet */}
+                <div className="mobile-download-module d-md-flex d-lg-none align-items-center justify-content-between gap-2">
+
+                  <div className="d-flex align-items-center gap-2 flex-shrink-0 mt-3 mt-md-0">
+                    <img
+                      src={heroLogo}
+                      alt="Daraz App Logo"
+                      className="mobile-app-logo"
+                    />
+
+                    <span className="title fw-semibold">
+                      TRY DARAZ APP
+                    </span>
+                  </div>
+
+                  {/* Rating */}
+                  <div className="d-flex align-items-center gap-1 flex-shrink-0 mt-3 mt-md-0">
+                    <i className="bi bi-star-fill"></i>
+                    <span className="rated-txt">4.8 Rated</span>
+                  </div>
+
+                  {/* Features */}
+                  <div className="d-flex align-items-center gap-2 flex-shrink-0 mt-3 mt-md-0">
+
+                    <div className="d-flex align-items-center gap-1">
+                      <img
+                        src={EXTERNAL_URLS.FREE_SHIPPING_BADGE}
+                        alt="Free Shipping"
+                        className="mobile-feature-icon"
+                      />
+                      <span className="txt">Free Shipping</span>
+                    </div>
+
+                    <div className="d-flex align-items-center gap-1">
+                      <img
+                        src={EXTERNAL_URLS.EXCLUSIVE_VOUCHERS_BADGE}
+                        alt="Exclusive Vouchers"
+                        className="mobile-feature-icon"
+                      />
+                      <span className="txt">Exclusive Vouchers</span>
+                    </div>
+
+                  </div>
+
+                  {/* QR + Download */}
+                  <div className="d-flex align-items-center gap-2 flex-shrink-0 mt-3 mt-md-0">
+
+                    <img
+                      src={EXTERNAL_URLS.HERO_QR_CODE}
+                      alt="QR Code"
+                      className="mobile-qr"
+                    />
+
+                    <div className="d-flex flex-column gap-1">
+                      <a
+                        href={EXTERNAL_URLS.APP_STORE_DOWNLOAD}
+                        className="btn btn-1"
+                        aria-label="App Store"
+                      ></a>
+
+                      <a
+                        href={EXTERNAL_URLS.GOOGLE_PLAY_DOWNLOAD}
+                        className="btn btn-2"
+                        aria-label="Google Play"
+                      ></a>
+                    </div>
+
+                  </div>
+
                 </div>
               </div>
               {/* <div className="ad-card px-6">

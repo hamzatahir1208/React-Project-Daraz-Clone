@@ -9,5 +9,6 @@ export { default as LoginModal } from './LoginModal/LoginModal';
 export { default as Navbar } from './Navbar/Navbar';
 export { default as NavToTop } from './NavToTop/NavToTop';
 export { default as Pagination } from './Pagination/Pagination';
+export { default as MessageModal } from './Inbox/MessageModal';
 
 export * from './ProductDetail';
