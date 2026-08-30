@@ -1,7 +1,11 @@
 import { chatIcon } from '../../../assets/icons';
 import './SellerInfo.css';
 
-export default function SellerInfo({ seller }) {
+export default function SellerInfo({ seller, product }) {
+  const handleChatNow = () => {
+    window.dispatchEvent(new CustomEvent('openChat', { detail: { seller, product } }));
+  };
+
   return (
     <div className="pdp-seller-info">
       <div className="pdp-seller-info__head">
@@ -9,7 +13,7 @@ export default function SellerInfo({ seller }) {
           <span className="seller-label">Sold by</span>
           <h4 className="seller-name">{seller?.name }</h4>
         </div>
-        <button type="button" className="btn-chat-seller">
+        <button type="button" className="btn-chat-seller" onClick={handleChatNow}>
           <span className='btn-chat-seller-icon' >
             <i className="seller-icon">
               <img src={chatIcon} alt="Chat" />

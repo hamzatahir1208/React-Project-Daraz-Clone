@@ -1,7 +1,7 @@
 import { Avatar } from "./Avatar";
 import { CheckCheck } from "lucide-react";
 
-export function MessageRenderer({ message }) {
+export function MessageRenderer({ message, onAction }) {
   const isUser = message.sender === "user";
 
   switch (message.type) {
@@ -41,7 +41,7 @@ export function MessageRenderer({ message }) {
       );
 
     case "send_product_action":
-      return <SendProductAction message={message} />;
+      return <SendProductAction message={message} onAction={onAction} />;
 
     default:
       return null;
@@ -96,8 +96,14 @@ function ProductCardMessage({ message }) {
   );
 }
 
-function SendProductAction({ message }) {
+function SendProductAction({ message, onAction }) {
   const content = message.content ?? {};
+
+  const handleSend = () => {
+    if (onAction) {
+      onAction('send_product', message);
+    }
+  };
 
   return (
     <div className="mw-row">
@@ -115,7 +121,7 @@ function SendProductAction({ message }) {
           </div>
         </div>
 
-        <button type="button" className="mw-action-card__btn">
+        <button type="button" className="mw-action-card__btn" onClick={handleSend}>
           {content.buttonLabel}
         </button>
       </div>

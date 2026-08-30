@@ -240,9 +240,6 @@
   height: auto;
 }
 
-/* Base state: visible for mobile/tablet container width.
-   Tumhara existing @container hero (min-width: 1188px) query
-   isay ">=1188px" par display:none kar dega — yahan kuch chhedne ki zarurat nahi */
 .mobile-download-module {
   display: grid;
   row-gap: 10px;
@@ -254,8 +251,6 @@
   border: 1px solid #f1e4da;
   box-shadow: 0 2px 10px rgba(248, 86, 6, 0.07);
   border-top: 3px solid #f85606;
-
-  /* self-container, taake neeche chips/scan row apni width ke hisaab se reflow ho */
   container-type: inline-size;
   container-name: dlmodule;
 }
@@ -321,7 +316,7 @@
   color: #212529;
 }
 
-/* ---- Feature chips: auto-fit grid, khud reflow hota hai ---- */
+/* ---- Feature chips ---- */
 .dl-features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
@@ -406,31 +401,6 @@
   background-position: center left;
 }
 
-/* ---- Sirf bohat tang container (chhote phones) ke liye ----
-   Media query ki jagah apne hi container pe container query.
-   Tumhare pattern ke sath consistent rehta hai. */
-/* @container dlmodule (max-width: 300px) {
-  .dl-scan {
-    grid-template-columns: 1fr;
-    row-gap: 10px;
-  }
-  .dl-divider {
-    display: none;
-  }
-  .dl-chip .txt {
-    display: none;
-  }
-} */
-/*
-  The ONE deliberate breakpoint in this section.
-  988px (swiper) + 200px (pc module) = 1188px is the real content width
-  the desktop module needs. We switch on the hero row's own available
-  width (container query), not the viewport - so an iPad Pro (1024px
-  viewport, but this container may have less usable width after page
-  chrome/padding) never wrongly gets the desktop module squeezed into
-  a space it doesn't fit, and any device that genuinely has >=1188px
-  of room here gets the pixel-perfect desktop version, unchanged.
-*/
 @container hero (min-width: 1188px) {
   .pc-download-module {
     display: block;

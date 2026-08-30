@@ -13,13 +13,6 @@
 }
 
 /* Swiper Slider */
-/* .hero-swiper-wrap {
-  width: 988px;
-  height: 344px;
-  position: relative;
-  background-color: #f6f6f6;
-  overflow: hidden;
-} */
 .hero-swiper-wrap {
   max-width: 988px;
   width: 100%;

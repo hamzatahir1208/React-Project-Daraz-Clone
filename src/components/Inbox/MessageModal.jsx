@@ -5,7 +5,7 @@ import { EmptyState, ListSkeleton, ThreadSkeleton } from "./MessageStates/Skelet
 import { MessageRenderer } from "./MessageStates/MessageRenderer";
 import { messagesIcon } from '../../assets/icons';
 
-import { getMessagesData } from "../../services/chatService";
+import { getMessagesData, sendProductToSeller } from "../../services/chatService";
 import "./MessageModal.css";
 
 const AUTH_STATES = {
@@ -43,8 +43,16 @@ export default function MessagesWidget({
     try {
       const data = await getMessagesData();
 
+      // Cleanse messages: remove transient UI states like 'send_product_action' from historical loaded data
+      const cleanedMessagesById = {};
+      if (data.messagesById) {
+        Object.entries(data.messagesById).forEach(([id, msgs]) => {
+          cleanedMessagesById[id] = msgs.filter(m => m.type !== "send_product_action");
+        });
+      }
+
       setConversations(data.conversations ?? []);
-      setMessagesById(data.messagesById ?? {});
+      setMessagesById(cleanedMessagesById);
       setSelectedId((currentId) => {
         const hasCurrent = data.conversations?.some(
           ({ id }) => id === currentId
@@ -77,6 +85,70 @@ export default function MessagesWidget({
     threadRef.current.scrollTop = threadRef.current.scrollHeight;
   }, [selectedId, thread.length]);
 
+  useEffect(() => {
+    const handleOpenChat = (event) => {
+      const { seller, product } = event.detail;
+      if (!seller) return;
+      
+      const existingConv = conversations.find(c => c.name === seller.name || c.id === seller.id);
+      
+      let convIdToUse = existingConv ? existingConv.id : `conv-${Date.now()}`;
+
+      if (!existingConv) {
+        // Create a temporary conversation for the new seller
+        const newConv = {
+          id: convIdToUse,
+          name: seller.name,
+          avatarUrl: seller.avatarUrl || null,
+          avatarInitial: seller.name?.charAt(0) || "S",
+          avatarBg: "#1a9cb7",
+          lastMessage: "Start a conversation",
+          lastMessageTime: "Just now",
+          unreadCount: 0
+        };
+        
+        setConversations(prev => [newConv, ...prev]);
+        setMessagesById(prev => ({ ...prev, [convIdToUse]: [] }));
+      }
+      
+      setSelectedId(convIdToUse);
+
+      // If a product context was passed (e.g. clicked Chat Now on PDP),
+      // inject the transient "Send Product" action card into the thread
+      if (product) {
+        setMessagesById((currentMessages) => {
+          const currentThread = currentMessages[convIdToUse] ?? [];
+          // Avoid duplicating if it's already the last message
+          const lastMsg = currentThread[currentThread.length - 1];
+          if (lastMsg && lastMsg.type === "send_product_action" && lastMsg.content.productId === product.id) {
+            return currentMessages;
+          }
+          
+          const transientMsg = {
+            id: `transient-${Date.now()}`,
+            type: "send_product_action",
+            sender: "seller", // or user depending on styling
+            content: {
+              productId: product.id,
+              title: product.title,
+              image: product.images?.[0] || "",
+              price: product.price?.current || "",
+              buttonLabel: "Send Product"
+            }
+          };
+
+          return {
+            ...currentMessages,
+            [convIdToUse]: [...currentThread, transientMsg]
+          };
+        });
+      }
+    };
+    
+    window.addEventListener('openChat', handleOpenChat);
+    return () => window.removeEventListener('openChat', handleOpenChat);
+  }, [conversations]);
+
   const handleSelect = (id) => {
     setSelectedId(id);
     setDraft("");
@@ -85,6 +157,27 @@ export default function MessagesWidget({
   const handleBackToList = () => {
     setSelectedId(null);
     setDraft("");
+  };
+
+  const handleAction = async (actionType, message) => {
+    if (actionType === 'send_product' && selectedId) {
+      // Remove the transient "send_product_action" message from the thread first
+      setMessagesById((currentMessages) => ({
+        ...currentMessages,
+        [selectedId]: (currentMessages[selectedId] ?? []).filter(m => m.id !== message.id),
+      }));
+
+      // Call the mock backend service to actually send it
+      const response = await sendProductToSeller(selectedId, message.content.productId, message.content);
+      
+      if (response.success) {
+        // Add the returned permanent product card message
+        setMessagesById((currentMessages) => ({
+          ...currentMessages,
+          [selectedId]: [...(currentMessages[selectedId] ?? []), response.message],
+        }));
+      }
+    }
   };
 
   const handleSend = () => {
@@ -239,7 +332,7 @@ export default function MessagesWidget({
               <EmptyState subtitle="No messages in this conversation yet." />
             ) : (
               thread.map((message) => (
-                <MessageRenderer key={message.id} message={message} />
+                <MessageRenderer key={message.id} message={message} onAction={handleAction} />
               ))
             )}
           </div>

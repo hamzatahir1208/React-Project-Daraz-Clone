@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './Footer.css';
 import verifiedBy from '../../assets/verified-by.png';
 import { getFooterData } from '../../services/footerService';
@@ -88,6 +88,13 @@ function SeoSection({ section }) {
 
 export default function Footer({ isHomePage = false }) {
   const [isMessageModalOpen, setIsMessageModalOpen] = useState(false);
+
+  useEffect(() => {
+    const handleOpenChat = () => setIsMessageModalOpen(true);
+    window.addEventListener('openChat', handleOpenChat);
+    return () => window.removeEventListener('openChat', handleOpenChat);
+  }, []);
+
   const { customerCareLinks, darazLinks, paymentMethods, internationalVentures, socialLinks, appStoreLinks, seoSections, categoryGroupsLeft, categoryGroupsRight } = getFooterData();
   return (
     <footer className="new-desktop-footer daraz-pc-theme-style p-lg-0 p-3">

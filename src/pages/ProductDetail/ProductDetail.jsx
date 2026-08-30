@@ -264,7 +264,7 @@ export default function ProductDetail() {
                   selectedAddress={selectedAddress}
                   onSelectAddress={setSelectedAddress}
                 />
-                <SellerInfo seller={product.seller} />
+                <SellerInfo seller={product.seller} product={product} />
               </div>
             </div>
           </div>
