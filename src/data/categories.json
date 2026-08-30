@@ -1,82 +1,297 @@
 [
   {
-    "id": 1,
-    "name": "3D Printers",
-    "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg"
+    "id": "electronic-accessories",
+    "name": "Electronic Accessories",
+    "slug": "electronic-accessories",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+    "children": [
+      {
+        "id": "computer-accessories",
+        "name": "Computer Accessories",
+        "slug": "computer-accessories",
+        "children": [
+          { "id": "gaming-mice", "name": "Gaming Mice", "slug": "gaming-mice", "children": [] },
+          { "id": "gaming-keyboards", "name": "Gaming Keyboards", "slug": "gaming-keyboards", "children": [] },
+          { "id": "webcams", "name": "Webcams", "slug": "webcams", "children": [] },
+          { "id": "laptop-stands", "name": "Laptop Stands", "slug": "laptop-stands", "children": [] }
+        ]
+      },
+      {
+        "id": "mobile-accessories",
+        "name": "Mobile Accessories",
+        "slug": "mobile-accessories",
+        "children": [
+          { "id": "wireless-chargers", "name": "Wireless Chargers", "slug": "wireless-chargers", "children": [] },
+          { "id": "travel-adapters", "name": "Travel Adapters", "slug": "travel-adapters", "children": [] }
+        ]
+      },
+      {
+        "id": "audio-accessories",
+        "name": "Audio",
+        "slug": "audio-accessories",
+        "children": [
+          { "id": "true-wireless-earbuds", "name": "True Wireless Earbuds", "slug": "true-wireless-earbuds", "children": [] },
+          { "id": "neckband-earphones", "name": "Neckband Earphones", "slug": "neckband-earphones", "children": [] },
+          { "id": "portable-speakers", "name": "Portable Speakers", "slug": "portable-speakers", "children": [] }
+        ]
+      }
+    ]
   },
   {
-    "id": 2,
-    "name": "Lotion, Cream & Scrubs",
-    "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg"
+    "id": "tv-home-appliances",
+    "name": "TV & Home Appliances",
+    "slug": "tv-home-appliances",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+    "children": [
+      {
+        "id": "televisions",
+        "name": "Televisions",
+        "slug": "televisions",
+        "children": [
+          { "id": "smart-tvs", "name": "Smart TVs", "slug": "smart-tvs", "children": [] },
+          { "id": "led-tvs", "name": "LED TVs", "slug": "led-tvs", "children": [] }
+        ]
+      },
+      {
+        "id": "large-appliances",
+        "name": "Large Appliances",
+        "slug": "large-appliances",
+        "children": [
+          { "id": "refrigerators", "name": "Refrigerators", "slug": "refrigerators", "children": [] },
+          { "id": "washing-machines", "name": "Washing Machines", "slug": "washing-machines", "children": [] }
+        ]
+      }
+    ]
   },
   {
-    "id": 3,
-    "name": "Pasta & Pizza Tools",
-    "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg"
+    "id": "health-beauty",
+    "name": "Health & Beauty",
+    "slug": "health-beauty",
+    "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+    "children": [
+      {
+        "id": "personal-care",
+        "name": "Personal Care",
+        "slug": "personal-care",
+        "children": [
+          { "id": "trimmers-shavers", "name": "Trimmers & Shavers", "slug": "trimmers-shavers", "children": [] },
+          { "id": "hair-care", "name": "Hair Care", "slug": "hair-care", "children": [] }
+        ]
+      },
+      {
+        "id": "skin-care",
+        "name": "Skin Care",
+        "slug": "skin-care",
+        "children": [
+          { "id": "face-care", "name": "Face Care", "slug": "face-care", "children": [] },
+          { "id": "body-care", "name": "Body Care", "slug": "body-care", "children": [] }
+        ]
+      }
+    ]
   },
   {
-    "id": 4,
-    "name": "Smartphones",
-    "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg"
+    "id": "mother-baby",
+    "name": "Mother & Baby",
+    "slug": "mother-baby",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+    "children": [
+      {
+        "id": "baby-care",
+        "name": "Baby Care",
+        "slug": "baby-care",
+        "children": [
+          { "id": "diapers", "name": "Diapers", "slug": "diapers", "children": [] },
+          { "id": "baby-bath", "name": "Baby Bath", "slug": "baby-bath", "children": [] }
+        ]
+      }
+    ]
   },
   {
-    "id": 5,
-    "name": "Men Fashion",
-    "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg"
+    "id": "electronic-devices",
+    "name": "Electronic Devices",
+    "slug": "electronic-devices",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+    "children": [
+      {
+        "id": "wearable-technology",
+        "name": "Wearable Technology",
+        "slug": "wearable-technology",
+        "children": [
+          { "id": "smartwatches", "name": "Smartwatches", "slug": "smartwatches", "children": [] },
+          { "id": "fitness-trackers", "name": "Fitness Trackers", "slug": "fitness-trackers", "children": [] }
+        ]
+      },
+      {
+        "id": "mobiles-tablets",
+        "name": "Mobiles & Tablets",
+        "slug": "mobiles-tablets",
+        "children": [
+          { "id": "smartphones", "name": "Smartphones", "slug": "smartphones", "children": [] },
+          { "id": "tablets", "name": "Tablets", "slug": "tablets", "children": [] }
+        ]
+      }
+    ]
   },
   {
-    "id": 6,
-    "name": "Women Clothing",
-    "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg"
+    "id": "groceries-pets",
+    "name": "Groceries & Pets",
+    "slug": "groceries-pets",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+    "children": [
+      {
+        "id": "beverages",
+        "name": "Beverages",
+        "slug": "beverages",
+        "children": [
+          { "id": "tea-coffee", "name": "Tea & Coffee", "slug": "tea-coffee", "children": [] },
+          { "id": "juices", "name": "Juices", "slug": "juices", "children": [] }
+        ]
+      },
+      {
+        "id": "pet-supplies",
+        "name": "Pet Supplies",
+        "slug": "pet-supplies",
+        "children": [
+          { "id": "cat-food", "name": "Cat Food", "slug": "cat-food", "children": [] },
+          { "id": "dog-food", "name": "Dog Food", "slug": "dog-food", "children": [] }
+        ]
+      }
+    ]
   },
   {
-    "id": 7,
-    "name": "Watches & Accessories",
-    "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg"
+    "id": "home-lifestyle",
+    "name": "Home & Lifestyle",
+    "slug": "home-lifestyle",
+    "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+    "children": [
+      {
+        "id": "small-home-appliances",
+        "name": "Small Home Appliances",
+        "slug": "small-home-appliances",
+        "children": [
+          { "id": "portable-fans", "name": "Portable Fans", "slug": "portable-fans", "children": [] }
+        ]
+      },
+      {
+        "id": "kitchen-dining",
+        "name": "Kitchen & Dining",
+        "slug": "kitchen-dining",
+        "children": [
+          { "id": "kitchen-knives", "name": "Kitchen Knives", "slug": "kitchen-knives", "children": [] },
+          { "id": "water-bottles", "name": "Water Bottles", "slug": "water-bottles", "children": [] },
+          { "id": "kitchen-scales", "name": "Kitchen Scales", "slug": "kitchen-scales", "children": [] }
+        ]
+      },
+      {
+        "id": "home-lighting",
+        "name": "Lighting",
+        "slug": "home-lighting",
+        "children": [
+          { "id": "desk-lamps", "name": "Desk Lamps", "slug": "desk-lamps", "children": [] }
+        ]
+      },
+      {
+        "id": "home-storage",
+        "name": "Storage & Organisation",
+        "slug": "home-storage",
+        "children": [
+          { "id": "storage-boxes", "name": "Storage Boxes", "slug": "storage-boxes", "children": [] }
+        ]
+      }
+    ]
   },
   {
-    "id": 8,
-    "name": "Home Electronics",
-    "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg"
+    "id": "womens-fashion",
+    "name": "Women's Fashion",
+    "slug": "womens-fashion",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+    "children": [
+      {
+        "id": "womens-clothing",
+        "name": "Women's Clothing",
+        "slug": "womens-clothing",
+        "children": [
+          { "id": "womens-tops", "name": "Tops", "slug": "womens-tops", "children": [] },
+          { "id": "womens-dresses", "name": "Dresses", "slug": "womens-dresses", "children": [] }
+        ]
+      }
+    ]
   },
   {
-    "id": 9,
-    "name": "Kitchen Appliances",
-    "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg"
+    "id": "mens-fashion",
+    "name": "Men's Fashion",
+    "slug": "mens-fashion",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+    "children": [
+      {
+        "id": "mens-clothing",
+        "name": "Men's Clothing",
+        "slug": "mens-clothing",
+        "children": [
+          { "id": "mens-shirts", "name": "Shirts", "slug": "mens-shirts", "children": [] },
+          { "id": "mens-trousers", "name": "Trousers", "slug": "mens-trousers", "children": [] }
+        ]
+      }
+    ]
   },
   {
-    "id": 10,
-    "name": "Beauty & Care",
-    "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg"
+    "id": "watches-bags-jewellery",
+    "name": "Watches, Bags & Jewellery",
+    "slug": "watches-bags-jewellery",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+    "children": [
+      {
+        "id": "fashion-accessories",
+        "name": "Fashion Accessories",
+        "slug": "fashion-accessories",
+        "children": [
+          { "id": "mens-watches", "name": "Men's Watches", "slug": "mens-watches", "children": [] },
+          { "id": "handbags", "name": "Handbags", "slug": "handbags", "children": [] }
+        ]
+      }
+    ]
   },
   {
-    "id": 11,
-    "name": "Sports & Outdoors",
-    "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg"
+    "id": "sports-outdoor",
+    "name": "Sports & Outdoor",
+    "slug": "sports-outdoor",
+    "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+    "children": [
+      {
+        "id": "sports-apparel",
+        "name": "Sports Apparel",
+        "slug": "sports-apparel",
+        "children": [
+          { "id": "mens-sports-shirts", "name": "Men's Sports Shirts", "slug": "mens-sports-shirts", "children": [] },
+          { "id": "sports-shorts", "name": "Sports Shorts", "slug": "sports-shorts", "children": [] }
+        ]
+      },
+      {
+        "id": "fitness-equipment",
+        "name": "Fitness Equipment",
+        "slug": "fitness-equipment",
+        "children": [
+          { "id": "yoga-mats", "name": "Yoga Mats", "slug": "yoga-mats", "children": [] },
+          { "id": "dumbbells", "name": "Dumbbells", "slug": "dumbbells", "children": [] }
+        ]
+      }
+    ]
   },
   {
-    "id": 12,
-    "name": "Groceries Essentials",
-    "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg"
-  },
-  {
-    "id": 13,
-    "name": "Toys & Games",
-    "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg"
-  },
-  {
-    "id": 14,
-    "name": "Automotive Parts",
-    "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg"
-  },
-  {
-    "id": 15,
-    "name": "Stationery & Craft",
-    "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg"
-  },
-  {
-    "id": 16,
-    "name": "Health & Wellness",
-    "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg"
+    "id": "automotive-motorbike",
+    "name": "Automotive & Motorbike",
+    "slug": "automotive-motorbike",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+    "children": [
+      {
+        "id": "automotive-parts",
+        "name": "Automotive Parts",
+        "slug": "automotive-parts",
+        "children": [
+          { "id": "car-electronics", "name": "Car Electronics", "slug": "car-electronics", "children": [] },
+          { "id": "motorbike-accessories", "name": "Motorbike Accessories", "slug": "motorbike-accessories", "children": [] }
+        ]
+      }
+    ]
   }
 ]

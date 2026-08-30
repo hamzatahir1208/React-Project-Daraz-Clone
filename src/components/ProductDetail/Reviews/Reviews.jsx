@@ -7,6 +7,7 @@ import SortMenu from "./SortMenu";
 import "./Reviews.css";
 
 const MAX_RATING = REVIEWS_CONFIG.MAX_RATING;
+const REVIEWS_PER_PAGE = 2;
 
 const RATING_LEVELS = [5, 4, 3, 2, 1];
 const EMPTY_REVIEWS = [];
@@ -69,6 +70,14 @@ const Reviews = ({ product }) => {
 
     return sortedReviews;
   }, [reviews, sortBy, filterByStar]);
+
+  const totalPages = Math.ceil(displayedReviews.length / REVIEWS_PER_PAGE);
+  const displayedPage = Math.min(currentPage, totalPages || 1);
+
+  const paginatedReviews = useMemo(() => {
+    const firstReviewIndex = (displayedPage - 1) * REVIEWS_PER_PAGE;
+    return displayedReviews.slice(firstReviewIndex, firstReviewIndex + REVIEWS_PER_PAGE);
+  }, [displayedReviews, displayedPage]);
 
   const handleSortSelect = (value) => {
     setSortBy(value);
@@ -198,8 +207,8 @@ const Reviews = ({ product }) => {
         </div>
 
         <div className="rv-list">
-          {displayedReviews.length > 0 ? (
-            displayedReviews.map((review) => (
+          {paginatedReviews.length > 0 ? (
+            paginatedReviews.map((review) => (
               <div className="rv-item" key={review.id}>
                 <Stars rating={review.rating} className="rv-star-md" />
 
@@ -231,8 +240,8 @@ const Reviews = ({ product }) => {
         </div>
 
         <Pagination
-          currentPage={currentPage}
-          totalPages={1201}
+          currentPage={displayedPage}
+          totalPages={totalPages}
           onPageChange={setCurrentPage}
           className="review-pagination"
         />

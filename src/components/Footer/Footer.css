@@ -99,7 +99,7 @@
   row-gap: 10px;
   width: fit-content;
   max-width: 100%;
-  margin-left: 20px;
+  /* margin-left: 20px; */
 }
 
 .store-links a {
@@ -138,7 +138,7 @@
 .footer-second {
   min-height: 159px;
   background: #fff;
-  padding: 20px 0 134px;
+  padding: 20px 0 25px;
 }
 
 .footer-second .container {

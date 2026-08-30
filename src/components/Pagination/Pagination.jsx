@@ -1,8 +1,11 @@
 import './Pagination.css';
 
+const EDGE_RANGE_SIZE = 3;
+const ELLIPSIS = 'ellipsis';
+
 const Pagination = ({
-  currentPage = 1,
-  totalPages = 1201,
+  currentPage,
+  totalPages,
   onPageChange,
   className = '',
 }) => {
@@ -14,114 +17,37 @@ const Pagination = ({
     }
   };
 
-  const renderPageNumbers = () => {
-    const pages = [];
-
-    if (totalPages <= 5) {
-      for (let i = 1; i <= totalPages; i++) {
-        pages.push(i);
-      }
-      return pages.map((page) => (
-        <button
-          key={page}
-          type="button"
-          className={`next-btn next-btn-normal next-btn-medium next-pagination-item ${
-            page === currentPage ? 'current' : ''
-          }`}
-          onClick={() => handlePageClick(page)}
-        >
-          {page}
-        </button>
-      ));
+  const getVisiblePages = () => {
+    if (totalPages <= EDGE_RANGE_SIZE + 2) {
+      return Array.from({ length: totalPages }, (_, index) => index + 1);
     }
 
-    if (currentPage <= 3) {
-      return (
-        <>
-          {[1, 2, 3, 4].map((page) => (
-            <button
-              key={page}
-              type="button"
-              className={`next-btn next-btn-normal next-btn-medium next-pagination-item ${
-                page === currentPage ? 'current' : ''
-              }`}
-              onClick={() => handlePageClick(page)}
-            >
-              {page}
-            </button>
-          ))}
-          <span className="next-pagination-ellipsis">...</span>
-          <button
-            type="button"
-            className={`next-btn next-btn-normal next-btn-medium next-pagination-item ${
-              totalPages === currentPage ? 'current' : ''
-            }`}
-            onClick={() => handlePageClick(totalPages)}
-          >
-            {totalPages}
-          </button>
-        </>
-      );
-    } else if (currentPage >= totalPages - 2) {
-      return (
-        <>
-          <button
-            type="button"
-            className="next-btn next-btn-normal next-btn-medium next-pagination-item"
-            onClick={() => handlePageClick(1)}
-          >
-            1
-          </button>
-          <span className="next-pagination-ellipsis">...</span>
-          {[totalPages - 3, totalPages - 2, totalPages - 1, totalPages].map((page) => (
-            <button
-              key={page}
-              type="button"
-              className={`next-btn next-btn-normal next-btn-medium next-pagination-item ${
-                page === currentPage ? 'current' : ''
-              }`}
-              onClick={() => handlePageClick(page)}
-            >
-              {page}
-            </button>
-          ))}
-        </>
-      );
-    } else {
-      return (
-        <>
-          <button
-            type="button"
-            className="next-btn next-btn-normal next-btn-medium next-pagination-item"
-            onClick={() => handlePageClick(1)}
-          >
-            1
-          </button>
-          <span className="next-pagination-ellipsis">...</span>
-          {[currentPage - 1, currentPage, currentPage + 1].map((page) => (
-            <button
-              key={page}
-              type="button"
-              className={`next-btn next-btn-normal next-btn-medium next-pagination-item ${
-                page === currentPage ? 'current' : ''
-              }`}
-              onClick={() => handlePageClick(page)}
-            >
-              {page}
-            </button>
-          ))}
-          <span className="next-pagination-ellipsis">...</span>
-          <button
-            type="button"
-            className="next-btn next-btn-normal next-btn-medium next-pagination-item"
-            onClick={() => handlePageClick(totalPages)}
-          >
-            {totalPages}
-          </button>
-        </>
-      );
+    let rangeStart = currentPage - 1;
+    let rangeEnd = currentPage + 1;
+
+    if (currentPage <= EDGE_RANGE_SIZE) {
+      rangeStart = 2;
+      rangeEnd = EDGE_RANGE_SIZE + 1;
+    } else if (currentPage >= totalPages - EDGE_RANGE_SIZE + 1) {
+      rangeStart = totalPages - EDGE_RANGE_SIZE;
+      rangeEnd = totalPages - 1;
     }
+
+    const pages = [1];
+
+    if (rangeStart > 2) pages.push(ELLIPSIS);
+
+    for (let page = rangeStart; page <= rangeEnd; page++) {
+      pages.push(page);
+    }
+
+    if (rangeEnd < totalPages - 1) pages.push(ELLIPSIS);
+
+    pages.push(totalPages);
+    return pages;
   };
+
+  if (totalPages <= 1) return null;
 
   return (
     <div
@@ -140,7 +66,25 @@ const Pagination = ({
           </i>
         </button>
 
-        <div className="next-pagination-list">{renderPageNumbers()}</div>
+        <div className="next-pagination-list">
+          {getVisiblePages().map((page, index) => (
+            page === ELLIPSIS ? (
+              <span className="next-pagination-ellipsis" key={`${page}-${index}`}>...</span>
+            ) : (
+              <button
+                key={page}
+                type="button"
+                aria-current={page === currentPage ? 'page' : undefined}
+                className={`next-btn next-btn-normal next-btn-medium next-pagination-item ${
+                  page === currentPage ? 'current' : ''
+                }`}
+                onClick={() => handlePageClick(page)}
+              >
+                {page}
+              </button>
+            )
+          ))}
+        </div>
 
         <button
           disabled={currentPage >= totalPages}

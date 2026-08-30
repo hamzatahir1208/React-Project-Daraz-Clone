@@ -134,7 +134,7 @@ export default function Footer({ isHomePage = false }) {
                   <div className="title">Happy Shopping</div>
                   <div className="text">Download App</div>
                 </div>
-                <div className="store-links">
+                <div className="store-links ms-0 ms-lg-4">
                   {appStoreLinks.map((store) => (
                     <a
                       key={store.id}

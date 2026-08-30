@@ -87,87 +87,75 @@ export default function ProductGallery({ product }) {
 
   return (
     <>
-    <div className="pdp-block__gallery">
-      <div className="item-gallery" data-spm="gallery">
-        <div className="gallery-preview-panel">
-          <div
-            className="gallery-preview-panel__content"
-            ref={imgRef}
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-            onMouseMove={handleMouseMove}
-          >
-            <img
-              className="pdp-mod-common-image gallery-preview-panel__image"
-              src={activeImage}
-              alt={product?.title }
-            />
+      <div className="pdp-block__gallery">
+        <div className="item-gallery" data-spm="gallery">
+          <div className="gallery-preview-panel">
+            <div
+              className="gallery-preview-panel__content"
+              ref={imgRef}
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+              onMouseMove={handleMouseMove}
+            >
+              <img
+                className="pdp-mod-common-image gallery-preview-panel__image"
+                src={activeImage}
+                alt={product?.title}
+              />
 
-            {isZoomed && (
-              <div className="gallery-zoom-lens" style={lensStyle} />
-            )}
+              {isZoomed && (
+                <div className="gallery-zoom-lens" style={lensStyle} />
+              )}
+            </div>
           </div>
-        </div>
-        {isZoomed && (
-          <div className="gallery-zoom-result" style={zoomBgStyle} />
-        )}
-        <div className="next-slick next-slick-outer next-slick-horizontal item-gallery-slider">
-          <div className="next-slick-inner next-slick-initialized">
-            {showArrows && (
+          {isZoomed && (
+            <div className="gallery-zoom-result" style={zoomBgStyle} />
+          )}
+          <div className="next-slick next-slick-outer next-slick-horizontal item-gallery-slider">
+            <div className="next-slick-inner next-slick-initialized">
               <button
                 type="button"
                 className={`next-slick-arrow next-slick-prev ${sliderIndex === 0 ? 'disabled' : ''}`}
                 onClick={handlePrev}
                 disabled={sliderIndex === 0}
                 aria-label="Previous thumbnails"
-              >
-                ‹
-              </button>
-            )}
+              />
 
-            <div className="next-slick-list">
-              <div
-                className="next-slick-track"
-                style={{
-                  transform: `translateX(-${sliderIndex * (66)}px)`
-                }}
-              >
-                {images.map((imgUrl, index) => (
-                  <div
-                    key={imgUrl}
-                    className={`item-gallery__thumbnail ${index === activeIndex ? 'item-gallery__thumbnail_state_active' : ''
-                      }`}
-                    onClick={() => setActiveIndex(index)}
-                    onMouseEnter={() => setActiveIndex(index)}
-                  >
-                    <div className="item-gallery__image-wrapper">
-                      <img
-                        className="pdp-mod-common-image item-gallery__thumbnail-image"
-                        src={imgUrl}
-                        alt={`${product?.title || 'Product'} thumbnail ${index + 1}`}
-                      />
+              <div className="next-slick-list">
+                <div
+                  className="next-slick-track"
+                  style={{ transform: `translateX(-${sliderIndex * 66}px)` }}
+                >
+                  {images.map((imgUrl, index) => (
+                    <div
+                      key={imgUrl}
+                      className={`item-gallery__thumbnail ${index === activeIndex ? 'item-gallery__thumbnail_state_active' : ''}`}
+                      onClick={() => setActiveIndex(index)}
+                      onMouseEnter={() => setActiveIndex(index)}
+                    >
+                      <div className="item-gallery__image-wrapper">
+                        <img
+                          className="pdp-mod-common-image item-gallery__thumbnail-image"
+                          src={imgUrl}
+                          alt={`${product?.title} thumbnail ${index + 1}`}
+                        />
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
 
-            {showArrows && (
               <button
                 type="button"
-                className={`next-slick-arrow next-slick-next ${sliderIndex >= images.length - maxVisibleThumbnails ? 'disabled' : ''
-                  }`}
+                className={`next-slick-arrow next-slick-next ${sliderIndex >= images.length - maxVisibleThumbnails ? 'disabled' : ''}`}
                 onClick={handleNext}
                 disabled={sliderIndex >= images.length - maxVisibleThumbnails}
                 aria-label="Next thumbnails"
-              >
-                ›
-              </button>
-            )}
+              />
+            </div>
           </div>
         </div>
       </div>
-    </div>
     </>
   );
 }

@@ -1,6 +1,7 @@
 [
   {
     "id": 1,
+    "categoryId": "trimmers-shavers",
     "title": "T9 Vintage Hair Trimmer For Men | T9 Rechargeable Shaver Machine For Men | Professional Hair Trimming Machine | Hair Trimmer and Shaver For Boys (Metal Body)",
     "image": "https://img.drz.lazcdn.com/static/pk/p/b3af1348df2133ea3236b7c61b485b3f.jpg_720x720q80.jpg_.webp",
     "price": 1600,
@@ -10,18 +11,60 @@
     "ratingCount": 42,
     "brand": "Magic",
     "location": "Pakistan",
-    "description": "Magic Ready-to-Mix Hand Wash turns powder into 200ml liquid hand wash easily. Gentle on hands and effective against germs.",
+    "description": {
+      "summary": "Magic Ready-to-Mix Hand Wash turns powder into 200ml liquid hand wash easily. Gentle on hands and effective against germs.",
+      "bullets": [
+        {
+          "icon": "🔥",
+          "text": "Fry onions in hot oil until light golden. Add meat and garlic paste."
+        },
+        {
+          "icon": "🍖",
+          "text": "Stir fry for 4-5 minutes on high heat."
+        },
+        {
+          "icon": "🥔",
+          "text": "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes."
+        },
+        {
+          "icon": "💧",
+          "text": "Add water (Beef/Lamb 4 cups"
+        }
+      ],
+      "specificationList": [
+        {
+          "label": "Brand",
+          "value": "Magic"
+        },
+        {
+          "label": "Volume",
+          "value": "200ml Refill"
+        }
+      ],
+      "keyFeatures": [
+        {
+          "label": "Easy preparation",
+          "text": "Makes 200ml Liquid Hand Wash in 3 easy steps"
+        },
+        {
+          "label": "Gentle formula",
+          "text": "Gentle formula infused with skin conditioners"
+        },
+        {
+          "label": "Germ protection",
+          "text": "99.9% Germ protection guaranteed"
+        },
+        {
+          "label": "Eco-friendly",
+          "text": "Eco-friendly pouch reduces plastic waste"
+        }
+      ]
+    },
     "isFlashSale": true,
     "images": [
       "https://img.drz.lazcdn.com/static/pk/p/b3af1348df2133ea3236b7c61b485b3f.jpg_720x720q80.jpg_.webp",
       "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
       "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg"
-    ],
-    "highlights": [
-      "Makes 200ml Liquid Hand Wash in 3 easy steps",
-      "Gentle formula infused with skin conditioners",
-      "99.9% Germ protection guaranteed",
-      "Eco-friendly pouch reduces plastic waste"
     ],
     "variations": [
       {
@@ -56,17 +99,12 @@
       "isTopSeller": true
     },
     "specifications": {
-      "Brand": "Magic",
-      "SKU": "102938475_PK-1234567",
-      "Volume": "200ml Refill",
-      "WhatsInTheBox": "1x Handwash Powder Sachet (20g)"
+      "brand": "Magic",
+      "sku": "102938475_PK-1234567",
+      "condition": "Brand New",
+      "volume": "200ml Refill"
     },
-    "details": [
-      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
-      "Stir fry for 4-5 minutes on high heat.",
-      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
-      "Add water (Beef/Lamb 4 cups"
-    ],
+    "whatsInTheBox": "1x Handwash Powder Sachet (20g)",
     "reviews": [
       {
         "id": "r1-1",
@@ -89,6 +127,106 @@
         "comment": "Good aroma and leaves hands smooth.",
         "images": [],
         "helpfulCount": 1
+      },
+      {
+        "id": "r1-3",
+        "userName": "Ahmed R.",
+        "rating": 5,
+        "date": "18 Aug 2026",
+        "verifiedPurchase": true,
+        "comment": "The trimmer arrived well packed and works smoothly.",
+        "images": [],
+        "helpfulCount": 6
+      },
+      {
+        "id": "r1-4",
+        "userName": "Bilal S.",
+        "rating": 3,
+        "date": "16 Aug 2026",
+        "verifiedPurchase": true,
+        "comment": "Decent performance for the price, but charging takes a while.",
+        "images": [],
+        "helpfulCount": 2
+      },
+      {
+        "id": "r1-5",
+        "userName": "Hassan A.",
+        "rating": 4,
+        "date": "14 Aug 2026",
+        "verifiedPurchase": true,
+        "comment": "Sharp blades and comfortable to hold during use.",
+        "images": [],
+        "helpfulCount": 5
+      },
+      {
+        "id": "r1-6",
+        "userName": "Zain M.",
+        "rating": 2,
+        "date": "08 Aug 2026",
+        "verifiedPurchase": true,
+        "comment": "The battery backup was shorter than I expected.",
+        "images": [],
+        "helpfulCount": 1
+      },
+      {
+        "id": "r1-7",
+        "userName": "Areeba N.",
+        "rating": 5,
+        "date": "06 Aug 2026",
+        "verifiedPurchase": true,
+        "comment": "Bought it as a gift and the quality is excellent.",
+        "images": [],
+        "helpfulCount": 7
+      },
+      {
+        "id": "r1-8",
+        "userName": "Farhan K.",
+        "rating": 1,
+        "date": "03 Aug 2026",
+        "verifiedPurchase": true,
+        "comment": "The unit did not hold a charge for very long.",
+        "images": [],
+        "helpfulCount": 3
+      },
+      {
+        "id": "r1-9",
+        "userName": "Noman H.",
+        "rating": 4,
+        "date": "29 Jul 2026",
+        "verifiedPurchase": true,
+        "comment": "Useful attachments and a clean, close trim.",
+        "images": [],
+        "helpfulCount": 4
+      },
+      {
+        "id": "r1-10",
+        "userName": "Sana J.",
+        "rating": 5,
+        "date": "25 Jul 2026",
+        "verifiedPurchase": true,
+        "comment": "Looks premium and performs better than expected.",
+        "images": [],
+        "helpfulCount": 8
+      },
+      {
+        "id": "r1-11",
+        "userName": "Owais P.",
+        "rating": 3,
+        "date": "20 Jul 2026",
+        "verifiedPurchase": true,
+        "comment": "Works fine for light use and is easy to clean.",
+        "images": [],
+        "helpfulCount": 2
+      },
+      {
+        "id": "r1-12",
+        "userName": "Mehwish D.",
+        "rating": 5,
+        "date": "15 Jul 2026",
+        "verifiedPurchase": true,
+        "comment": "Fast delivery, complete accessories, and great results.",
+        "images": [],
+        "helpfulCount": 9
       }
     ],
     "qna": [
@@ -98,11 +236,89 @@
         "question": "Is this original and safe for kids?",
         "answer": "Yes, 100% original product, gentle and safe for daily use.",
         "date": "10 Aug 2026"
+      },
+      {
+        "id": "q1-2",
+        "user": "Ali H.",
+        "question": "How long does the battery last after a full charge?",
+        "answer": "A full charge provides approximately 60 minutes of cordless use.",
+        "date": "18 Aug 2026"
+      },
+      {
+        "id": "q1-3",
+        "user": "Kamran S.",
+        "question": "Does the box include different trimming combs?",
+        "answer": "Yes, the package includes multiple guide combs for different lengths.",
+        "date": "17 Aug 2026"
+      },
+      {
+        "id": "q1-4",
+        "user": "Hina R.",
+        "question": "Can this trimmer be used while it is charging?",
+        "answer": "Yes, it supports both corded and cordless operation.",
+        "date": "15 Aug 2026"
+      },
+      {
+        "id": "q1-5",
+        "user": "Danish M.",
+        "question": "Is the blade removable for cleaning?",
+        "answer": "The blade head can be removed and brushed clean after use.",
+        "date": "13 Aug 2026"
+      },
+      {
+        "id": "q1-6",
+        "user": "Saad K.",
+        "question": "What type of charging cable comes with it?",
+        "answer": "A compatible USB charging cable is included in the package.",
+        "date": "11 Aug 2026"
+      },
+      {
+        "id": "q1-7",
+        "user": "Amna F.",
+        "question": "Is it suitable for beard detailing?",
+        "answer": "Yes, the narrow blade works well for edging and beard detailing.",
+        "date": "09 Aug 2026"
+      },
+      {
+        "id": "q1-8",
+        "user": "Raza T.",
+        "question": "Does it have a charging indicator light?",
+        "answer": "Yes, an indicator light shows when the trimmer is charging.",
+        "date": "07 Aug 2026"
+      },
+      {
+        "id": "q1-9",
+        "user": "Maryam A.",
+        "question": "What is the minimum cutting length?",
+        "answer": "Without a guide comb, it provides a close trim of roughly 0.5 mm.",
+        "date": "05 Aug 2026"
+      },
+      {
+        "id": "q1-10",
+        "user": "Imran B.",
+        "question": "Is the body actually made of metal?",
+        "answer": "Yes, the outer housing uses a durable metal finish.",
+        "date": "02 Aug 2026"
+      },
+      {
+        "id": "q1-11",
+        "user": "Nida Q.",
+        "question": "Can I use it for hair as well as a beard?",
+        "answer": "Yes, the included combs support both hair and beard trimming.",
+        "date": "30 Jul 2026"
+      },
+      {
+        "id": "q1-12",
+        "user": "Fahad W.",
+        "question": "Is there any warranty with this product?",
+        "answer": "Please refer to the warranty information shown in the delivery panel.",
+        "date": "28 Jul 2026"
       }
     ]
   },
   {
     "id": 2,
+    "categoryId": "true-wireless-earbuds",
     "title": "Wireless Bluetooth Earbuds Stereo Headphones",
     "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
     "price": 1500,
@@ -195,6 +411,7 @@
   },
   {
     "id": 3,
+    "categoryId": "smartwatches",
     "title": "Smart Watch Full Touch Screen Fitness Tracker",
     "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
     "price": 2500,
@@ -285,6 +502,7 @@
   },
   {
     "id": 4,
+    "categoryId": "portable-fans",
     "title": "Portable Mini Electric USB Fan Rechargeable",
     "image": "https://img.drz.lazcdn.com/static/pk/p/5401cdf01112e3606eb8a34341835da3.jpg_170x170q80.jpg",
     "price": 899,
@@ -359,6 +577,7 @@
   },
   {
     "id": 5,
+    "categoryId": "kitchen-knives",
     "title": "Stainless Steel Kitchen Knife Set 5-Piece",
     "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
     "price": 1600,
@@ -432,6 +651,7 @@
   },
   {
     "id": 6,
+    "categoryId": "mens-sports-shirts",
     "title": "Men Quick Dry Running Sports T-Shirt",
     "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
     "price": 799,
@@ -500,6 +720,7 @@
   },
   {
     "id": 101,
+    "categoryId": "gaming-mice",
     "title": "High Performance Gaming Mouse RGB Backlit 7 Buttons",
     "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
     "price": 1500,
@@ -562,6 +783,7 @@
   },
   {
     "id": 102,
+    "categoryId": "gaming-keyboards",
     "title": "Mechanical Feel Gaming Keyboard USB Wired LED",
     "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
     "price": 2800,
@@ -623,6 +845,7 @@
   },
   {
     "id": 103,
+    "categoryId": "webcams",
     "title": "HD 1080P Web Camera with Noise Canceller Mic",
     "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
     "price": 3500,
@@ -684,6 +907,7 @@
   },
   {
     "id": 104,
+    "categoryId": "wireless-chargers",
     "title": "Ultra Thin Fast Wireless Charging Pad 15W Max",
     "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
     "price": 1200,
@@ -745,6 +969,7 @@
   },
   {
     "id": 105,
+    "categoryId": "neckband-earphones",
     "title": "Sport Bluetooth In-Ear Headphones Sweatproof",
     "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
     "price": 2200,
@@ -806,6 +1031,7 @@
   },
   {
     "id": 106,
+    "categoryId": "laptop-stands",
     "title": "Adjustable Laptop Stand Ergonomic Aluminum",
     "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
     "price": 3200,
@@ -868,6 +1094,7 @@
   },
   {
     "id": 107,
+    "categoryId": "travel-adapters",
     "title": "Universal Travel Power Adapter Wall Charger",
     "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
     "price": 999,
@@ -929,6 +1156,7 @@
   },
   {
     "id": 108,
+    "categoryId": "portable-speakers",
     "title": "Portable Waterproof Bluetooth Speaker Bass",
     "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
     "price": 4000,
@@ -990,6 +1218,7 @@
   },
   {
     "id": 109,
+    "categoryId": "desk-lamps",
     "title": "Smart LED Desk Lamp Touch Control Eye-Care",
     "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
     "price": 2500,
@@ -1051,6 +1280,7 @@
   },
   {
     "id": 110,
+    "categoryId": "water-bottles",
     "title": "Stainless Steel Vacuum Insulated Water Bottle 500ml",
     "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
     "price": 1400,
@@ -1112,6 +1342,7 @@
   },
   {
     "id": 111,
+    "categoryId": "kitchen-scales",
     "title": "Digital Kitchen Food Scale High Precision 5kg",
     "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
     "price": 1800,
@@ -1173,6 +1404,7 @@
   },
   {
     "id": 112,
+    "categoryId": "storage-boxes",
     "title": "Foldable Storage Box Organizer Fabric Bin",
     "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
     "price": 1100,

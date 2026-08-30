@@ -91,28 +91,25 @@ function Home() {
                 {/* Mobile / Tablet */}
                 <div className="mobile-download-module">
 
-                  <div className="d-flex align-items-center gap-2 flex-shrink-0">
-                    <img
-                      src={heroLogo}
-                      alt="Daraz App Logo"
-                      className="mobile-app-logo"
-                    />
+                  {/* Header: logo + title + rating */}
+                  <div className="dl-header">
+                    <div className="dl-header-info">
+                      <img src={heroLogo} alt="Daraz App Logo" className="mobile-app-logo" />
+                      <div className="dl-title-group">
+                        <span className="title fw-semibold">TRY DARAZ APP</span>
+                        <span className="subtitle">Best shopping experience</span>
+                      </div>
+                    </div>
 
-                    <span className="title fw-semibold">
-                      TRY DARAZ APP
-                    </span>
+                    <div className="dl-rating">
+                      <i className="bi bi-star-fill"></i>
+                      <span className="rated-txt">4.8</span>
+                    </div>
                   </div>
 
-                  {/* Rating */}
-                  <div className="d-flex align-items-center gap-1 flex-shrink-0">
-                    <i className="bi bi-star-fill"></i>
-                    <span className="rated-txt">4.8 Rated</span>
-                  </div>
-
-                  {/* Features */}
-                  <div className="d-flex align-items-center gap-2 flex-shrink-0">
-
-                    <div className="d-flex align-items-center gap-1">
+                  {/* Feature chips */}
+                  <div className="dl-features">
+                    <div className="dl-chip">
                       <img
                         src={EXTERNAL_URLS.FREE_SHIPPING_BADGE}
                         alt="Free Shipping"
@@ -121,7 +118,7 @@ function Home() {
                       <span className="txt">Free Shipping</span>
                     </div>
 
-                    <div className="d-flex align-items-center gap-1">
+                    <div className="dl-chip">
                       <img
                         src={EXTERNAL_URLS.EXCLUSIVE_VOUCHERS_BADGE}
                         alt="Exclusive Vouchers"
@@ -129,32 +126,34 @@ function Home() {
                       />
                       <span className="txt">Exclusive Vouchers</span>
                     </div>
-
                   </div>
 
-                  {/* QR + Download */}
-                  <div className="d-flex align-items-center gap-2 flex-shrink-0">
+                  {/* Scan + Download */}
+                  <div className="dl-scan">
+                    <div className="dl-qr-wrap">
+                      <img
+                        src={EXTERNAL_URLS.HERO_QR_CODE}
+                        alt="QR Code"
+                        className="mobile-qr"
+                      />
+                      <span className="dl-qr-label">Scan to<br />download</span>
+                    </div>
 
-                    <img
-                      src={EXTERNAL_URLS.HERO_QR_CODE}
-                      alt="QR Code"
-                      className="mobile-qr"
-                    />
+                    <div className="dl-divider"></div>
 
-                    <div className="d-flex flex-column gap-1">
+                    <div className="dl-buttons">
                       <a
                         href={EXTERNAL_URLS.APP_STORE_DOWNLOAD}
                         className="btn btn-1"
-                        aria-label="App Store"
+                        aria-label="Download on App Store"
                       ></a>
 
                       <a
                         href={EXTERNAL_URLS.GOOGLE_PLAY_DOWNLOAD}
                         className="btn btn-2"
-                        aria-label="Google Play"
+                        aria-label="Get it on Google Play"
                       ></a>
                     </div>
-
                   </div>
 
                 </div>
@@ -171,9 +170,9 @@ function Home() {
             </div>
           </div>
         </div>
-      </div>
+      </div >
       <NavToTop />
-    </section>
+    </section >
   );
 }
 

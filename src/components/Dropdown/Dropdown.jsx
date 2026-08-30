@@ -1,69 +1,109 @@
-
 import { useState } from 'react';
 import './Dropdown.css';
 
-const categoriesData = [
-  { id: 1, name: 'Electronic Accessories', subcategories: ['Mobile Accessories', 'Camera Accessories', 'Wearable', 'Network Components', 'Computer Components', 'Headphones & Headsets', 'Printers', 'Storage', 'Portable Speakers', 'Gaming Accessories', 'Monitors & Accessories', 'Computer Accessories'] },
-  { id: 2, name: 'TV & Home Appliances', subcategories: ['TV', 'Refrigerators', 'Washing Machines'] },
-  { id: 3, name: 'Health & Beauty', subcategories: ['Makeup', 'Skincare', 'Fragrances'] },
-  { id: 4, name: 'Mother & Baby', subcategories: ['Diapers', 'Baby Gear'] },
-  { id: 5, name: 'Electronic Devices', subcategories: ['Smartphones', 'Laptops'] },
-  { id: 6, name: 'Groceries & Pets', subcategories: ['Beverages', 'Pet Food'] },
-  { id: 7, name: 'Home & Lifestyle', subcategories: ['Furniture', 'Kitchenware'] },
-  { id: 8, name: 'Women\'s Fashion', subcategories: ['Clothing', 'Shoes'] },
-  { id: 9, name: 'Men\'s Fashion', subcategories: ['Clothing', 'Shoes'] },
-  { id: 10, name: 'Watches, Bags & Jewellery', subcategories: ['Watches', 'Handbags'] },
-  { id: 11, name: 'Sports & Outdoor', subcategories: ['Fitness', 'Camping'] },
-  { id: 12, name: 'Automotive & Motorbike', subcategories: ['Car Parts', 'Helmets'] },
-];
+const getVisibleLevels = (items, activePath, level = 0) => {
+  if (!items.length) return [];
 
-const Dropdown = () => {
+  const levels = [items];
+  const activeItem = items.find((item) => item.id === activePath[level]);
+
+  if (activeItem?.children?.length) {
+    levels.push(...getVisibleLevels(activeItem.children, activePath, level + 1));
+  }
+
+  return levels;
+};
+
+const Dropdown = ({ label, items = [], onSelect }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeCategory, setActiveCategory] = useState(null);
+  const [activePath, setActivePath] = useState([]);
+
+  const closeMenu = () => {
+    setIsOpen(false);
+    setActivePath([]);
+  };
+
+  const activateItem = (item, level) => {
+    setActivePath((currentPath) => [
+      ...currentPath.slice(0, level),
+      item.id,
+    ]);
+  };
+
+  const handleItemClick = (item, level) => {
+    if (item.children?.length) {
+      activateItem(item, level);
+      return;
+    }
+
+    onSelect?.(item);
+    closeMenu();
+  };
+
+  const visibleLevels = getVisibleLevels(items, activePath);
 
   return (
     <div
       className="custom-nav-category-container"
       onMouseEnter={() => setIsOpen(true)}
-      onMouseLeave={() => {
-        setIsOpen(false);
-        setActiveCategory(null);
+      onMouseLeave={closeMenu}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
       }}
     >
-      <div className={`custom-nav-category-label ${isOpen ? 'active' : ''}`}>
-        <span className="text">Categories</span>
-        <span className="icon">{isOpen ? <i className='bi bi-chevron-up'></i> : <i className="bi bi-chevron-down"></i>}</span>
-      </div>
+      <button
+        type="button"
+        className={`custom-nav-category-label ${isOpen ? 'active' : ''}`}
+        aria-expanded={isOpen}
+        aria-haspopup="menu"
+        onFocus={() => setIsOpen(true)}
+        onClick={() => setIsOpen(true)}
+      >
+        <span className="text">{label}</span>
+        <span className="icon" aria-hidden="true">
+          <i className={`bi ${isOpen ? 'bi-chevron-up' : 'bi-chevron-down'}`} />
+        </span>
+      </button>
 
-      {isOpen && (
+      {isOpen && items.length > 0 && (
         <div className="custom-menu-dropdown">
           <div className="menu-wrapper">
-            {/* Level 1 */}
-            <ul className="root-list">
-              {categoriesData.map((cat) => (
-                <li
-                  key={cat.id}
-                  className={`root-item ${activeCategory?.id === cat.id ? 'active' : ''}`}
-                  onMouseEnter={() => setActiveCategory(cat)}
-                >
-                  <a href="#">{cat.name}</a>
-                  {activeCategory?.id === cat.id && (
-                    <span className="arrow"><i className="bi bi-chevron-right"></i></span>
-                  )}
-                </li>
-              ))}
-            </ul>
+            {visibleLevels.map((levelItems, level) => (
+              <ul
+                className={`menu-level ${level === 0 ? 'root-list' : 'sub-list'}`}
+                key={`menu-level-${level}`}
+                role="menu"
+                style={{ '--menu-level': level }}
+              >
+                {levelItems.map((item) => {
+                  const isActive = activePath[level] === item.id;
+                  const hasChildren = item.children?.length > 0;
 
-            {/* Level 2 */}
-            {activeCategory && (
-              <ul className="sub-list">
-                {activeCategory.subcategories.map((sub) => (
-                  <li key={sub} className="sub-item">
-                    <a href="#">{sub}</a>
-                  </li>
-                ))}
+                  return (
+                    <li
+                      className={`menu-item ${isActive ? 'active' : ''}`}
+                      key={item.id}
+                      role="none"
+                      onMouseEnter={() => activateItem(item, level)}
+                    >
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onFocus={() => activateItem(item, level)}
+                        onClick={() => handleItemClick(item, level)}
+                      >
+                        <span>{item.label}</span>
+                        {hasChildren && isActive && (
+                          <span className="arrow" aria-hidden="true">
+                            <i className="bi bi-chevron-right" />
+                          </span>
+                        )}
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
-            )}
+            ))}
           </div>
         </div>
       )}

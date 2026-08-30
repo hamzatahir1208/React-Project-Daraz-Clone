@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getProductById } from '../../services/productService';
+import { getCategoryPath } from '../../services/categoryService';
 import { ProductGallery, DeliveryInfo, SellerInfo, QnaSection, Details, Reviews } from '../../components/ProductDetail';
 import { PRODUCT_QUANTITY, CONTENT, ROUTES } from '../../constants';
 import { shareIcon, heartIcon } from '../../assets/icons/index';
@@ -9,10 +10,12 @@ import './Product.css';
 export default function ProductDetail() {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedProductId, setLoadedProductId] = useState(null);
   const [quantity, setQuantity] = useState(PRODUCT_QUANTITY.MIN);
   const [selectedSku, setSelectedSku] = useState(0);
   const [selectedAddress, setSelectedAddress] = useState('');
+  const [categoryPath, setCategoryPath] = useState([]);
+  const loading = loadedProductId !== id;
 
 
   const increaseQuantity = () => {
@@ -42,12 +45,24 @@ export default function ProductDetail() {
   };
 
   useEffect(() => {
-    setLoading(true);
-    getProductById(id).then((data) => {
+    let isCurrent = true;
+
+    getProductById(id).then(async (data) => {
+      const resolvedCategoryPath = data
+        ? await getCategoryPath(data.categoryId)
+        : [];
+
+      if (!isCurrent) return;
+
       setProduct(data);
+      setCategoryPath(resolvedCategoryPath);
       setSelectedAddress(data?.delivery?.location ?? '');
-      setLoading(false);
+      setLoadedProductId(id);
     });
+
+    return () => {
+      isCurrent = false;
+    };
   }, [id]);
 
   if (loading) {
@@ -76,9 +91,16 @@ export default function ProductDetail() {
       <div className="px-6 breadcrumb-wrapper">
         <nav aria-label="breadcrumb" className="breadcrumb-body">
           <ol className="breadcrumb style-none">
-            <li className="breadcrumb-item">
-              <Link to={ROUTES.HOME} className="text-decoration-none text-secondary">Health & Beauty</Link>
-            </li>
+            {categoryPath.map((category) => (
+              <li className="breadcrumb-item" key={category.id}>
+                <Link
+                  to={`${ROUTES.CATEGORIES_PREFIX}${category.slug}`}
+                  className="text-decoration-none text-secondary"
+                >
+                  {category.name}
+                </Link>
+              </li>
+            ))}
             <li className="breadcrumb-item active text-truncate" aria-current="page">
               {product.title}
             </li>

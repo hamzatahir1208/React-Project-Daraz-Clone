@@ -1,92 +1,206 @@
 .product-details-card {
-    background: #ffffff;
-    width: 988px;
-    margin-top: 12px;
-    box-sizing: border-box;
-    max-width: 100%;
-
+  width: 988px;
+  max-width: 100%;
+  margin-top: 12px;
+  scroll-margin-top: 72px;
+  box-sizing: border-box;
+  background: #fff;
+  color: #212121;
+  font-family: "Roboto", sans-serif;
 }
 
 .pd-header {
-    background: #f8f8f8;
-    padding: 16px 24px;
-    border-bottom: 1px solid #eee;
+  padding: 16px 24px;
+  background: #f8f8f8;
+  border-bottom: 1px solid #eee;
+}
+
+.pd-title,
+.pd-spec-title {
+  margin: 0;
+  color: #1a1a2e;
+  font-family: "Roboto-Medium", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
 }
 
 .pd-title {
-    font-family: 'Roboto-Medium', 'sans-serif';
-    margin: 0;
-    font-size: 16px;
-    font-weight: 500;
-    color: #1a1a2e;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pd-collapsible {
+  max-height: 430px;
+  overflow: hidden;
+  transition: max-height 500ms ease;
+}
+
+.pd-collapsible-expanded {
+  max-height: 1200px;
 }
 
 .pd-body {
-    padding: 0 24px;
+  padding: 20px 24px 24px;
 }
 
-.pd-bullet-list {
-    list-style: disc;
-    margin: 0;
-    padding: 18px 0 18px 20px;
-    font-size: 14px;
-    color: #1a1a2e;
+.pd-summary {
+  margin: 0;
+  color: #212121;
+  font-size: 14px;
+  line-height: 1.55;
 }
 
-.pd-bullet-list li {
-    margin-bottom: 4px;
+.pd-feature-bullets,
+.pd-description-list {
+  margin: 14px 0 0;
+  color: #212121;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.pd-feature-bullets {
+  padding: 0;
+  list-style: none;
+}
+
+.pd-feature-bullets li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 7px;
+}
+
+.pd-feature-icon {
+  width: 26px;
+  flex: 0 0 26px;
+  line-height: 22px;
+  text-align: center;
+}
+
+.pd-description-group {
+  margin-top: 22px;
+}
+
+.pd-description-heading {
+  margin: 0;
+  color: #212121;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pd-description-list {
+  padding-left: 20px;
+}
+
+.pd-description-list li {
+  margin-bottom: 5px;
+  padding-left: 2px;
+}
+
+.pd-description-list strong {
+  font-weight: 600;
+}
+
+.pd-key-feature-list {
+  margin-top: 10px;
 }
 
 .pd-divider {
-    height: 1px;
-    background: #eee;
-    margin: 0 -24px;
-}
-
-.pd-name {
-    font-size: 14px;
-    color: #1a1a2e;
-    margin: 0;
-    padding: 18px 0;
+  height: 1px;
+  background: #eee;
 }
 
 .pd-spec-section {
-    padding: 0 24px 24px;
+  padding: 21px 24px 24px;
 }
 
 .pd-spec-title {
-    font-size: 16px;
-    font-weight: 600;
-    color: #1a1a2e;
-    margin: 22px 0 18px;
+  margin-bottom: 20px;
 }
 
 .pd-spec-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 40px;
-}
-
-.pd-spec-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 40px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 56px;
+  row-gap: 20px;
 }
 
 .pd-spec-item {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
 }
 
-.pd-spec-label {
-    font-size: 13px;
-    color: #9a9a9a;
+.pd-spec-label,
+.pd-box-label {
+  color: #9e9e9e;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.35;
 }
 
-.pd-spec-value {
-    font-size: 14px;
-    color: #1a1a2e;
-    word-break: break-word;
+.pd-spec-value,
+.pd-box-value {
+  color: #212121;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.pd-box-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 24px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #eee;
+}
+
+.pd-toggle-wrap {
+  padding: 15px 24px 17px;
+  background: #fff;
+  text-align: center;
+}
+
+.pd-toggle-button {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: #1a9cb7;
+  cursor: pointer;
+  font-family: "Roboto-Medium", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.pd-toggle-button:hover,
+.pd-toggle-button:focus-visible {
+  color: #16849a;
+  text-decoration: underline;
+}
+
+.pd-toggle-button:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (max-width: 575px) {
+  .pd-spec-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pd-box-row {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-collapsible {
+    transition: none;
+  }
 }

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import LoginModal from "../LoginModal/LoginModal";
 import './Navbar.css';
 import logo from "../../assets/logo.png";
-import Dropdown from "../Dropdown/Dropdown";
+import CategoryMenu from "../CategoryMenu/CategoryMenu";
 import { NAVBAR_SCROLL, MODAL_MODES, ROUTES } from "../../constants";
 import { searchIcon, hamburgerIcon, cartIcon } from "../../assets/icons";
 
@@ -196,7 +196,7 @@ export default function Navbar({ isHomePage = false }) {
                 {!isHomePage && (
 
                     <div className="cat-menu-dropdown px-6 sticky">
-                        <Dropdown />
+                        <CategoryMenu />
                     </div>
                 )}
             </header>

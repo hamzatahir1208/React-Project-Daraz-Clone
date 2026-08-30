@@ -240,59 +240,187 @@
   height: auto;
 }
 
-
+/* Base state: visible for mobile/tablet container width.
+   Tumhara existing @container hero (min-width: 1188px) query
+   isay ">=1188px" par display:none kar dega — yahan kuch chhedne ki zarurat nahi */
 .mobile-download-module {
-  display: none;
-  width: 100%;
-  padding: 8px 10px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  column-gap: 20px;
+  display: grid;
   row-gap: 10px;
-  background-color: #fff;
+  width: 100%;
+  margin: 10px 8px;
+  padding: 12px;
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #f1e4da;
+  box-shadow: 0 2px 10px rgba(248, 86, 6, 0.07);
+  border-top: 3px solid #f85606;
+
+  /* self-container, taake neeche chips/scan row apni width ke hisaab se reflow ho */
+  container-type: inline-size;
+  container-name: dlmodule;
+}
+
+/* ---- Header ---- */
+.dl-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 8px;
+}
+
+.dl-header-info {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 8px;
 }
 
 .mobile-app-logo {
-  width: 35px;
-  height: 35px;
+  width: 34px;
+  height: 34px;
   object-fit: contain;
 }
 
-.mobile-star {
-  width: 16px;
-  height: 16px;
+.dl-title-group {
+  display: grid;
+  row-gap: 1px;
 }
 
-.mobile-feature-icon {
-  width: 25px;
-  height: 25px;
-  object-fit: contain;
+.dl-header .title {
+  font-size: 13px;
+  color: #212529;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
 }
 
-.mobile-qr {
-  width: 45px;
-  height: 45px;
-  object-fit: contain;
+.dl-header .subtitle {
+  font-size: 10px;
+  color: #8a8f98;
+  line-height: 1.2;
 }
 
-.mobile-download-module .btn {
-  width: 70px;
-  height: 20px;
-  display: block;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
+.dl-rating {
+  display: grid;
+  grid-auto-flow: column;
+  align-items: center;
+  column-gap: 3px;
+  background: #fff4ec;
+  padding: 3px 8px;
+  border-radius: 20px;
+  width: max-content;
 }
 
-.mobile-download-module .rated-txt,
-.mobile-download-module .txt {
+.dl-rating i {
+  color: #f85606;
   font-size: 11px;
-  white-space: nowrap;
+}
+
+.dl-rating .rated-txt {
+  font-size: 11px;
+  font-weight: 600;
   color: #212529;
 }
 
+/* ---- Feature chips: auto-fit grid, khud reflow hota hai ---- */
+.dl-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.dl-chip {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 5px;
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  padding: 5px 8px;
+}
+
+.mobile-feature-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.dl-chip .txt {
+  font-size: 10.5px;
+  color: #212529;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- Scan + download row ---- */
+.dl-scan {
+  display: grid;
+  grid-template-columns: auto 1px 1fr;
+  align-items: center;
+  column-gap: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #eee;
+}
+
+.dl-qr-wrap {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 8px;
+}
+
+.mobile-qr {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  padding: 3px;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+}
+
+.dl-qr-label {
+  font-size: 9.5px;
+  line-height: 1.25;
+  color: #6c7078;
+  font-weight: 500;
+}
+
+.dl-divider {
+  width: 1px;
+  height: 100%;
+  background: #eee;
+}
+
+.dl-buttons {
+  display: grid;
+  row-gap: 6px;
+}
+
+.mobile-download-module .btn {
+  width: 100%;
+  height: 24px;
+  display: block;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center left;
+}
+
+/* ---- Sirf bohat tang container (chhote phones) ke liye ----
+   Media query ki jagah apne hi container pe container query.
+   Tumhare pattern ke sath consistent rehta hai. */
+/* @container dlmodule (max-width: 300px) {
+  .dl-scan {
+    grid-template-columns: 1fr;
+    row-gap: 10px;
+  }
+  .dl-divider {
+    display: none;
+  }
+  .dl-chip .txt {
+    display: none;
+  }
+} */
 /*
   The ONE deliberate breakpoint in this section.
   988px (swiper) + 200px (pc module) = 1188px is the real content width
