@@ -12,14 +12,28 @@ export default function ProductDetail() {
   const [product, setProduct] = useState(null);
   const [loadedProductId, setLoadedProductId] = useState(null);
   const [quantity, setQuantity] = useState(PRODUCT_QUANTITY.MIN);
-  const [selectedSku, setSelectedSku] = useState(0);
+  const [selectedVariants, setSelectedVariants] = useState({});
   const [selectedAddress, setSelectedAddress] = useState('');
   const [categoryPath, setCategoryPath] = useState([]);
   const loading = loadedProductId !== id;
 
+  const currentMaxQuantity = product ? (() => {
+    if (product.variantGroups && product.variantGroups.length > 0) {
+      let minStock = Infinity;
+      product.variantGroups.forEach(group => {
+        const selectedIndex = selectedVariants[group.id] ?? 0;
+        const option = group.options[selectedIndex];
+        if (option && option.stock !== undefined) {
+          minStock = Math.min(minStock, option.stock);
+        }
+      });
+      if (minStock !== Infinity) return minStock;
+    }
+    return product.stock ?? PRODUCT_QUANTITY.MAX;
+  })() : PRODUCT_QUANTITY.MAX;
 
   const increaseQuantity = () => {
-    setQuantity((prev) => Math.min(prev + PRODUCT_QUANTITY.STEP, PRODUCT_QUANTITY.MAX));
+    setQuantity((prev) => Math.min(prev + PRODUCT_QUANTITY.STEP, currentMaxQuantity));
   };
 
   const decreaseQuantity = () => {
@@ -34,7 +48,7 @@ export default function ProductDetail() {
     }
     const number = Number(value);
     if (!isNaN(number)) {
-      setQuantity(Math.min(Math.max(number, PRODUCT_QUANTITY.MIN), PRODUCT_QUANTITY.MAX));
+      setQuantity(Math.min(Math.max(number, PRODUCT_QUANTITY.MIN), currentMaxQuantity));
     }
   };
 
@@ -43,6 +57,12 @@ export default function ProductDetail() {
       setQuantity(PRODUCT_QUANTITY.MIN);
     }
   };
+
+  useEffect(() => {
+    if (quantity !== "" && quantity > currentMaxQuantity) {
+      setQuantity(Math.max(PRODUCT_QUANTITY.MIN, currentMaxQuantity));
+    }
+  }, [currentMaxQuantity, quantity]);
 
   useEffect(() => {
     let isCurrent = true;
@@ -55,6 +75,15 @@ export default function ProductDetail() {
       if (!isCurrent) return;
 
       setProduct(data);
+      if (data?.variantGroups) {
+        const initialVariants = {};
+        data.variantGroups.forEach(group => {
+          if (group.options && group.options.length > 0) {
+            initialVariants[group.id] = 0;
+          }
+        });
+        setSelectedVariants(initialVariants);
+      }
       setCategoryPath(resolvedCategoryPath);
       setSelectedAddress(data?.delivery?.location ?? '');
       setLoadedProductId(id);
@@ -156,42 +185,51 @@ export default function ProductDetail() {
                   </div>
                 </div>
 
-                <div className="product-sku">
-                  <h6 className="sku-title">Sku</h6>
+                {product.variantGroups && product.variantGroups.map((group) => {
+                  const selectedIdx = selectedVariants[group.id] ?? 0;
+                  const selectedOption = group.options[selectedIdx];
 
-                  <div className='sku-hug'>
-                    {product.variations.map((option, index) => {
-                      const isSelected = selectedSku === index;
-
-                      return (
-                        <div className="sku-option-group" key={option.id}>
-                          <div className="sku-option-header">
-                            <span className="sku-option-name">
-                            </span>
-                          </div>
-                          <div className="sku-options">
-                            <button
-                              type="button"
-                              className={`sku-option ${isSelected ? "sku-option-selected" : ""
-                                }`}
-                              onClick={() => setSelectedSku(index)}
-                            >
-                              <img
-                                src={option.image}
-                                alt={option.name}
-                                className="sku-option-image"
-                              />
-
-                              {isSelected && (
-                                <span className="sku-selected-check"></span>
-                              )}
-                            </button>
-                          </div>
+                  return (
+                    <div className="product-variant-row" key={group.id}>
+                      <h6 className="variant-title">{group.label}</h6>
+                      
+                      <div className="variant-content">
+                        <div className="variant-selected-name">
+                          {selectedOption?.name}
                         </div>
-                      );
-                    })}
-                  </div>
-                </div>
+                        
+                        <div className="variant-options">
+                          {group.options.map((option, index) => {
+                            const isSelected = selectedIdx === index;
+                            
+                            return (
+                              <button
+                                key={option.id}
+                                type="button"
+                                className={`variant-option ${isSelected ? "variant-option-selected" : ""}`}
+                                onClick={() => setSelectedVariants(prev => ({ ...prev, [group.id]: index }))}
+                              >
+                                {group.type === 'image' && option.image ? (
+                                  <img
+                                    src={option.image}
+                                    alt={option.name}
+                                    className="variant-option-image"
+                                  />
+                                ) : (
+                                  <span className="variant-option-text">{option.name}</span>
+                                )}
+                                
+                                {isSelected && (
+                                  <span className="variant-selected-check"></span>
+                                )}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
 
                 <div className="product-quantity">
                   <h6 className="quantity-title">Quantity</h6>
@@ -203,11 +241,11 @@ export default function ProductDetail() {
                     </button>
 
                     <input type="number" className="quantity-input" value={quantity}
-                      min={PRODUCT_QUANTITY.MIN} max={PRODUCT_QUANTITY.MAX} onChange={handleInputChange} onBlur={handleInputBlur}
+                      min={PRODUCT_QUANTITY.MIN} max={currentMaxQuantity} onChange={handleInputChange} onBlur={handleInputBlur}
                     />
 
                     <button type="button" className="quantity-btn quantity-increase"
-                      onClick={increaseQuantity} disabled={quantity >= PRODUCT_QUANTITY.MAX}
+                      onClick={increaseQuantity} disabled={quantity >= currentMaxQuantity}
                     >
                       +
                     </button>

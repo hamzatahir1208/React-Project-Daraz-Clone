@@ -66,22 +66,6 @@
       "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
       "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg"
     ],
-    "variations": [
-      {
-        "id": "v1-1",
-        "name": "Original Blue 200ml",
-        "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
-        "price": 48,
-        "stock": 50
-      },
-      {
-        "id": "v1-2",
-        "name": "Lemon Fresh 200ml",
-        "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
-        "price": 48,
-        "stock": 35
-      }
-    ],
     "delivery": {
       "city": "Karachi",
       "location": "Sindh, Karachi - Gulshan-e-Iqbal, Block 15",
@@ -314,6 +298,29 @@
         "answer": "Please refer to the warranty information shown in the delivery panel.",
         "date": "28 Jul 2026"
       }
+    ],
+    "variantGroups": [
+      {
+        "id": "vg-1",
+        "label": "T9 with comb",
+        "type": "text",
+        "options": [
+          {
+            "id": "v1-1",
+            "name": "Original Blue 200ml",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+            "price": 48,
+            "stock": 50
+          },
+          {
+            "id": "v1-2",
+            "name": "Lemon Fresh 200ml",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+            "price": 48,
+            "stock": 35
+          }
+        ]
+      }
     ]
   },
   {
@@ -340,22 +347,6 @@
       "Deep bass audio with noise isolation",
       "Up to 24 hours battery life with charging case",
       "IPX5 Sweat & Water resistant"
-    ],
-    "variations": [
-      {
-        "id": "v2-1",
-        "name": "Matte Black",
-        "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
-        "price": 699,
-        "stock": 40
-      },
-      {
-        "id": "v2-2",
-        "name": "Glossy White",
-        "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
-        "price": 699,
-        "stock": 25
-      }
     ],
     "delivery": {
       "city": "Lahore",
@@ -407,6 +398,29 @@
         "answer": "Yes, compatible with all iOS and Android devices.",
         "date": "11 Aug 2026"
       }
+    ],
+    "variantGroups": [
+      {
+        "id": "vg-2",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v2-1",
+            "name": "Matte Black",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+            "price": 699,
+            "stock": 40
+          },
+          {
+            "id": "v2-2",
+            "name": "Glossy White",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+            "price": 699,
+            "stock": 25
+          }
+        ]
+      }
     ]
   },
   {
@@ -433,22 +447,6 @@
       "24/7 Heart Rate & SpO2 Blood Oxygen Sensor",
       "100+ Sports & Workout Modes",
       "Customizable Watch Faces & Call Notifications"
-    ],
-    "variations": [
-      {
-        "id": "v3-1",
-        "name": "Black Strap",
-        "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
-        "price": 1299,
-        "stock": 30
-      },
-      {
-        "id": "v3-2",
-        "name": "Silver Strap",
-        "image": "https://img.drz.lazcdn.com/static/pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
-        "price": 1299,
-        "stock": 15
-      }
     ],
     "delivery": {
       "city": "Karachi",
@@ -498,6 +496,29 @@
         "answer": "Yes, call and message notifications sync instantly via DaFit app.",
         "date": "08 Aug 2026"
       }
+    ],
+    "variantGroups": [
+      {
+        "id": "vg-3",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v3-1",
+            "name": "Black Strap",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+            "price": 1299,
+            "stock": 30
+          },
+          {
+            "id": "v3-2",
+            "name": "Silver Strap",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+            "price": 1299,
+            "stock": 15
+          }
+        ]
+      }
     ]
   },
   {
@@ -523,15 +544,6 @@
       "Built-in 1200mAh rechargeable lithium battery",
       "360 Degree rotatable head",
       "Ultra-quiet brushless motor design"
-    ],
-    "variations": [
-      {
-        "id": "v4-1",
-        "name": "Sky Blue",
-        "image": "https://img.drz.lazcdn.com/static/pk/p/5401cdf01112e3606eb8a34341835da3.jpg_170x170q80.jpg",
-        "price": 450,
-        "stock": 20
-      }
     ],
     "delivery": {
       "city": "Islamabad",
@@ -573,7 +585,28 @@
         "helpfulCount": 2
       }
     ],
-    "qna": []
+    "qna": [],
+    "promotions": [
+      {
+        "text": "Spend Rs. 1,000, save Rs. 10"
+      }
+    ],
+    "variantGroups": [
+      {
+        "id": "vg-4",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v4-1",
+            "name": "Sky Blue",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/5401cdf01112e3606eb8a34341835da3.jpg_170x170q80.jpg",
+            "price": 450,
+            "stock": 20
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 5,
@@ -597,15 +630,6 @@
       "Non-slip ergonomic easy-grip handles",
       "Includes Chef Knife, Slicing Knife, Utility Knife, Paring Knife & Scissors",
       "Dishwasher safe and easy to sharpen"
-    ],
-    "variations": [
-      {
-        "id": "v5-1",
-        "name": "5-Piece Black Set",
-        "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
-        "price": 899,
-        "stock": 18
-      }
     ],
     "delivery": {
       "city": "Rawalpindi",
@@ -647,7 +671,23 @@
         "helpfulCount": 5
       }
     ],
-    "qna": []
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-5",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v5-1",
+            "name": "5-Piece Black Set",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+            "price": 899,
+            "stock": 18
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 6,
@@ -670,22 +710,6 @@
       "Moisture-wicking quick dry technology",
       "Breathable honeycomb mesh fabric",
       "Stretchable comfort fit for all body types"
-    ],
-    "variations": [
-      {
-        "id": "v6-1",
-        "name": "Medium - Black",
-        "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
-        "price": 399,
-        "stock": 50
-      },
-      {
-        "id": "v6-2",
-        "name": "Large - Black",
-        "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
-        "price": 399,
-        "stock": 30
-      }
     ],
     "delivery": {
       "city": "Faisalabad",
@@ -716,7 +740,30 @@
       "Add water (Beef/Lamb 4 cups"
     ],
     "reviews": [],
-    "qna": []
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-6",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v6-1",
+            "name": "Medium - Black",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+            "price": 399,
+            "stock": 50
+          },
+          {
+            "id": "v6-2",
+            "name": "Large - Black",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+            "price": 399,
+            "stock": 30
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 101,
@@ -740,15 +787,6 @@
       "7 Programmable Macro Buttons",
       "RGB Chroma Breathing Lighting",
       "Ergonomic contoured grip design"
-    ],
-    "variations": [
-      {
-        "id": "v101-1",
-        "name": "RGB Black",
-        "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
-        "price": 850,
-        "stock": 45
-      }
     ],
     "delivery": {
       "city": "Karachi",
@@ -779,7 +817,23 @@
       "Add water (Beef/Lamb 4 cups"
     ],
     "reviews": [],
-    "qna": []
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-101",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v101-1",
+            "name": "RGB Black",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+            "price": 850,
+            "stock": 45
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 102,
@@ -802,15 +856,6 @@
       "Tactile mechanical switch feeling",
       "Rainbow LED backlit with breathing mode",
       "Waterproof & spill-resistant structure"
-    ],
-    "variations": [
-      {
-        "id": "v102-1",
-        "name": "Full Size 104 Keys",
-        "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
-        "price": 1499,
-        "stock": 20
-      }
     ],
     "delivery": {
       "city": "Lahore",
@@ -841,7 +886,23 @@
       "Add water (Beef/Lamb 4 cups"
     ],
     "reviews": [],
-    "qna": []
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-102",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v102-1",
+            "name": "Full Size 104 Keys",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+            "price": 1499,
+            "stock": 20
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 103,
@@ -864,15 +925,6 @@
       "Full HD 1080P video calling at 30fps",
       "Built-in omnidirectional noise cancelling microphone",
       "Plug and Play USB 2.0 driver-free setup"
-    ],
-    "variations": [
-      {
-        "id": "v103-1",
-        "name": "1080P Black",
-        "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
-        "price": 1999,
-        "stock": 15
-      }
     ],
     "delivery": {
       "city": "Karachi",
@@ -903,7 +955,23 @@
       "Add water (Beef/Lamb 4 cups"
     ],
     "reviews": [],
-    "qna": []
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-103",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v103-1",
+            "name": "1080P Black",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+            "price": 1999,
+            "stock": 15
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 104,
@@ -926,15 +994,6 @@
       "15W Fast charging Qi certified",
       "Intelligent temperature control protection",
       "Ultra-thin 5mm aluminum profile"
-    ],
-    "variations": [
-      {
-        "id": "v104-1",
-        "name": "Silver Aluminum",
-        "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
-        "price": 699,
-        "stock": 60
-      }
     ],
     "delivery": {
       "city": "Islamabad",
@@ -965,7 +1024,23 @@
       "Add water (Beef/Lamb 4 cups"
     ],
     "reviews": [],
-    "qna": []
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-104",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v104-1",
+            "name": "Silver Aluminum",
+            "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+            "price": 699,
+            "stock": 60
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 105,
@@ -988,15 +1063,6 @@
       "Flexible ergonomic neckband design",
       "Magnetic earbuds latch together when not in use",
       "12 Hours continuous music playtime"
-    ],
-    "variations": [
-      {
-        "id": "v105-1",
-        "name": "Black & Red",
-        "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
-        "price": 1150,
-        "stock": 35
-      }
     ],
     "delivery": {
       "city": "Karachi",
@@ -1027,7 +1093,23 @@
       "Add water (Beef/Lamb 4 cups"
     ],
     "reviews": [],
-    "qna": []
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-105",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v105-1",
+            "name": "Black & Red",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+            "price": 1150,
+            "stock": 35
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 106,
@@ -1051,15 +1133,6 @@
       "Premium aluminum alloy with anti-slip silicone pads",
       "Supports laptops from 10 to 15.6 inches",
       "Foldable design with free carrying pouch"
-    ],
-    "variations": [
-      {
-        "id": "v106-1",
-        "name": "Silver Aluminum",
-        "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
-        "price": 1799,
-        "stock": 45
-      }
     ],
     "delivery": {
       "city": "Lahore",
@@ -1090,7 +1163,23 @@
       "Add water (Beef/Lamb 4 cups"
     ],
     "reviews": [],
-    "qna": []
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-106",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v106-1",
+            "name": "Silver Aluminum",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+            "price": 1799,
+            "stock": 45
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 107,
@@ -1113,15 +1202,6 @@
       "Covers US, EU, UK, AU plug standards",
       "Dual 2.4A USB ports for phone charging",
       "Built-in fuse safety protection"
-    ],
-    "variations": [
-      {
-        "id": "v107-1",
-        "name": "Universal White",
-        "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
-        "price": 499,
-        "stock": 50
-      }
     ],
     "delivery": {
       "city": "Karachi",
@@ -1152,7 +1232,23 @@
       "Add water (Beef/Lamb 4 cups"
     ],
     "reviews": [],
-    "qna": []
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-107",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v107-1",
+            "name": "Universal White",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+            "price": 499,
+            "stock": 50
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 108,
@@ -1175,15 +1271,6 @@
       "IPX7 Waterproof rating (Submersible up to 1 meter)",
       "Dual passive radiators for punchy bass",
       "Up to 15 hours playtime on single charge"
-    ],
-    "variations": [
-      {
-        "id": "v108-1",
-        "name": "Camouflage",
-        "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
-        "price": 2199,
-        "stock": 25
-      }
     ],
     "delivery": {
       "city": "Multan",
@@ -1214,7 +1301,23 @@
       "Add water (Beef/Lamb 4 cups"
     ],
     "reviews": [],
-    "qna": []
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-108",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v108-1",
+            "name": "Camouflage",
+            "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+            "price": 2199,
+            "stock": 25
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 109,
@@ -1237,15 +1340,6 @@
       "Flicker-free eye protection technology",
       "3 Color Modes (Warm, Warm White, Cool White)",
       "Touch sensitive dimmer control"
-    ],
-    "variations": [
-      {
-        "id": "v109-1",
-        "name": "Pure White",
-        "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
-        "price": 1350,
-        "stock": 30
-      }
     ],
     "delivery": {
       "city": "Karachi",
@@ -1276,7 +1370,23 @@
       "Add water (Beef/Lamb 4 cups"
     ],
     "reviews": [],
-    "qna": []
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-109",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v109-1",
+            "name": "Pure White",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+            "price": 1350,
+            "stock": 30
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 110,
@@ -1299,15 +1409,6 @@
       "100% Leakproof BPA-free cap",
       "Keeps beverage Hot for 12hrs / Cold for 24hrs",
       "18/8 Food grade stainless steel inner wall"
-    ],
-    "variations": [
-      {
-        "id": "v110-1",
-        "name": "Matte Black 500ml",
-        "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
-        "price": 799,
-        "stock": 50
-      }
     ],
     "delivery": {
       "city": "Peshawar",
@@ -1338,7 +1439,23 @@
       "Add water (Beef/Lamb 4 cups"
     ],
     "reviews": [],
-    "qna": []
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-110",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v110-1",
+            "name": "Matte Black 500ml",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+            "price": 799,
+            "stock": 50
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 111,
@@ -1361,15 +1478,6 @@
       "High precision sensor measures up to 5kg in 1g increments",
       "Tare function zeroes out container weight",
       "Clear backlit LCD screen"
-    ],
-    "variations": [
-      {
-        "id": "v111-1",
-        "name": "Stainless Steel Silver",
-        "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
-        "price": 950,
-        "stock": 25
-      }
     ],
     "delivery": {
       "city": "Karachi",
@@ -1400,7 +1508,23 @@
       "Add water (Beef/Lamb 4 cups"
     ],
     "reviews": [],
-    "qna": []
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-111",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v111-1",
+            "name": "Stainless Steel Silver",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+            "price": 950,
+            "stock": 25
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 112,
@@ -1423,15 +1547,6 @@
       "Heavy duty non-woven breathable fabric",
       "Foldable design saves space when not in use",
       "Dual sewn-in handles for easy transport"
-    ],
-    "variations": [
-      {
-        "id": "v112-1",
-        "name": "Grey Linen 30x30cm",
-        "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
-        "price": 599,
-        "stock": 40
-      }
     ],
     "delivery": {
       "city": "Sialkot",
@@ -1462,6 +1577,22 @@
       "Add water (Beef/Lamb 4 cups"
     ],
     "reviews": [],
-    "qna": []
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-112",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v112-1",
+            "name": "Grey Linen 30x30cm",
+            "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+            "price": 599,
+            "stock": 40
+          }
+        ]
+      }
+    ]
   }
 ]

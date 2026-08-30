@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CONTENT, EXTERNAL_URLS } from '../../../constants';
+import { Link } from 'react-router-dom';
 import {
   infoIcon,
   locationIcon,
@@ -49,22 +50,18 @@ export default function DeliveryInfo({ delivery, selectedAddress, onSelectAddres
           <h3 className="delivery-overlay-title">Delivery Options</h3>
           <div className="delivery-overlay-row">
             <img src={deliveryTruckIcon} alt="" />
-            <div>
-              <strong>Standard Delivery</strong>
-              <span>Guaranteed by {delivery?.estimatedDays}</span>
-            </div>
-            <b>{CONTENT.CURRENCY} {delivery?.fee}</b>
+            <strong>Standard Delivery</strong>
+            <span>Enjoy delivery of the order directly on your door steps</span>
           </div>
+          <Link className='delivery-details-link'>Find out more</Link>
           <div className="delivery-overlay-row">
             <img src={collectionPointIcon} alt="" />
-            <div>
-              <strong>Standard Collection Point</strong>
-              <span>Guaranteed by {delivery?.estimatedDays}</span>
-            </div>
-            <b>{CONTENT.CURRENCY} {delivery?.fee}</b>
+            <strong>Standard Collection Point</strong>
+            <span>Guaranteed by {delivery?.estimatedDays}</span>
           </div>
-          <div className="delivery-overlay-note">
-            {delivery?.cashOnDelivery ? 'Cash on Delivery Available' : 'Cash on Delivery Not Available'}
+          <div className="delivery-overlay-row">
+            <img src={cashOnDeliveryIcon} alt="" />
+            <strong>{delivery?.cashOnDelivery ? 'Cash on Delivery Available' : 'Cash on Delivery Not Available'}</strong>
           </div>
         </Popover>
       </div>
@@ -138,19 +135,38 @@ export default function DeliveryInfo({ delivery, selectedAddress, onSelectAddres
           )}
         >
           <h3 className="delivery-overlay-title">Return &amp; Warranty</h3>
-          <div className="warranty-overlay-row">
+
+          <div className="warranty-overlay-row warranty-overlay-row--fixed">
             <img src={returnPolicyIcon} alt="" />
-            <div>
-              <strong>Return policy</strong>
-              <span>{delivery?.returnPolicy}</span>
-            </div>
+            <div><strong>14 days easy return</strong></div>
           </div>
-          <div className="warranty-overlay-row">
-            <img src={warrantyIcon} alt="" />
-            <div>
-              <strong>Warranty</strong>
-              <span>{delivery?.warranty}</span>
+
+          <div className="warranty-overlay-scroll">
+            <p className="warranty-overlay-text">
+              Change of mind is not applicable as a Return Reason for this product due to one or more of the following reasons:
+            </p>
+            <ul className="warranty-overlay-list">
+              <li>Not applicable for overseas seller</li>
+              <li>Digital goods such as mobile top up cards</li>
+              <li>All grocery categories</li>
+              <li>All swimwear and underwear</li>
+              <li>All products shipped from overseas</li>
+              <li>All products delivered by seller after signing the delivery slip</li>
+              <li>Not applicable on Bikes and Cars</li>
+            </ul>
+            <p className="warranty-overlay-text">
+              For more details visit our <a href="#" className="warranty-overlay-link">FAQ</a>
+            </p>
+
+            <hr className="warranty-overlay-divider" />
+
+            <div className="warranty-overlay-row">
+              <img src={warrantyIcon} alt="" />
+              <div><strong>Warranty not available</strong></div>
             </div>
+            <p className="warranty-overlay-text">
+              If your product does not come with any warranty, then you can still benefit from our return policy. Please read the return policy conditions
+            </p>
           </div>
         </Popover>
       </div>

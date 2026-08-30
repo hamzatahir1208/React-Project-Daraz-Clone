@@ -147,3 +147,26 @@
 .next-slick-arrow:disabled {
   cursor: not-allowed;
 }
+.gallery-preview-panel {
+  position: relative;
+  display: flex; 
+}
+
+.gallery-zoom-lens {
+  position: absolute;
+  background-color: rgba(128, 174, 174, 0.16);
+  pointer-events: none; 
+  z-index: 5;
+}
+
+.gallery-zoom-result {
+  position: absolute;
+  top: 0;
+  left: 343px;
+  width: 830px;
+  height: 550px;
+  border: 1px solid #ddd;
+  background-repeat: no-repeat;
+  background-color: #fff;
+  z-index: 1000;
+}

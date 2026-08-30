@@ -167,21 +167,21 @@
 }
 
 .pd-toggle-button {
-  padding: 0;
-  background: none;
-  border: 0;
-  color: #1a9cb7;
+  padding: 0 24px;
+  border-radius: 2px;
   cursor: pointer;
-  font-family: "Roboto-Medium", sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 20px;
+  font-size: 14px;
+  line-height: 36px;
+  border: 1px solid #136cff;
+  background: #fff;
+  color: #136cff;
+  height: 36px;
 }
 
 .pd-toggle-button:hover,
 .pd-toggle-button:focus-visible {
-  color: #16849a;
-  text-decoration: underline;
+  color: #fff;
+  background: #136cff;
 }
 
 .pd-toggle-button:focus-visible {

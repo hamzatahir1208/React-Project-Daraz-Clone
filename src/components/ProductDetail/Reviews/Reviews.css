@@ -207,7 +207,6 @@
 .rv-menu-option:focus-visible,
 .rv-menu-option-active {
   background: #f5f5f5;
-  color: #f57224;
   outline: none;
 }
 

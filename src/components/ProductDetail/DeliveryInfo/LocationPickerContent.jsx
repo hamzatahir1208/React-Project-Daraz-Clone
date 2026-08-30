@@ -56,37 +56,20 @@ export default function LocationPickerContent({ onSelectAddress }) {
 
   return (
     <div className="location-picker">
-      <h3 className="location-picker-title">Change Location</h3>
-
-      <div className="location-breadcrumbs" aria-label="Selected location">
-        {selectedPath.map((region, index) => (
-          <span className="location-breadcrumb-item" key={region.id}>
-            <button type="button" onClick={() => handleBreadcrumbClick(index)}>
-              {region.name}
-            </button>
-            <span aria-hidden="true">›</span>
-          </span>
-        ))}
-        <span className="location-breadcrumb-current">
-          {LEVEL_LABELS[selectedPath.length]}
-        </span>
-      </div>
-
-      <label className="location-search-label" htmlFor="location-search">
-        Search this list
-      </label>
+      <h3 className="location-picker-title mb-3 px-3">Change Location</h3>
+      <div className="px-3">
       <input
         id="location-search"
-        className="location-search-input"
+        className="location-search-input px-3"
         type="search"
         placeholder={`Search ${LEVEL_LABELS[selectedPath.length].replace('Select ', '').toLowerCase()}`}
         value={searchQuery}
         onChange={(event) => setSearchQuery(event.target.value)}
       />
-
+      </div>
       <div className="location-list" aria-live="polite">
         {loading ? (
-          <div className="location-state">
+          <div className="location-state px-3">
             <span className="location-spinner" aria-hidden="true" />
             <span>Loading locations...</span>
           </div>
@@ -94,16 +77,15 @@ export default function LocationPickerContent({ onSelectAddress }) {
           regions.map((region) => (
             <button
               type="button"
-              className="location-list-item"
+              className="location-list-item px-3"
               key={region.id}
               onClick={() => handleRegionSelect(region)}
             >
               <span>{region.name}</span>
-              <span aria-hidden="true">›</span>
             </button>
           ))
         ) : (
-          <div className="location-state">No locations found.</div>
+          <div className="location-state px-3">No locations found.</div>
         )}
       </div>
     </div>

@@ -327,59 +327,85 @@
   -moz-appearance: textfield;
 }
 
-.sku-hug {
+/* Promotions */
+.product-promotion {
   display: flex;
-  gap: 10px;
-  padding-top: 5px;
+  align-items: center;
+  margin-top: 20px;
 }
 
-.sku-title {
+.promotion-title {
   margin: 0;
   color: #757575;
   font-size: 14px;
   font-weight: 400;
-  padding-right: 56px;
+  width: 56px;
+  flex-shrink: 0;
+  padding-right: 10px;
 }
 
-.product-sku {
+.promotion-content {
+  display: flex;
+  align-items: center;
+}
+
+.promotion-badge {
+  background-color: #f57224;
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  margin-right: 8px;
+}
+
+.promotion-text {
+  font-size: 13px;
+  color: #212121;
+}
+
+/* Variants */
+.product-variant-row {
   width: 100%;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   margin-top: 20px;
 }
 
-.sku-option-group {
-  margin-top: 20px;
-}
-
-.sku-option-header {
-  margin-bottom: 10px;
-}
-
-.sku-option-title {
-  margin: 0 0 6px;
-  color: #212121;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.sku-option-name {
-  display: block;
+.variant-title {
+  margin: 0;
   color: #757575;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
+  width: 56px;
+  flex-shrink: 0;
+  padding-right: 10px;
+  padding-top: 2px;
 }
 
-.sku-options {
+.variant-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.variant-selected-name {
+  font-size: 14px;
+  color: #212121;
+  font-weight: 400;
+  margin-bottom: 6px;
+}
+
+.variant-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.variant-option {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
-}
-
-.sku-option {
-  position: static;
-  width: 33px;
-  height: 33px;
+  justify-content: center;
   padding: 2px;
   border: 1px solid #d9d9d9;
   border-radius: 2px;
@@ -387,37 +413,43 @@
   cursor: pointer;
   overflow: hidden;
   transition: border-color 0.15s ease;
+  min-height: 33px;
+  min-width: 33px;
 }
 
-.sku-option:hover {
+.variant-option:hover {
   border-color: #f85606;
 }
 
-.sku-option-selected {
+.variant-option-selected {
   border: 1px solid #f85606;
   padding: 1px;
 }
 
-.sku-option-image {
+.variant-option-image {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 33px;
+  height: 33px;
   object-fit: cover;
 }
 
-.sku-selected-check {
+.variant-option-text {
+  padding: 0 8px;
+  font-size: 13px;
+  color: #212121;
+}
+
+.variant-selected-check {
   position: absolute;
   right: 0;
   bottom: 0;
-
   width: 12px;
   height: 12px;
-
   background-color: #f85606;
   clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }
 
-.sku-selected-check::after {
+.variant-selected-check::after {
   content: "✓";
   position: absolute;
   right: 1px;
