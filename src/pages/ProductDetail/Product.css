@@ -34,6 +34,10 @@
   padding: 1px 5px 0 6px;
 }
 
+.breadcrumb-body .breadcrumb {
+  flex-wrap: nowrap;
+}
+
 .breadcrumb-item,
 .breadcrumb-item a {
   padding: 0 !important;
@@ -41,6 +45,7 @@
   font-weight: 400;
   color: #1a9cb7 !important;
   line-height: 1.13em;
+  white-space: nowrap;
 }
 
 .breadcrumb-text-wrap {
@@ -51,6 +56,11 @@
 
 .breadcrumb-item.active {
   color: #757575 !important;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* end  */
