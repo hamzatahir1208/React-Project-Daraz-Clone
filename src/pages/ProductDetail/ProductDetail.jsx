@@ -139,12 +139,12 @@ export default function ProductDetail() {
       <div className="product-detail-container">
         <div className="px-6">
           <div className="product-detail-card">
-            <div className="row g-0">
-              <div className="col-auto">
+            <div className="product-detail-layout">
+              <div className="pdl-gallery">
                 <ProductGallery product={product} />
               </div>
 
-              <div className="col product-info">
+              <div className="pdl-info product-info">
 
                 <h1 className="product-info-title">{product.title}</h1>
 
@@ -258,7 +258,7 @@ export default function ProductDetail() {
                 </div>
               </div>
 
-              <div className="col-auto">
+              <div className="pdl-delivery">
                 <DeliveryInfo
                   delivery={product.delivery}
                   selectedAddress={selectedAddress}

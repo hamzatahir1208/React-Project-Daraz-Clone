@@ -472,3 +472,27 @@
   width: "3rem";
   height: "3rem";
 }
+/* Responsive Fluid Layout Container */
+.product-detail-layout {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.pdl-gallery {
+  flex: 1 1 338px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.pdl-info {
+  flex: 9999 1 300px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.pdl-delivery {
+  flex: 1 1 330px;
+  max-width: 100%;
+  min-width: 0;
+}
