@@ -4,32 +4,48 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-import { HERO_SWIPER_CONFIG } from '../../constants';
 import '../../pages/Home/Home.css';
 import './heroSwiper.css';
 
-export default function HeroSwiper() {
-  const slides = Object.values(
-    import.meta.glob(
-      "../../assets/images/slider/*.{jpg,jpeg,png,webp}",
-      {
-        eager: true,
-        import: "default"
-      }
-    )
-  );
+const HERO_SWIPER_CONFIG = {
+  AUTOPLAY_DELAY: 3000,
+};
 
+const swiperAutoplayConfig = {
+  delay: HERO_SWIPER_CONFIG.AUTOPLAY_DELAY,
+  disableOnInteraction: false,
+};
+
+const swiperNavigationConfig = {
+  prevEl: '.swiper-button-prev',
+  nextEl: '.swiper-button-next',
+};
+
+const swiperPaginationConfig = {
+  clickable: true,
+};
+
+const swiperModules = [Navigation, Pagination, Autoplay];
+
+const slides = Object.values(
+  import.meta.glob(
+    "../../assets/images/slider/*.{jpg,jpeg,png,webp}",
+    {
+      eager: true,
+      import: "default"
+    }
+  )
+);
+
+export default function HeroSwiper() {
   return (
     <div className="hero-swiper-wrap">
       <Swiper
-        modules={[Navigation, Pagination, Autoplay]}
-        autoplay={{ delay: HERO_SWIPER_CONFIG.AUTOPLAY_DELAY, disableOnInteraction: false }}
+        modules={swiperModules}
+        autoplay={swiperAutoplayConfig}
         loop
-        navigation={{
-          prevEl: '.swiper-button-prev',
-          nextEl: '.swiper-button-next',
-        }}
-        pagination={{ clickable: true }}
+        navigation={swiperNavigationConfig}
+        pagination={swiperPaginationConfig}
       >
         {slides.map((slide, index) => (
           <SwiperSlide key={slide}>

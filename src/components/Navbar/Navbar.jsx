@@ -4,8 +4,14 @@ import LoginModal from "../LoginModal/LoginModal";
 import './Navbar.css';
 import logo from "../../assets/logo.png";
 import CategoryMenu from "../CategoryMenu/CategoryMenu";
-import { NAVBAR_SCROLL, MODAL_MODES, ROUTES } from "../../constants";
+import { MODAL_MODES, ROUTES } from "../../constants";
 import { searchIcon, hamburgerIcon, cartIcon } from "../../assets/icons";
+
+const NAVBAR_SCROLL = {
+    SHOW_THRESHOLD: 0,
+    HOME_HIDE_THRESHOLD: 20,
+    TOPBAR_HIDE_THRESHOLD: 550,
+};
 
 export default function Navbar({ isHomePage = false }) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -18,7 +24,6 @@ export default function Navbar({ isHomePage = false }) {
     const lastScrollY = useRef(0);
 
     useEffect(() => {
-
         const handleScroll = () => {
             if (ticking.current) return;
 
@@ -33,6 +38,7 @@ export default function Navbar({ isHomePage = false }) {
                 if (scrollY >= NAVBAR_SCROLL.HOME_HIDE_THRESHOLD) {
                     setIsHomeScrolled(true);
                 }
+                
                 if (scrollY <= NAVBAR_SCROLL.SHOW_THRESHOLD) {
                     setIsScrolled(false);
                     setIsHomeScrolled(false);
@@ -40,15 +46,14 @@ export default function Navbar({ isHomePage = false }) {
 
                 lastScrollY.current = scrollY;
                 ticking.current = false;
+                
                 if (!isHomePage) {
                     setIsHomeScrolled(true);
-
                 }
             });
         };
 
         window.addEventListener("scroll", handleScroll, { passive: true });
-
         handleScroll();
 
         return () => {
@@ -56,12 +61,17 @@ export default function Navbar({ isHomePage = false }) {
         };
     }, [isHomePage]);
 
-
     const openLogin = (e, mode = MODAL_MODES.LOGIN) => {
         e.preventDefault();
         setModalMode(mode);
         setIsLoginModalOpen(true);
     };
+
+    const handleLoginClick = (e) => openLogin(e, MODAL_MODES.LOGIN);
+    const handleRegisterClick = (e) => openLogin(e, MODAL_MODES.REGISTER);
+    const handleSearchSubmit = (e) => e.preventDefault();
+    const toggleMobileMenu = () => setMobileMenuOpen((prev) => !prev);
+    const handleModalClose = () => setIsLoginModalOpen(false);
 
     useEffect(() => {
         if (isLoginModalOpen) {
@@ -78,7 +88,6 @@ export default function Navbar({ isHomePage = false }) {
     return (
         <>
             <header className="dz-header sticky-top">
-                {/* Topbar */}
                 <div className={`dz-topbar ${isScrolled ? "dz-topbar--hidden" : ""}`}>
                     <div className="container-fluid g-0 px-6">
                         <ul className="dz-topbar__links d-flex justify-content-end align-items-center list-unstyled mb-0 gap-lg-0 gap-md-4 gap-3 g-0">
@@ -92,10 +101,10 @@ export default function Navbar({ isHomePage = false }) {
                                 <a href="#help">HELP &amp; SUPPORT</a>
                             </li>
                             <li className="d-lg-block d-none">
-                                <a href="#login" onClick={(e) => openLogin(e, MODAL_MODES.LOGIN)}>LOGIN</a>
+                                <a href="#login" onClick={handleLoginClick}>LOGIN</a>
                             </li>
                             <li className="d-lg-block d-none">
-                                <a href="#signup" onClick={(e) => openLogin(e, MODAL_MODES.REGISTER)}>SIGN UP</a>
+                                <a href="#signup" onClick={handleRegisterClick}>SIGN UP</a>
                             </li>
                             <li className="d-lg-block d-none">
                                 <a href="#lang">زبان تبدیل کریں</a>
@@ -104,7 +113,6 @@ export default function Navbar({ isHomePage = false }) {
                     </div>
                 </div>
 
-                {/* navbar */}
                 <nav className={`dz-navbar ${isScrolled ? "pt-15px" : "pt-11px"}`}>
                     <div className="container-fluid g-0">
                         <div className="dz-navbar__inner d-flex align-items-center gap-2 gap-lg-0 g-0 px-6">
@@ -118,7 +126,7 @@ export default function Navbar({ isHomePage = false }) {
                                 <form
                                     className="dz-navbar__search d-flex align-items-stretch bg-white overflow-hidden flex-grow-1"
                                     role="search"
-                                    onSubmit={(e) => e.preventDefault()}
+                                    onSubmit={handleSearchSubmit}
                                 >
                                     <input
                                         type="text"
@@ -139,20 +147,19 @@ export default function Navbar({ isHomePage = false }) {
                                 </form>
                                 {!isHomePage && (
                                     <div className="hotBorder--3N6k">
-                                        <a className="hotItem--10sm" href="#">watch for boys</a>
-                                        <a className="hotItem--10sm" href="#">makeup</a>
-                                        <a className="hotItem--10sm" href="#">kashmiri bangles</a>
-                                        <a className="hotItem--10sm" href="#">bags for girls</a>
-                                        <a className="hotItem--10sm" href="">airpods</a>
+                                        <a className="hotItem--10sm" href="#watch">watch for boys</a>
+                                        <a className="hotItem--10sm" href="#makeup">makeup</a>
+                                        <a className="hotItem--10sm" href="#bangles">kashmiri bangles</a>
+                                        <a className="hotItem--10sm" href="#bags">bags for girls</a>
+                                        <a className="hotItem--10sm" href="#airpods">airpods</a>
                                     </div>
                                 )}
                             </div>
-                            {/* Cart + mobile toggle */}
                             <div className="dz-navbar_actions">
                                 <button
                                     className="dz-navbar__hamburger d-flex d-lg-none border-0 bg-transparent p-1"
                                     aria-label="Toggle menu"
-                                    onClick={() => setMobileMenuOpen((o) => !o)}
+                                    onClick={toggleMobileMenu}
                                 >
                                     <img src={hamburgerIcon} alt="Menu" width="22" height="22" />
                                 </button>
@@ -162,7 +169,6 @@ export default function Navbar({ isHomePage = false }) {
                                 </Link>
                             </div>
                         </div>
-
 
                         {mobileMenuOpen && (
                             <ul className="dz-navbar_mobileLinks text-decoration-none d-lg-none list-unstyled d-flex flex-column gap-2 pt-2 pb-3 mb-0 border-top border-white border-opacity-25">
@@ -179,10 +185,10 @@ export default function Navbar({ isHomePage = false }) {
                                     <a href="#help">Help &amp; Support</a>
                                 </li>
                                 <li>
-                                    <a href="#login" onClick={(e) => openLogin(e, MODAL_MODES.LOGIN)}>Login</a>
+                                    <a href="#login" onClick={handleLoginClick}>Login</a>
                                 </li>
                                 <li>
-                                    <a href="#signup" onClick={(e) => openLogin(e, MODAL_MODES.REGISTER)}>Sign Up</a>
+                                    <a href="#signup" onClick={handleRegisterClick}>Sign Up</a>
                                 </li>
                                 <li>
                                     <a href="#lang">زبان تبدیل کریں</a>
@@ -190,22 +196,18 @@ export default function Navbar({ isHomePage = false }) {
                             </ul>
                         )}
                     </div>
-
                 </nav>
                 <div id="homePageOnlyHeight" className={`homepage-only-height ${isHomeScrolled ? "dz-topbar--hidden" : ""}`} ></div>
                 {!isHomePage && (
-
                     <div className="cat-menu-dropdown px-6 sticky">
                         <CategoryMenu />
                     </div>
                 )}
             </header>
 
-
-            {/* Login Modal */}
             <LoginModal
                 isOpen={isLoginModalOpen}
-                onClose={() => setIsLoginModalOpen(false)}
+                onClose={handleModalClose}
                 initialMode={modalMode}
             />
         </>

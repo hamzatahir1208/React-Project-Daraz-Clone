@@ -3,9 +3,16 @@ import { useParams, Link } from 'react-router-dom';
 import { getProductById } from '../../services/productService';
 import { getCategoryPath } from '../../services/categoryService';
 import { ProductGallery, DeliveryInfo, SellerInfo, QnaSection, Details, Reviews } from '../../components/ProductDetail';
-import { PRODUCT_QUANTITY, CONTENT, ROUTES } from '../../constants';
+import { CONTENT, ROUTES } from '../../constants';
 import { shareIcon, heartIcon } from '../../assets/icons/index';
 import './Product.css';
+
+
+const PRODUCT_QUANTITY = {
+  MIN: 1,
+  MAX: 10,
+  STEP: 1,
+};
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -56,6 +63,10 @@ export default function ProductDetail() {
     if (quantity === "" || quantity < PRODUCT_QUANTITY.MIN) {
       setQuantity(PRODUCT_QUANTITY.MIN);
     }
+  };
+
+  const handleVariantSelect = (groupId, index) => () => {
+    setSelectedVariants(prev => ({ ...prev, [groupId]: index }));
   };
 
   useEffect(() => {
@@ -207,7 +218,7 @@ export default function ProductDetail() {
                                 key={option.id}
                                 type="button"
                                 className={`variant-option ${isSelected ? "variant-option-selected" : ""}`}
-                                onClick={() => setSelectedVariants(prev => ({ ...prev, [group.id]: index }))}
+                                onClick={handleVariantSelect(group.id, index)}
                               >
                                 {group.type === 'image' && option.image ? (
                                   <img

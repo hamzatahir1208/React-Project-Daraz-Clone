@@ -8,9 +8,15 @@ export default function JustForYou() {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
+    let isCurrent = true;
     getJustForYouProducts().then((data) => {
-      setProducts(data);
+      if (isCurrent) {
+        setProducts(data);
+      }
     });
+    return () => {
+      isCurrent = false;
+    };
   }, []);
 
   return (

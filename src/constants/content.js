@@ -5,11 +5,6 @@ export const CONTENT = {
   MAX_RATING: 5,
 };
 
-export const MODAL_TABS = {
-  PASSWORD: 'password',
-  PHONE: 'phone',
-};
-
 export const MODAL_MODES = {
   LOGIN: 'login',
   REGISTER: 'register',

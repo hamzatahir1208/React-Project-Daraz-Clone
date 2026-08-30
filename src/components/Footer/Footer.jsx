@@ -20,7 +20,6 @@ function CategoryLinkList({ group, marginClass = 'lzd-footer-categoty-margin' })
           <a className="lzd-footer-category-tag" href={link.href}>
             {link.title}
           </a>
-          {/* {link.id === 'cat-graphic-cards' && <br />} */}
           {link.id !== lastId ? ', ' : null}
         </React.Fragment>
       ))}
@@ -89,10 +88,12 @@ function SeoSection({ section }) {
 export default function Footer({ isHomePage = false }) {
   const [isMessageModalOpen, setIsMessageModalOpen] = useState(false);
 
+  const openMessageModal = () => setIsMessageModalOpen(true);
+  const closeMessageModal = () => setIsMessageModalOpen(false);
+
   useEffect(() => {
-    const handleOpenChat = () => setIsMessageModalOpen(true);
-    window.addEventListener('openChat', handleOpenChat);
-    return () => window.removeEventListener('openChat', handleOpenChat);
+    window.addEventListener('openChat', openMessageModal);
+    return () => window.removeEventListener('openChat', openMessageModal);
   }, []);
 
   const { customerCareLinks, darazLinks, paymentMethods, internationalVentures, socialLinks, appStoreLinks, seoSections, categoryGroupsLeft, categoryGroupsRight } = getFooterData();
@@ -272,7 +273,7 @@ export default function Footer({ isHomePage = false }) {
         <button
           className="im-app-btn"
           type="button"
-          onClick={() => setIsMessageModalOpen(true)}
+          onClick={openMessageModal}
         >
           <div className="button-mod-box">
             <img src={messagesIcon} alt="Messages" />
@@ -283,7 +284,7 @@ export default function Footer({ isHomePage = false }) {
 
       <MessageModal
         isOpen={isMessageModalOpen}
-        onClose={() => setIsMessageModalOpen(false)}
+        onClose={closeMessageModal}
         authState="authed"
       />
     </footer>

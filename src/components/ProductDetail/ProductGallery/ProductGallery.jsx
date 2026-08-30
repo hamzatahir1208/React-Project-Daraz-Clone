@@ -85,6 +85,8 @@ export default function ProductGallery({ product }) {
     setSliderIndex((prev) => Math.min(images.length - maxVisibleThumbnails, prev + 1));
   };
 
+  const handleThumbnailSelect = (index) => () => setActiveIndex(index);
+
   return (
     <>
       <div className="pdp-block__gallery">
@@ -130,8 +132,8 @@ export default function ProductGallery({ product }) {
                     <div
                       key={imgUrl}
                       className={`item-gallery__thumbnail ${index === activeIndex ? 'item-gallery__thumbnail_state_active' : ''}`}
-                      onClick={() => setActiveIndex(index)}
-                      onMouseEnter={() => setActiveIndex(index)}
+                      onClick={handleThumbnailSelect(index)}
+                      onMouseEnter={handleThumbnailSelect(index)}
                     >
                       <div className="item-gallery__image-wrapper">
                         <img

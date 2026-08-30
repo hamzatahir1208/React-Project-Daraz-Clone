@@ -24,6 +24,9 @@ export default function DeliveryInfo({ delivery, selectedAddress, onSelectAddres
   const [activePopover, setActivePopover] = useState(null);
 
   const closePopover = () => setActivePopover(null);
+  const openDeliveryPopover = () => setActivePopover(POPOVERS.DELIVERY);
+  const openLocationPopover = () => setActivePopover(POPOVERS.LOCATION);
+  const openWarrantyPopover = () => setActivePopover(POPOVERS.WARRANTY);
 
   const handleAddressSelect = (address) => {
     onSelectAddress(address);
@@ -39,7 +42,7 @@ export default function DeliveryInfo({ delivery, selectedAddress, onSelectAddres
           className="info-popover-trigger"
           contentClassName="delivery-info-overlay delivery-options-overlay"
           isOpen={activePopover === POPOVERS.DELIVERY}
-          onOpen={() => setActivePopover(POPOVERS.DELIVERY)}
+          onOpen={openDeliveryPopover}
           onClose={closePopover}
           trigger={(
             <button type="button" className="info-icon" aria-label="View delivery option details">
@@ -74,7 +77,7 @@ export default function DeliveryInfo({ delivery, selectedAddress, onSelectAddres
           className="location-popover-trigger"
           contentClassName="delivery-info-overlay location-picker-overlay"
           isOpen={activePopover === POPOVERS.LOCATION}
-          onOpen={() => setActivePopover(POPOVERS.LOCATION)}
+          onOpen={openLocationPopover}
           onClose={closePopover}
           trigger={<button type="button" className="change-btn">CHANGE</button>}
         >
@@ -126,7 +129,7 @@ export default function DeliveryInfo({ delivery, selectedAddress, onSelectAddres
           className="info-popover-trigger"
           contentClassName="delivery-info-overlay warranty-info-overlay"
           isOpen={activePopover === POPOVERS.WARRANTY}
-          onOpen={() => setActivePopover(POPOVERS.WARRANTY)}
+          onOpen={openWarrantyPopover}
           onClose={closePopover}
           trigger={(
             <button type="button" className="info-icon" aria-label="View return and warranty details">

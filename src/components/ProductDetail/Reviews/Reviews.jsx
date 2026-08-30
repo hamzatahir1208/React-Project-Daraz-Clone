@@ -1,10 +1,13 @@
 import { useMemo, useState } from "react";
-import { REVIEWS_CONFIG } from "../../../constants";
 import Popover from "../../Popover/Popover";
 import Pagination from "../../Pagination/Pagination";
 import FilterMenu from "./FilterMenu";
 import SortMenu from "./SortMenu";
 import "./Reviews.css";
+
+const REVIEWS_CONFIG = {
+  MAX_RATING: 5,
+};
 
 const MAX_RATING = REVIEWS_CONFIG.MAX_RATING;
 const REVIEWS_PER_PAGE = 2;
@@ -91,6 +94,10 @@ const Reviews = ({ product }) => {
     setActivePopover(null);
   };
 
+  const openSortPopover = () => setActivePopover(REVIEW_POPOVERS.SORT);
+  const openFilterPopover = () => setActivePopover(REVIEW_POPOVERS.FILTER);
+  const closePopover = () => setActivePopover(null);
+
   if (!product) return null;
 
   const ratingStats = reviews.reduce(
@@ -172,8 +179,8 @@ const Reviews = ({ product }) => {
               className="rv-toolbar-popover"
               contentClassName="rv-dropdown-menu rv-sort-menu"
               isOpen={activePopover === REVIEW_POPOVERS.SORT}
-              onOpen={() => setActivePopover(REVIEW_POPOVERS.SORT)}
-              onClose={() => setActivePopover(null)}
+              onOpen={openSortPopover}
+              onClose={closePopover}
               trigger={(
                 <button className="rv-toolbar-btn" type="button">
                   <i className="bi bi-arrow-down-up" />
@@ -190,8 +197,8 @@ const Reviews = ({ product }) => {
               className="rv-toolbar-popover"
               contentClassName="rv-dropdown-menu rv-filter-menu"
               isOpen={activePopover === REVIEW_POPOVERS.FILTER}
-              onOpen={() => setActivePopover(REVIEW_POPOVERS.FILTER)}
-              onClose={() => setActivePopover(null)}
+              onOpen={openFilterPopover}
+              onClose={closePopover}
               trigger={(
                 <button className="rv-toolbar-btn" type="button">
                   <i className="bi bi-funnel" />

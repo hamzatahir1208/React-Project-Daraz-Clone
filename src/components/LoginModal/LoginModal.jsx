@@ -1,7 +1,12 @@
 import { useState } from 'react';
-import { MODAL_TABS, CONTENT, EXTERNAL_URLS } from '../../constants';
+import { CONTENT, EXTERNAL_URLS } from '../../constants';
 import { closeIcon, eyeIcon, eyeCloseIcon, googleIcon, facebookIcon } from '../../assets/icons';
 import './LoginModal.css';
+
+const MODAL_TABS = {
+  PASSWORD: 'password',
+  PHONE: 'phone',
+};
 
 export default function LoginModal({ isOpen = false, onClose = () => { }, initialTab = MODAL_TABS.PASSWORD }) {
   const [activeTab, setActiveTab] = useState(initialTab);
@@ -43,13 +48,19 @@ export default function LoginModal({ isOpen = false, onClose = () => { }, initia
     handleClose();
   };
 
+  const handleContainerClick = (e) => e.stopPropagation();
+  const selectPasswordTab = () => setActiveTab(MODAL_TABS.PASSWORD);
+  const selectPhoneTab = () => setActiveTab(MODAL_TABS.PHONE);
+  const togglePasswordVisibility = () => setShowPassword((prev) => !prev);
+  const preventDefaultAction = (e) => e.preventDefault();
+
   return (
     <div
       className={`login-modal-overlay ${isClosing ? 'closing' : ''}`}
     >
       <div
         className={`login-modal-container ${isClosing ? 'closing' : ''}`}
-        onClick={(e) => e.stopPropagation()}
+        onClick={handleContainerClick}
         onAnimationEnd={handleAnimationEnd}
       >
         <button
@@ -66,7 +77,7 @@ export default function LoginModal({ isOpen = false, onClose = () => { }, initia
             <button
               type="button"
               className={`login-tab ${activeTab === MODAL_TABS.PASSWORD ? 'active' : ''}`}
-              onClick={() => setActiveTab(MODAL_TABS.PASSWORD)}
+              onClick={selectPasswordTab}
             >
               Password
             </button>
@@ -74,7 +85,7 @@ export default function LoginModal({ isOpen = false, onClose = () => { }, initia
             <button
               type="button"
               className={`login-tab ${activeTab === MODAL_TABS.PHONE ? 'active' : ''}`}
-              onClick={() => setActiveTab(MODAL_TABS.PHONE)}
+              onClick={selectPhoneTab}
             >
               Phone Number
             </button>
@@ -109,7 +120,7 @@ export default function LoginModal({ isOpen = false, onClose = () => { }, initia
                 <button
                   type="button"
                   className="login-password-toggle"
-                  onClick={() => setShowPassword((v) => !v)}
+                  onClick={togglePasswordVisibility}
                   aria-label="Toggle password visibility"
                 >
                   <img
@@ -124,7 +135,7 @@ export default function LoginModal({ isOpen = false, onClose = () => { }, initia
                 <a
                   href="#forgot"
                   className="login-forgot-link"
-                  onClick={(e) => e.preventDefault()}
+                  onClick={preventDefaultAction}
                 >
                   Forgot password?
                 </a>
@@ -135,7 +146,7 @@ export default function LoginModal({ isOpen = false, onClose = () => { }, initia
               </button>
               <p className="login-signup-text">
                 Don't have an account?
-                <a href="#signup" className="login-signup-link" onClick={(e) => e.preventDefault()}>
+                <a href="#signup" className="login-signup-link" onClick={preventDefaultAction}>
                   Sign up
                 </a>
               </p>
@@ -165,7 +176,7 @@ export default function LoginModal({ isOpen = false, onClose = () => { }, initia
               </button>
               <p className="login-signup-text">
                 Don't have an account?
-                <a href="#signup" className="login-signup-link" onClick={(e) => e.preventDefault()}>
+                <a href="#signup" className="login-signup-link" onClick={preventDefaultAction}>
                   Sign up
                 </a>
               </p>

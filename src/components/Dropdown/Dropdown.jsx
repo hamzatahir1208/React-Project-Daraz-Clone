@@ -18,9 +18,17 @@ const Dropdown = ({ label, items = [], onSelect }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [activePath, setActivePath] = useState([]);
 
+  const openMenu = () => setIsOpen(true);
+
   const closeMenu = () => {
     setIsOpen(false);
     setActivePath([]);
+  };
+
+  const handleBlur = (event) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) {
+      closeMenu();
+    }
   };
 
   const activateItem = (item, level) => {
@@ -30,7 +38,7 @@ const Dropdown = ({ label, items = [], onSelect }) => {
     ]);
   };
 
-  const handleItemClick = (item, level) => {
+  const executeItemClick = (item, level) => {
     if (item.children?.length) {
       activateItem(item, level);
       return;
@@ -40,24 +48,25 @@ const Dropdown = ({ label, items = [], onSelect }) => {
     closeMenu();
   };
 
+  const handleItemInteraction = (item, level) => () => activateItem(item, level);
+  const handleItemSelect = (item, level) => () => executeItemClick(item, level);
+
   const visibleLevels = getVisibleLevels(items, activePath);
 
   return (
     <div
       className="custom-nav-category-container"
-      onMouseEnter={() => setIsOpen(true)}
+      onMouseEnter={openMenu}
       onMouseLeave={closeMenu}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
-      }}
+      onBlur={handleBlur}
     >
       <button
         type="button"
         className={`custom-nav-category-label ${isOpen ? 'active' : ''}`}
         aria-expanded={isOpen}
         aria-haspopup="menu"
-        onFocus={() => setIsOpen(true)}
-        onClick={() => setIsOpen(true)}
+        onFocus={openMenu}
+        onClick={openMenu}
       >
         <span className="text">{label}</span>
         <span className="icon" aria-hidden="true">
@@ -84,13 +93,13 @@ const Dropdown = ({ label, items = [], onSelect }) => {
                       className={`menu-item ${isActive ? 'active' : ''}`}
                       key={item.id}
                       role="none"
-                      onMouseEnter={() => activateItem(item, level)}
+                      onMouseEnter={handleItemInteraction(item, level)}
                     >
                       <button
                         type="button"
                         role="menuitem"
-                        onFocus={() => activateItem(item, level)}
-                        onClick={() => handleItemClick(item, level)}
+                        onFocus={handleItemInteraction(item, level)}
+                        onClick={handleItemSelect(item, level)}
                       >
                         <span>{item.label}</span>
                         {hasChildren && isActive && (

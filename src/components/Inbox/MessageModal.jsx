@@ -202,10 +202,15 @@ export default function MessagesWidget({
     setDraft("");
   };
 
+  const onConversationSelect = (id) => () => handleSelect(id);
+  const handleDraftChange = (event) => setDraft(event.target.value);
+  const handleDraftKeyDown = (event) => {
+    if (event.key === "Enter") handleSend();
+  };
+
   if (!isOpen) return null;
 
   return (
-    // <div className="mw-overlay">
       <div
         className={`mw-modal${selectedId ? " mw-modal--chat-active" : ""}`}
         role="dialog"
@@ -220,16 +225,7 @@ export default function MessagesWidget({
 
           <div className="mw-list-body bg-empty-state">
             {authState === AUTH_STATES.GUEST ? (
-              <EmptyState
-                // icon={<Mail size={40} strokeWidth={1.5} />}
-                // title="Use the App for exclusive offers!"
-                // subtitle="Once you start a new conversation, you'll see it listed here."
-                // footer={
-                //   <button type="button" className="mw-link mw-link--button">
-                //     Login / Sign up
-                //   </button>
-                // }
-              />
+              <EmptyState />
             ) : loading ? (
               <ListSkeleton />
             ) : error ? (
@@ -249,7 +245,7 @@ export default function MessagesWidget({
                       ? " mw-list-item--active"
                       : ""
                   }`}
-                  onClick={() => handleSelect(conversation.id)}
+                  onClick={onConversationSelect(conversation.id)}
                 >
                   <Avatar
                     url={conversation.avatarUrl}
@@ -351,10 +347,8 @@ export default function MessagesWidget({
                 <input
                   type="text"
                   value={draft}
-                  onChange={(event) => setDraft(event.target.value)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter") handleSend();
-                  }}
+                  onChange={handleDraftChange}
+                  onKeyDown={handleDraftKeyDown}
                   placeholder="Type a message"
                   dir="auto"
                   aria-label="Message"
@@ -379,6 +373,5 @@ export default function MessagesWidget({
           )}
         </section>
       </div>
-    // </div>
   );
 }

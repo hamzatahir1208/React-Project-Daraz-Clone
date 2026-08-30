@@ -17,6 +17,10 @@ const Pagination = ({
     }
   };
 
+  const handlePrevClick = () => handlePageClick(currentPage - 1);
+  const handleNextClick = () => handlePageClick(currentPage + 1);
+  const onPageSelect = (page) => () => handlePageClick(page);
+
   const getVisiblePages = () => {
     if (totalPages <= EDGE_RANGE_SIZE + 2) {
       return Array.from({ length: totalPages }, (_, index) => index + 1);
@@ -58,7 +62,7 @@ const Pagination = ({
           disabled={currentPage <= 1}
           type="button"
           className="next-btn next-btn-normal next-btn-medium next-pagination-item prev"
-          onClick={() => handlePageClick(currentPage - 1)}
+          onClick={handlePrevClick}
           aria-label="Previous Page"
         >
           <i className="next-icon next-icon-arrow-left next-icon-medium next-icon-first">
@@ -78,7 +82,7 @@ const Pagination = ({
                 className={`next-btn next-btn-normal next-btn-medium next-pagination-item ${
                   page === currentPage ? 'current' : ''
                 }`}
-                onClick={() => handlePageClick(page)}
+                onClick={onPageSelect(page)}
               >
                 {page}
               </button>
@@ -90,7 +94,7 @@ const Pagination = ({
           disabled={currentPage >= totalPages}
           type="button"
           className="next-btn next-btn-normal next-btn-medium next-pagination-item next"
-          onClick={() => handlePageClick(currentPage + 1)}
+          onClick={handleNextClick}
           aria-label="Next Page"
         >
           <i className="next-icon next-icon-arrow-right next-icon-medium next-icon-last">

@@ -8,15 +8,21 @@ export default function FlashSale() {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
+    let isCurrent = true;
     getFlashSaleProducts().then((data) => {
-      setProducts(data);
+      if (isCurrent) {
+        setProducts(data);
+      }
     });
+    return () => {
+      isCurrent = false;
+    };
   }, []);
 
   return (
     <section id={SECTIONS.FLASH_SALE} className="flash-sale-section">
       <div className="container p-0">
-        <div className="flash-sale-header ">
+        <div className="flash-sale-header">
           <h2 className="flash-sale-title">Flash Sale</h2>
         </div>
         <div className="flash-sale-box">
