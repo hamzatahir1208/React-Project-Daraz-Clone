@@ -101,7 +101,7 @@ export default function Footer({ isHomePage = false }) {
     <footer className="new-desktop-footer daraz-pc-theme-style p-lg-0 p-3">
       {/* 1 */}
       <div className="footer-first">
-        <div className="container p-5 p-lg-0">
+        <div className="container p-3 p-lg-0">
           <div className="row g-0">
             <div className="col-lg-3 col-md-6">
               <h3 className="footer-title">Customer Care</h3>

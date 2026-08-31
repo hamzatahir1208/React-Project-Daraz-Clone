@@ -213,7 +213,7 @@ export default function MessagesWidget({
 
   return (
       <div
-        className={`mw-modal${selectedId ? " mw-modal--chat-active" : ""}`}
+        className={`mw-modal${selectedId || authState === AUTH_STATES.GUEST ? " mw-modal--chat-active" : ""}`}
         role="dialog"
         aria-modal="true"
         aria-label="Messages"
@@ -286,14 +286,16 @@ export default function MessagesWidget({
 
         <section className="mw-chat-panel">
           <header className="mw-chat-header">
-            <button
-              type="button"
-              className="mw-icon-btn mw-only-mobile"
-              onClick={handleBackToList}
-              aria-label="Back to conversations"
-            >
-              <ArrowLeft size={18} />
-            </button>
+            {selectedConversation && (
+              <button
+                type="button"
+                className="mw-icon-btn mw-only-mobile"
+                onClick={handleBackToList}
+                aria-label="Back to conversations"
+              >
+                <ArrowLeft size={18} />
+              </button>
+            )}
 
             <span className="mw-chat-header-title">
               {selectedConversation?.name ?? "Daraz"}
