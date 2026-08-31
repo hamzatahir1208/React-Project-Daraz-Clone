@@ -580,8 +580,10 @@
 }
 
 @media (max-width: 575px) {
-  .location-picker-overlay {
+  .location-picker-overlay, 
+  .delivery-options-overlay, 
+  .warranty-info-overlay {
     right: -16px;
-    width: min(380px, calc(100vw - 32px));
+    width: 320px;
   }
 }

@@ -285,7 +285,6 @@ export default function Footer({ isHomePage = false }) {
       <MessageModal
         isOpen={isMessageModalOpen}
         onClose={closeMessageModal}
-        authState="authed"
       />
     </footer>
   );

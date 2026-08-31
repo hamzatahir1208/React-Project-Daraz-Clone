@@ -6,6 +6,7 @@ import { MessageRenderer } from "./MessageStates/MessageRenderer";
 import { messagesIcon } from '../../assets/icons';
 
 import { getMessagesData, sendProductToSeller } from "../../services/chatService";
+import { useAuth } from "../../context";
 import "./MessageModal.css";
 
 const AUTH_STATES = {
@@ -14,10 +15,12 @@ const AUTH_STATES = {
 };
 
 export default function MessagesWidget({
-  isOpen = true,
+  isOpen = false,
   onClose,
-  authState = AUTH_STATES.AUTHENTICATED,
 }) {
+  const { isAuthenticated } = useAuth();
+  const authState = isAuthenticated ? AUTH_STATES.AUTHENTICATED : AUTH_STATES.GUEST;
+
   const [conversations, setConversations] = useState([]);
   const [messagesById, setMessagesById] = useState({});
   const [selectedId, setSelectedId] = useState(null);
@@ -43,7 +46,7 @@ export default function MessagesWidget({
     try {
       const data = await getMessagesData();
 
-      // Cleanse messages: remove transient UI states like 'send_product_action' from historical loaded data
+      // messages states
       const cleanedMessagesById = {};
       if (data.messagesById) {
         Object.entries(data.messagesById).forEach(([id, msgs]) => {
@@ -100,8 +103,7 @@ export default function MessagesWidget({
           id: convIdToUse,
           name: seller.name,
           avatarUrl: seller.avatarUrl || null,
-          avatarInitial: seller.name?.charAt(0) || "S",
-          avatarBg: "#1a9cb7",
+          avatarInitial: seller.name?.charAt(0),
           lastMessage: "Start a conversation",
           lastMessageTime: "Just now",
           unreadCount: 0
@@ -127,12 +129,12 @@ export default function MessagesWidget({
           const transientMsg = {
             id: `transient-${Date.now()}`,
             type: "send_product_action",
-            sender: "seller", // or user depending on styling
+            sender: "seller",
             content: {
               productId: product.id,
               title: product.title,
-              image: product.images?.[0] || "",
-              price: product.price?.current || "",
+              image: product.images?.[0],
+              price: product.price?.current,
               buttonLabel: "Send Product"
             }
           };
@@ -161,13 +163,12 @@ export default function MessagesWidget({
 
   const handleAction = async (actionType, message) => {
     if (actionType === 'send_product' && selectedId) {
-      // Remove the transient "send_product_action" message from the thread first
       setMessagesById((currentMessages) => ({
         ...currentMessages,
         [selectedId]: (currentMessages[selectedId] ?? []).filter(m => m.id !== message.id),
       }));
 
-      // Call the mock backend service to actually send it
+      // Call the mock backend service to send it
       const response = await sendProductToSeller(selectedId, message.content.productId, message.content);
       
       if (response.success) {
