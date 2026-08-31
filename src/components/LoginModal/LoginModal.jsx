@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CONTENT, EXTERNAL_URLS } from '../../constants';
 import { closeIcon, eyeIcon, eyeCloseIcon, googleIcon, facebookIcon } from '../../assets/icons';
+import { useAuth } from '../../context';
 import './LoginModal.css';
 
 const MODAL_TABS = {
@@ -9,9 +10,12 @@ const MODAL_TABS = {
 };
 
 export default function LoginModal({ isOpen = false, onClose = () => { }, initialTab = MODAL_TABS.PASSWORD }) {
+  const { login } = useAuth();
   const [activeTab, setActiveTab] = useState(initialTab);
   const [isClosing, setIsClosing] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errors, setErrors] = useState({ account: '', password: '', form: '' });
   const [formData, setFormData] = useState({
     account: '',
     password: '',
@@ -29,6 +33,7 @@ export default function LoginModal({ isOpen = false, onClose = () => { }, initia
     if (e.target !== e.currentTarget) return;
     if (isClosing) {
       setIsClosing(false);
+      setErrors({ account: '', password: '', form: '' });
       onClose();
     }
   };
@@ -36,21 +41,77 @@ export default function LoginModal({ isOpen = false, onClose = () => { }, initia
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name] || errors.form) {
+      setErrors((prev) => ({ ...prev, [name]: '', form: '' }));
+    }
   };
 
-  const handlePasswordSubmit = (e) => {
-    e.preventDefault();
-    handleClose();
+  const validatePasswordForm = () => {
+    const newErrors = {};
+    const account = (formData.account || '').trim();
+    const password = formData.password || '';
+
+    if (!account) {
+      newErrors.account = 'Please enter your Phone or Email.';
+    } else if (account.includes('@')) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(account)) {
+        newErrors.account = 'Please enter a valid email address.';
+      }
+    }
+
+    if (!password) {
+      newErrors.password = 'Please enter your password.';
+    } else if (password.length < 6) {
+      newErrors.password = 'Password must be at least 6 characters.';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
   };
 
-  const handlePhoneSubmit = (e) => {
+  const handlePasswordSubmit = async (e) => {
     e.preventDefault();
-    handleClose();
+    if (!validatePasswordForm()) return;
+
+    try {
+      setIsSubmitting(true);
+      await login(formData.account, formData.password);
+      handleClose();
+    } catch (err) {
+      setErrors((prev) => ({ ...prev, form: err.message || 'Login failed. Please try again.' }));
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handlePhoneSubmit = async (e) => {
+    e.preventDefault();
+    const phone = (formData.phone || '').trim();
+    if (!phone) {
+      setErrors({ account: 'Please enter your phone number.' });
+      return;
+    }
+    try {
+      setIsSubmitting(true);
+      await login(phone, 'phone-login');
+      handleClose();
+    } catch (err) {
+      setErrors((prev) => ({ ...prev, form: err.message || 'Login failed. Please try again.' }));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleContainerClick = (e) => e.stopPropagation();
-  const selectPasswordTab = () => setActiveTab(MODAL_TABS.PASSWORD);
-  const selectPhoneTab = () => setActiveTab(MODAL_TABS.PHONE);
+  const selectPasswordTab = () => {
+    setActiveTab(MODAL_TABS.PASSWORD);
+    setErrors({ account: '', password: '', form: '' });
+  };
+  const selectPhoneTab = () => {
+    setActiveTab(MODAL_TABS.PHONE);
+    setErrors({ account: '', password: '', form: '' });
+  };
   const togglePasswordVisibility = () => setShowPassword((prev) => !prev);
   const preventDefaultAction = (e) => e.preventDefault();
 
@@ -94,28 +155,31 @@ export default function LoginModal({ isOpen = false, onClose = () => { }, initia
 
         <div className="login-modal-region login-modal-region-body">
           {activeTab === MODAL_TABS.PASSWORD ? (
-            <form className="login-form-password" onSubmit={handlePasswordSubmit}>
+            <form className="login-form-password" onSubmit={handlePasswordSubmit} noValidate>
               <div className="login-field-group">
                 <input
                   type="text"
                   name="account"
-                  className="login-field-input"
+                  className={`login-field-input ${errors.account ? 'has-error' : ''}`}
                   placeholder="Please enter your Phone or Email"
                   value={formData.account}
                   onChange={handleChange}
-                  required
+                  disabled={isSubmitting}
                 />
+                {errors.account && (
+                  <div className="login-field-error">{errors.account}</div>
+                )}
               </div>
 
               <div className="login-field-group login-password-group">
                 <input
                   type={showPassword ? 'text' : 'password'}
                   name="password"
-                  className="login-field-input login-field-input-password"
+                  className={`login-field-input login-field-input-password ${errors.password ? 'has-error' : ''}`}
                   placeholder="Please enter your password"
                   value={formData.password}
                   onChange={handleChange}
-                  required
+                  disabled={isSubmitting}
                 />
                 <button
                   type="button"
@@ -129,7 +193,14 @@ export default function LoginModal({ isOpen = false, onClose = () => { }, initia
                     className="pass-icon"
                   />
                 </button>
+                {errors.password && (
+                  <div className="login-field-error">{errors.password}</div>
+                )}
               </div>
+
+              {errors.form && (
+                <div className="login-field-error login-form-error">{errors.form}</div>
+              )}
 
               <div className="login-forgot-wrap">
                 <a
@@ -141,8 +212,8 @@ export default function LoginModal({ isOpen = false, onClose = () => { }, initia
                 </a>
               </div>
 
-              <button type="submit" className="login-submit-btn">
-                LOGIN
+              <button type="submit" className="login-submit-btn" disabled={isSubmitting}>
+                {isSubmitting ? 'LOGGING IN...' : 'LOGIN'}
               </button>
               <p className="login-signup-text">
                 Don't have an account?

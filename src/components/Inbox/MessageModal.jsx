@@ -318,7 +318,11 @@ export default function MessagesWidget({
                 title="Use the App for exclusive offers!"
                 subtitle="Once you start a new conversation, you'll see it listed here."
                 footer={
-                  <button type="button" className="mw-link-button">
+                  <button
+                    type="button"
+                    className="mw-link-button"
+                    onClick={() => window.dispatchEvent(new CustomEvent('openAuth', { detail: { mode: 'login' } }))}
+                  >
                     Login /Sign up
                   </button>
                 }

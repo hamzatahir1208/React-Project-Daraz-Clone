@@ -5,7 +5,8 @@ import './Navbar.css';
 import logo from "../../assets/logo.png";
 import CategoryMenu from "../CategoryMenu/CategoryMenu";
 import { MODAL_MODES, ROUTES } from "../../constants";
-import { searchIcon, hamburgerIcon, cartIcon } from "../../assets/icons";
+import { searchIcon, hamburgerIcon, cartIcon, arrowDownIcon } from "../../assets/icons";
+import { useAuth } from "../../context";
 
 const NAVBAR_SCROLL = {
     SHOW_THRESHOLD: 0,
@@ -14,14 +15,17 @@ const NAVBAR_SCROLL = {
 };
 
 export default function Navbar({ isHomePage = false }) {
+    const { user, isAuthenticated, logout } = useAuth();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
+    const [userDropdownOpen, setUserDropdownOpen] = useState(false);
     const [modalMode, setModalMode] = useState(MODAL_MODES.LOGIN);
     const [isScrolled, setIsScrolled] = useState(false);
     const [isHomeScrolled, setIsHomeScrolled] = useState(true);
 
     const ticking = useRef(false);
     const lastScrollY = useRef(0);
+    const userDropdownRef = useRef(null);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -61,8 +65,36 @@ export default function Navbar({ isHomePage = false }) {
         };
     }, [isHomePage]);
 
+    // Close user dropdown on outside click
+    useEffect(() => {
+        const handleClickOutside = (e) => {
+            if (userDropdownRef.current && !userDropdownRef.current.contains(e.target)) {
+                setUserDropdownOpen(false);
+            }
+        };
+
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, []);
+
+    // Global listener for opening auth modal from other components
+    useEffect(() => {
+        const handleOpenAuth = (e) => {
+            const mode = e.detail?.mode || MODAL_MODES.LOGIN;
+            setModalMode(mode);
+            setIsLoginModalOpen(true);
+        };
+
+        window.addEventListener('openAuth', handleOpenAuth);
+        return () => {
+            window.removeEventListener('openAuth', handleOpenAuth);
+        };
+    }, []);
+
     const openLogin = (e, mode = MODAL_MODES.LOGIN) => {
-        e.preventDefault();
+        if (e) e.preventDefault();
         setModalMode(mode);
         setIsLoginModalOpen(true);
     };
@@ -71,7 +103,15 @@ export default function Navbar({ isHomePage = false }) {
     const handleRegisterClick = (e) => openLogin(e, MODAL_MODES.REGISTER);
     const handleSearchSubmit = (e) => e.preventDefault();
     const toggleMobileMenu = () => setMobileMenuOpen((prev) => !prev);
+    const toggleUserDropdown = () => setUserDropdownOpen((prev) => !prev);
     const handleModalClose = () => setIsLoginModalOpen(false);
+
+    const handleLogout = (e) => {
+        if (e) e.preventDefault();
+        setUserDropdownOpen(false);
+        setMobileMenuOpen(false);
+        logout();
+    };
 
     useEffect(() => {
         if (isLoginModalOpen) {
@@ -100,12 +140,76 @@ export default function Navbar({ isHomePage = false }) {
                             <li className="d-lg-block d-none">
                                 <a href="#help">HELP &amp; SUPPORT</a>
                             </li>
-                            <li className="d-lg-block d-none">
-                                <a href="#login" onClick={handleLoginClick}>LOGIN</a>
-                            </li>
-                            <li className="d-lg-block d-none">
-                                <a href="#signup" onClick={handleRegisterClick}>SIGN UP</a>
-                            </li>
+                            {isAuthenticated ? (
+                                <li className="d-lg-block d-none position-relative dz-user-dropdown" ref={userDropdownRef}>
+                                    <button
+                                        type="button"
+                                        className="dz-topbar__user-btn d-flex align-items-center bg-transparent border-0 p-0"
+                                        onClick={toggleUserDropdown}
+                                        aria-expanded={userDropdownOpen}
+                                    >
+                                        <span className="dz-topbar__user-name">
+                                            {user?.name ? `${user.name}'S ACCOUNT` : `${user?.username?.toUpperCase() || 'USER'}'S ACCOUNT`}
+                                        </span>
+                                    </button>
+
+                                    {userDropdownOpen && (
+                                        <div className="dz-user-dropdown__menu shadow">
+                                            <ul className="list-unstyled mb-0">
+                                                <li>
+                                                    <a href="#account" className="dz-user-dropdown__item d-flex align-items-center">
+                                                        <i className="bi bi-emoji-smile me-2"></i>
+                                                        <span>Manage My Account</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#orders" className="dz-user-dropdown__item d-flex align-items-center">
+                                                        <i className="bi bi-box-seam me-2"></i>
+                                                        <span>My Orders</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#wishlist" className="dz-user-dropdown__item d-flex align-items-center">
+                                                        <i className="bi bi-heart me-2"></i>
+                                                        <span>My Wishlist & Followed Stores</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#reviews" className="dz-user-dropdown__item d-flex align-items-center">
+                                                        <i className="bi bi-star me-2"></i>
+                                                        <span>My Reviews</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#returns" className="dz-user-dropdown__item d-flex align-items-center">
+                                                        <i className="bi bi-x-circle me-2"></i>
+                                                        <span>My Returns &amp; Cancellations</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <button
+                                                        type="button"
+                                                        className="dz-user-dropdown__item dz-user-dropdown__logout d-flex align-items-center border-0 bg-transparent w-100 text-start"
+                                                        onClick={handleLogout}
+                                                    >
+                                                        <i className="bi bi-box-arrow-right me-2"></i>
+                                                        <span>Logout</span>
+                                                    </button>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    )}
+                                </li>
+                            ) : (
+                                <>
+                                    <li className="d-lg-block d-none">
+                                        <a href="#login" onClick={handleLoginClick}>LOGIN</a>
+                                    </li>
+                                    <li className="d-lg-block d-none">
+                                        <a href="#signup" onClick={handleRegisterClick}>SIGN UP</a>
+                                    </li>
+                                </>
+                            )}
                             <li className="d-lg-block d-none">
                                 <a href="#lang">زبان تبدیل کریں</a>
                             </li>
@@ -184,12 +288,31 @@ export default function Navbar({ isHomePage = false }) {
                                 <li>
                                     <a href="#help">Help &amp; Support</a>
                                 </li>
-                                <li>
-                                    <a href="#login" onClick={handleLoginClick}>Login</a>
-                                </li>
-                                <li>
-                                    <a href="#signup" onClick={handleRegisterClick}>Sign Up</a>
-                                </li>
+                                {isAuthenticated ? (
+                                    <>
+                                        <li>
+                                            <a href="#account" className="fw-bold">{user?.name ? `${user.name}'s Account` : `${user?.username}'s Account`}</a>
+                                        </li>
+                                        <li>
+                                            <a href="#orders" onClick={() => setMobileMenuOpen(false)}>My Orders</a>
+                                        </li>
+                                        <li>
+                                            <a href="#wishlist" onClick={() => setMobileMenuOpen(false)}>My Wishlist &amp; Followed Stores</a>
+                                        </li>
+                                        <li>
+                                            <a href="#logout" onClick={handleLogout}>Logout</a>
+                                        </li>
+                                    </>
+                                ) : (
+                                    <>
+                                        <li>
+                                            <a href="#login" onClick={handleLoginClick}>Login</a>
+                                        </li>
+                                        <li>
+                                            <a href="#signup" onClick={handleRegisterClick}>Sign Up</a>
+                                        </li>
+                                    </>
+                                )}
                                 <li>
                                     <a href="#lang">زبان تبدیل کریں</a>
                                 </li>

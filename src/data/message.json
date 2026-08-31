@@ -5,20 +5,9 @@
       "name": "Qasim Reviews",
       "avatarUrl": "",
       "avatarInitial": "QR",
-      "avatarBg": "#111111",
       "lastMessage": "What information are you interested in k...",
       "lastMessageTime": "11:59",
       "unreadCount": 0
-    },
-    {
-      "id": "c2",
-      "name": "The Pen Co.",
-      "avatarUrl": "",
-      "avatarInitial": "P",
-      "avatarBg": "#f6d3de",
-      "lastMessage": "Sent a product",
-      "lastMessageTime": "11:58",
-      "unreadCount": 1
     }
   ],
   "messagesById": {
@@ -58,19 +47,6 @@
         "sender": "seller",
         "content": {
           "message": "What information are you interested in knowing about this product?"
-        }
-      }
-    ],
-    "c2": [
-      {
-        "id": "m5",
-        "type": "send_product_action",
-        "sender": "seller",
-        "content": {
-          "title": "نیاگرا سیف ہینڈز سینیٹائزر سپرے 45 ملی لیٹر",
-          "image": "",
-          "price": "Rs. 315",
-          "buttonLabel": "Send Product"
         }
       }
     ]
