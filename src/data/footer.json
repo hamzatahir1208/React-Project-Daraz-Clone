@@ -1,187 +1,187 @@
 {
   "customerCareLinks": [
     {
-      "id": "cc-help-center",
+      "id": 1,
       "title": "Help Center",
       "href": "#"
     },
     {
-      "id": "cc-how-to-buy",
+      "id": 2,
       "title": "How to Buy",
       "href": "#"
     },
     {
-      "id": "cc-corporate-bulk",
+      "id": 3,
       "title": "Corporate & Bulk Purchasing",
       "href": "#"
     },
     {
-      "id": "cc-returns-refunds",
+      "id": 4,
       "title": "Returns & Refunds",
       "href": "#"
     },
     {
-      "id": "cc-contact-us",
+      "id": 5,
       "title": "Contact Us",
       "href": "#"
     },
     {
-      "id": "cc-purchase-protection",
+      "id": 6,
       "title": "Purchase Protection",
       "href": "#"
     },
     {
-      "id": "cc-pickup-points",
+      "id": 7,
       "title": "Daraz Pick up Points",
       "href": "#"
     }
   ],
   "darazLinks": [
     {
-      "id": "dz-about-us",
+      "id": 11,
       "title": "About Us",
       "href": "#"
     },
     {
-      "id": "dz-digital-payments",
+      "id": 12,
       "title": "Digital Payments",
       "href": "#"
     },
     {
-      "id": "dz-daraz-donates",
+      "id": 13,
       "title": "Daraz Donates",
       "href": "#"
     },
     {
-      "id": "dz-daraz-blog",
+      "id": 14,
       "title": "Daraz Blog",
       "href": "#"
     },
     {
-      "id": "dz-terms",
+      "id": 15,
       "title": "Terms & Conditions",
       "href": "#"
     },
     {
-      "id": "dz-privacy",
+      "id": 16,
       "title": "Privacy Policy",
       "href": "#"
     },
     {
-      "id": "dz-ntn",
+      "id": 17,
       "title": "NTN Number : 4012118-6",
       "isText": true
     },
     {
-      "id": "dz-strn",
+      "id": 18,
       "title": "STRN Number : 1700401211818",
       "isText": true
     },
     {
-      "id": "dz-shopping-app",
+      "id": 19,
       "title": "Online Shopping App",
       "href": "#"
     },
     {
-      "id": "dz-grocery",
+      "id": 20,
       "title": "Online Grocery Shopping",
       "href": "#"
     },
     {
-      "id": "dz-exclusive",
+      "id": 31,
       "title": "Daraz Exclusive",
       "href": "#"
     },
     {
-      "id": "dz-university",
+      "id": 32,
       "title": "Daraz University",
       "href": "#"
     },
     {
-      "id": "dz-sell",
+      "id": 33,
       "title": "Sell on Daraz",
       "href": "#"
     },
     {
-      "id": "dz-affiliate",
+      "id": 34,
       "title": "Join Daraz Affiliate Program",
       "href": "#"
     }
   ],
   "paymentMethods": [
     {
-      "id": "pm-cod",
+      "id": 111,
       "alt": "cod",
       "src": "https://img.lazcdn.com/us/domino/ee9913f8-8258-4382-b97e-e2047ce93012_PK-139-84.png"
     },
     {
-      "id": "pm-visa",
+      "id": 112,
       "alt": "visa",
       "src": "https://img.lazcdn.com/us/domino/78355368-8518-4b88-9f8e-e5751ee0863a_PK-140-84.png"
     },
     {
-      "id": "pm-mastercard",
+      "id": 113,
       "alt": "mastercard",
       "src": "https://img.lazcdn.com/us/domino/5ba8a652-1445-45cb-a2a5-ed6043004243_PK-63-48.png"
     },
     {
-      "id": "pm-easypaisa",
+      "id": 114,
       "alt": "easypaisa",
       "src": "https://img.lazcdn.com/us/domino/dd8e0447-8052-44f3-8ab2-b24c56a2491f_PK-139-84.png"
     },
     {
-      "id": "pm-daraz-wallet",
+      "id": 115,
       "alt": "daraz-wallet",
       "src": "https://img.lazcdn.com/us/domino/e5c3cd93-b796-410f-9bfd-fbfdaa055149_PK-144-84.png"
     },
     {
-      "id": "pm-jazzcash",
+      "id": 116,
       "alt": "jazzcash",
       "src": "https://img.lazcdn.com/us/domino/56915ba8-b2c0-4caf-b3a1-7e0f3d2d45cf_PK-139-84.png"
     },
     {
-      "id": "pm-unionpay",
+      "id": 117,
       "alt": "unionpay",
       "src": "https://img.lazcdn.com/us/domino/75489476-3c86-44ed-bf81-8b0579d56e1c_PK-139-84.png"
     },
     {
-      "id": "pm-hbl",
+      "id": 118,
       "alt": "hbl",
       "src": "https://img.lazcdn.com/us/domino/6668ff96-bf9a-40bd-8ce4-f7f7c0bee385_PK-144-84.png"
     },
     {
-      "id": "pm-emi",
+      "id": 119,
       "alt": "emi",
       "src": "https://img.lazcdn.com/us/domino/7237a412-04cc-4571-a200-44f6f847a9da_PK-144-84.png"
     }
   ],
   "internationalVentures": [
     {
-      "id": "iv-pakistan",
+      "id": 123,
       "name": "Pakistan",
       "img": "https://img.lazcdn.com/us/domino/1fe7d756-2469-4d8e-82b2-d5eb7cbad875_PK-84-84.png",
       "href": "#"
     },
     {
-      "id": "iv-bangladesh",
+      "id": 112,
       "name": "Bangladesh",
       "img": "https://img.lazcdn.com/us/domino/05a4ef2c-095c-407d-9295-aa45b5412de0_PK-84-84.png",
       "href": "#"
     },
     {
-      "id": "iv-sri-lanka",
+      "id": 142,
       "name": "Sri Lanka",
       "img": "https://img.lazcdn.com/us/domino/5536488d-c32a-44eb-8307-ed6651d907da_PK-84-84.png",
       "href": "#"
     },
     {
-      "id": "iv-myanmar",
+      "id": 546,
       "name": "Myanmar",
       "img": "https://img.lazcdn.com/us/domino/8896f696-b36f-4cb1-8576-2e86eed05046_PK-84-84.png",
       "href": "#"
     },
     {
-      "id": "iv-nepal",
+      "id": 232,
       "name": "Nepal",
       "img": "https://img.lazcdn.com/us/domino/39f7f111-619f-47cd-993c-a551aaed15fd_PK-86-86.png",
       "href": "#"
@@ -189,25 +189,25 @@
   ],
   "socialLinks": [
     {
-      "id": "soc-facebook",
+      "id": 234,
       "alt": "facebook",
       "src": "https://img.lazcdn.com/g/tps/imgextra/i3/O1CN01Wdetn224xMIRNihao_!!6000000007457-2-tps-34-34.png",
       "href": "#"
     },
     {
-      "id": "soc-x",
+      "id": 455,
       "alt": "X",
       "src": "https://img.lazcdn.com/us/domino/53d2eeea-55ed-4da7-99d6-31f9814b8e3e_PK-75-76.png",
       "href": "#"
     },
     {
-      "id": "soc-instagram",
+      "id": 787,
       "alt": "instagram",
       "src": "https://img.lazcdn.com/us/domino/f03a43e7-3655-4049-8c12-b1614ac2a2d4_PK-75-76.png",
       "href": "#"
     },
     {
-      "id": "soc-youtube",
+      "id": 567,
       "alt": "youtube",
       "src": "https://img.lazcdn.com/us/domino/6bf9555a-40ae-466d-a756-907f70aa3461_PK-76-76.png",
       "href": "#"
@@ -215,7 +215,7 @@
   ],
   "appStoreLinks": [
     {
-      "id": "app-apple",
+      "id": 234,
       "className": "icon-appStore-footer",
       "href": "#",
       "ariaLabel": "App Store",
@@ -223,7 +223,7 @@
       "alt": "Apple App Download"
     },
     {
-      "id": "app-android",
+      "id": 113,
       "className": "icon-android-footer",
       "href": "#",
       "ariaLabel": "Google Play",
@@ -231,7 +231,7 @@
       "alt": "Android App Download"
     },
     {
-      "id": "app-huawei",
+      "id": 898,
       "className": "icon-huawei-footer",
       "href": "#",
       "ariaLabel": "Huawei AppGallery",
@@ -241,65 +241,65 @@
   ],
   "seoSections": [
     {
-      "id": "seo-intro",
+      "id": 1,
       "type": "heading-paragraph",
       "heading": "How Daraz Transformed Online Shopping in Pakistan",
       "headingClass": "lzd-footer-title w-256",
       "paragraph": "How Daraz Transformed Online Shopping in Pakistan"
     },
     {
-      "id": "seo-history",
+      "id": 2,
       "type": "paragraph",
       "content": "Daraz first made waves in Pakistan's e-commerce market after its introduction in 2012. We have since grown to become Pakistan's largest platform for online shopping with a network spread across Asia in Pakistan, Bangladesh, Sri Lanka, Myanmar, and Daraz.com.np. Our vision was to provide a safe, efficient online marketplace platform for vendors and customers across the country to come together. We started off exclusively as an online fashion retail platform and over the years expanded to become a complete one-stop solution for all your buying needs. Daraz prides itself on not being just another ecommerce venture in Asia. We work tirelessly to make sure that we provide users with the best online online shopping experience and value for their purchases. Whether you shop online through our website or our online shopping mobile App, you can expect easy navigation, customized recommendations, and a smooth online shopping experience guaranteed."
     },
     {
-      "id": "seo-different",
+      "id": 3,
       "type": "heading-blocks",
       "heading": "What Makes Us Different from Other Online Shopping Platforms?",
       "blocks": [
         {
-          "id": "seo-block-marketplace",
+          "id": 31,
           "title": "Select from the Largest Online Marketplace in Pakistan",
           "text": "With over 15 million products to select from, Daraz offers its customers the most comprehensive listing of products in the country. Whether you're looking for electronics, apparel, appliances, or groceries – there is something for everyone."
         },
         {
-          "id": "seo-block-delivery",
+          "id": 32,
           "title": "Hassle Free Delivery",
           "text": "Online shopping is only as good as its execution and Daraz promises hassle free delivery right from the moment you order to when your package is dropped at your door. We cater to both major and smaller cities alike, and give you the choice to track your package as it makes its way to you so you always know your order status. If you are unsatisfied with any aspect of your order, we have a simple 7-day return or exchange policy."
         },
         {
-          "id": "seo-block-payment",
+          "id": 33,
           "title": "Payment Options to Suit Every Style",
           "text": "You can choose to pay through a credit/debit card, opt for cash on delivery or even go for EMI (easy monthly instalments). You can also\n\n\n avail exclusive offers by downloading Daraz Wallet – a closed loop digital wallet that offers you a secure, easy way to make payments. We also have easypaisa & jazzcash payment method for our customers' ease"
         },
         {
-          "id": "seo-block-vendors",
+          "id": 34,
           "title": "Shop from Verified Vendors",
           "text": "Daraz understands that online shopping in Pakistan comes with its fair share of risks. This is why with Daraz Marketplace and Daraz Mall customers have the security of choosing from verified vendors and brands from Karachi, Lahore, Islamabad and all across Pakistan. Now you'll never have to second guess authenticity because Daraz makes sure to do it for you!"
         }
       ]
     },
     {
-      "id": "seo-extra",
+      "id": 4,
       "type": "blocks",
       "blocks": [
         {
-          "id": "seo-block-global",
+          "id": 41,
           "title": "Shop Around the World with Daraz Global Collection",
           "text": "International sellers and local convenience come together with Daraz Global collection. Get the chance to shop online from vendors around the world without leaving the Daraz website. Featuring thousands of novelty gadgets and accessories, Daraz Global Collection offers you a selection of products that you won't find anywhere else when you're online shopping in Pakistan."
         },
         {
-          "id": "seo-block-discounts",
+          "id": 42,
           "title": "Avail Exclusive Discounts, Offers, and Promotions",
           "text": "Online shopping with Daraz means you get the chance to avail exclusive online-only promotional packages as well as discount vouchers from our vendors when you shop from their pages. Our flash sales give you customized product offers all curated with the help of our advanced AI technology so you always have deals you'll actually be interested in!"
         },
         {
-          "id": "seo-block-care",
+          "id": 43,
           "title": "Buy Value, not Just Goods with Daraz Care",
           "text": "Daraz does not just cater online shopping in Pakistan but also aims to simplify the way you give back to society. With charities spanning across sectors of education, health care, environmental preservation, and shelters, you can choose to make a big difference with a few, simple clicks."
         },
         {
-          "id": "seo-block-corporate",
+          "id": 44,
           "title": "Simplify Corporate Purchases",
           "text": "Who says corporate purchases need to be a complicated affair? When you opt for Daraz Corporate, you get an efficient and transparent solution for your business' bulk purchasing needs. We're proud to be working with some of the most prestigious organizations in Pakistan across a number of different industries."
         }
@@ -308,532 +308,532 @@
   ],
   "categoryGroupsLeft": [
     {
-      "id": "cat-mobile-phones",
+      "id": 1,
       "title": "MOBILE PHONES IN PAKISTAN",
       "links": [
         {
-          "id": "cat-apple-iphones",
+          "id": 11,
           "title": "Apple iPhones",
           "href": "#"
         },
         {
-          "id": "cat-honor",
+          "id": 12,
           "title": "Honor Mobiles",
           "href": "#"
         },
         {
-          "id": "cat-huawei",
+          "id": 13,
           "title": "Huawei Mobiles",
           "href": "#"
         },
         {
-          "id": "cat-tecno",
+          "id": 103,
           "title": "Tecno Mobiles",
           "href": "#"
         },
         {
-          "id": "cat-redmi",
+          "id": 15,
           "title": "Redmi Mobiles",
           "href": "#"
         },
         {
-          "id": "cat-xiaomi-mi",
+          "id": 16,
           "title": "Xiaomi Mi Mobiles",
           "href": "#"
         },
         {
-          "id": "cat-nokia",
+          "id": 17,
           "title": "Nokia Mobiles",
           "href": "#"
         },
         {
-          "id": "cat-oneplus",
+          "id": 18,
           "title": "OnePlus Mobiles",
           "href": "#"
         },
         {
-          "id": "cat-oppo",
+          "id": 19,
           "title": "Oppo Mobile Phones",
           "href": "#"
         },
         {
-          "id": "cat-realme",
+          "id": 111,
           "title": "Realme Mobiles",
           "href": "#"
         },
         {
-          "id": "cat-samsung-phones",
+          "id": 112,
           "title": "Samsung Mobile Phones",
           "href": "#"
         },
         {
-          "id": "cat-vivo",
+          "id": 113,
           "title": "Vivo Mobile Phones",
           "href": "#"
         },
         {
-          "id": "cat-mobile-accessories",
+          "id": 114,
           "title": "Mobile Accessories",
           "href": "#"
         },
         {
-          "id": "cat-smart-watches",
+          "id": 115,
           "title": "Smart Watches",
           "href": "#"
         }
       ]
     },
     {
-      "id": "cat-laptops",
+      "id": 2,
       "title": "LATEST LAPTOPS",
       "links": [
         {
-          "id": "cat-dell",
+          "id": 21,
           "title": "Dell Laptops",
           "href": "#"
         },
         {
-          "id": "cat-hp",
+          "id": 22,
           "title": "HP Laptops",
           "href": "#"
         },
         {
-          "id": "cat-lenovo",
+          "id": 23,
           "title": "Lenovo Laptops",
           "href": "#"
         },
         {
-          "id": "cat-mouse",
+          "id": 24,
           "title": "Mouse",
           "href": "#"
         },
         {
-          "id": "cat-graphic-cards",
+          "id": 25,
           "title": "Gaming Graphic Cards",
           "href": "#"
         },
         {
-          "id": "cat-ideapad-3",
+          "id": 26,
           "title": "lenovo ideapad3",
           "href": "#"
         },
         {
-          "id": "cat-macbook-pro-13",
+          "id": 27,
           "title": "Macbook Pro 13",
           "href": "#"
         },
         {
-          "id": "cat-probook-650",
+          "id": 28,
           "title": "Hp Probook 650 G2",
           "href": "#"
         }
       ]
     },
     {
-      "id": "cat-led-tv",
+      "id": 4,
       "title": "LED TV",
       "links": [
         {
-          "id": "cat-changhong",
+          "id": 41,
           "title": "Changhong Led Tv",
           "href": "#"
         },
         {
-          "id": "cat-lg-tv",
+          "id": 42,
           "title": "LG Led Tv",
           "href": "#"
         },
         {
-          "id": "cat-samsung-tv",
+          "id": 43,
           "title": "Samsung Led Tv",
           "href": "#"
         },
         {
-          "id": "cat-sony-tv",
+          "id": 44,
           "title": "Sony Led Tv",
           "href": "#"
         },
         {
-          "id": "cat-tcl-tv",
+          "id": 45,
           "title": "TCL LED TVs",
           "href": "#"
         }
       ]
     },
     {
-      "id": "cat-home-appliances",
+      "id": 5,
       "title": "HOME APPLIANCES",
       "links": [
         {
-          "id": "cat-microwave",
+          "id": 51,
           "title": "Microwave oven",
           "href": "#"
         },
         {
-          "id": "cat-geyser",
+          "id": 52,
           "title": "Geyser",
           "href": "#"
         },
         {
-          "id": "cat-heater",
+          "id": 53,
           "title": "Heater",
           "href": "#"
         },
         {
-          "id": "cat-refrigerators",
+          "id": 54,
           "title": "Refrigerators",
           "href": "#"
         },
         {
-          "id": "cat-freezers",
+          "id": 55,
           "title": "Deep Freezers",
           "href": "#"
         },
         {
-          "id": "cat-generators",
+          "id": 56,
           "title": "Generators",
           "href": "#"
         },
         {
-          "id": "cat-water-dispensers",
+          "id": 57,
           "title": "Water Dispensers",
           "href": "#"
         },
         {
-          "id": "cat-fans",
+          "id": 58,
           "title": "Fans",
           "href": "#"
         },
         {
-          "id": "cat-room-cooler",
+          "id": 59,
           "title": "Room Cooler",
           "href": "#"
         },
         {
-          "id": "cat-table-fans",
+          "id": 551,
           "title": "Table Fans",
           "href": "#"
         },
         {
-          "id": "cat-wall-fans",
+          "id": 552,
           "title": "Wall Fans",
           "href": "#"
         },
         {
-          "id": "cat-exhaust-fans",
+          "id": 553,
           "title": "Exhaust Fans",
           "href": "#"
         },
         {
-          "id": "cat-pedestal-fans",
+          "id": 554,
           "title": "Pedestal Fans",
           "href": "#"
         },
         {
-          "id": "cat-window-ac",
+          "id": 556,
           "title": "Window Ac",
           "href": "#"
         },
         {
-          "id": "cat-solar-panel",
+          "id": 557,
           "title": "Solar Panel",
           "href": "#"
         },
         {
-          "id": "cat-washing-machine",
+          "id": 558,
           "title": "Washing Machine",
           "href": "#"
         }
       ]
     },
     {
-      "id": "cat-dslr",
+      "id": 6,
       "title": "DSLR CAMERAS",
       "links": [
         {
-          "id": "cat-tripods",
+          "id": 61,
           "title": "Camera Tripods",
           "href": "#"
         },
         {
-          "id": "cat-drones",
+          "id": 62,
           "title": "Drones",
           "href": "#"
         },
         {
-          "id": "cat-cctv",
+          "id": 63,
           "title": "IP & CCTV Cameras",
           "href": "#"
         },
         {
-          "id": "cat-nikon-d7000",
+          "id": 64,
           "title": "Nikon D7000",
           "href": "#"
         },
         {
-          "id": "cat-nikon-d5600",
+          "id": 65,
           "title": "Nikon D5600",
           "href": "#"
         },
         {
-          "id": "cat-canon-200d",
+          "id": 66,
           "title": "Canon 200D",
           "href": "#"
         },
         {
-          "id": "cat-canon-1200d",
+          "id": 67,
           "title": "Canon 1200D",
           "href": "#"
         },
         {
-          "id": "cat-instax",
+          "id": 68,
           "title": "Fujifilm Instax Mini 11",
           "href": "#"
         },
         {
-          "id": "cat-canon-m50",
+          "id": 69,
           "title": "Canon M50",
           "href": "#"
         }
       ]
     },
     {
-      "id": "cat-health-beauty",
+      "id": 7,
       "title": "HEALTH & BEAUTY",
       "links": [
         {
-          "id": "cat-sunisa",
+          "id": 71,
           "title": "sunisa foundation",
           "href": "#"
         },
         {
-          "id": "cat-biofad",
+          "id": 72,
           "title": "Biofad",
           "href": "#"
         },
         {
-          "id": "cat-janssen",
+          "id": 73,
           "title": "janssen facial kit",
           "href": "#"
         },
         {
-          "id": "cat-glutathione-injection",
+          "id": 74,
           "title": "Glutathione Injection",
           "href": "#"
         },
         {
-          "id": "cat-glutathione-cream",
+          "id": 75,
           "title": "Glutathione Cream",
           "href": "#"
         },
         {
-          "id": "cat-sauvage",
+          "id": 76,
           "title": "Sauvage",
           "href": "#"
         },
         {
-          "id": "cat-glutathione-tablets",
+          "id": 77,
           "title": "Glutathione Tablets",
           "href": "#"
         },
         {
-          "id": "cat-glutathione-soap",
+          "id": 78,
           "title": "Glutathione Soap",
           "href": "#"
         },
         {
-          "id": "cat-infrared",
+          "id": 79,
           "title": "Infrared Thermometers",
           "href": "#"
         },
         {
-          "id": "cat-n95",
+          "id": 771,
           "title": "N95 Mask",
           "href": "#"
         }
       ]
     },
     {
-      "id": "cat-trending",
+      "id": 8,
       "title": "TRENDING",
       "links": [
         {
-          "id": "cat-online-bills",
+          "id": 81,
           "title": "Online Bills",
           "href": "#"
         },
         {
-          "id": "cat-core-i5",
+          "id": 82,
           "title": "Core I5 Laptop",
           "href": "#"
         },
         {
-          "id": "cat-gtx-1060",
+          "id": 83,
           "title": "Gtx 1060",
           "href": "#"
         },
         {
-          "id": "cat-samsung-a32",
+          "id": 84,
           "title": "Samsung A32",
           "href": "#"
         },
         {
-          "id": "cat-samsung-a51",
+          "id": 85,
           "title": "Samsung A51",
           "href": "#"
         },
         {
-          "id": "cat-samsung-a52",
+          "id": 86,
           "title": "Samsung A52",
           "href": "#"
         },
         {
-          "id": "cat-samsung-a71",
+          "id": 87,
           "title": "Samsung A71",
           "href": "#"
         },
         {
-          "id": "cat-samsung-a72",
+          "id": 88,
           "title": "Samsung A72",
           "href": "#"
         },
         {
-          "id": "cat-samsung-m31",
+          "id": 89,
           "title": "Samsung M31",
           "href": "#"
         },
         {
-          "id": "cat-samsung-s20",
+          "id": 881,
           "title": "Samsung S20",
           "href": "#"
         },
         {
-          "id": "cat-samsung-s20-ultra",
+          "id": 882,
           "title": "Samsung S20 Ultra 5G",
           "href": "#"
         },
         {
-          "id": "cat-samsung-s21",
+          "id": 883,
           "title": "Samsung S21",
           "href": "#"
         },
         {
-          "id": "cat-samsung-s21-ultra",
+          "id": 884,
           "title": "Samsung S21 Ultra",
           "href": "#"
         },
         {
-          "id": "cat-samsung-z-flip",
+          "id": 885,
           "title": "Samsung Z Flip",
           "href": "#"
         },
         {
-          "id": "cat-tecno-camon-17",
+          "id": 886,
           "title": "Tecno Camon 17",
           "href": "#"
         },
         {
-          "id": "cat-tecno-spark-6",
+          "id": 887,
           "title": "Tecno Spark 6",
           "href": "#"
         },
         {
-          "id": "cat-vivo-v20",
+          "id": 888,
           "title": "Vivo V20",
           "href": "#"
         },
         {
-          "id": "cat-poco-x3-pro",
+          "id": 889,
           "title": "Poco X3 Pro",
           "href": "#"
         },
         {
-          "id": "cat-vivo-v21",
+          "id": 8881,
           "title": "Vivo V21",
           "href": "#"
         },
         {
-          "id": "cat-vivo-v21e",
+          "id": 8882,
           "title": "Vivo V21E",
           "href": "#"
         },
         {
-          "id": "cat-vivo-x70-pro",
+          "id": 8883,
           "title": "Vivo X70 Pro",
           "href": "#"
         },
         {
-          "id": "cat-vivo-y12",
+          "id": 8884,
           "title": "Vivo Y12",
           "href": "#"
         },
         {
-          "id": "cat-vivo-y12s",
+          "id": 8885,
           "title": "Vivo Y12S",
           "href": "#"
         },
         {
-          "id": "cat-vivo-y1s",
+          "id": 8886,
           "title": "Vivo Y1S",
           "href": "#"
         },
         {
-          "id": "cat-vivo-y20",
+          "id": 8887,
           "title": "Vivo Y20",
           "href": "#"
         },
         {
-          "id": "cat-vivo-y51",
+          "id": 8888,
           "title": "Vivo Y51",
           "href": "#"
         },
         {
-          "id": "cat-vivo-y51s",
+          "id": 8889,
           "title": "Vivo Y51S",
           "href": "#"
         },
         {
-          "id": "cat-oppo-f19-pro",
+          "id": 88881,
           "title": "Oppo F19 Pro",
           "href": "#"
         },
         {
-          "id": "cat-oppo-reno-6",
+          "id": 88882,
           "title": "Oppo Reno 6",
           "href": "#"
         },
         {
-          "id": "cat-poco-f3",
+          "id": 88883,
           "title": "Xiaomi Poco F3",
           "href": "#"
         },
         {
-          "id": "cat-poco-m3",
+          "id":88884,
           "title": "Xiaomi Poco M3",
           "href": "#"
         },
         {
-          "id": "cat-poco-x3",
+          "id": 88885,
           "title": "Xiaomi Poco X3",
           "href": "#"
         },
         {
-          "id": "cat-poco-x3-gt",
+          "id": 88886,
           "title": "Xiaomi Poco X3 Gt",
           "href": "#"
         },
         {
-          "id": "cat-redmi-9c",
+          "id": 88887,
           "title": "Xiaomi Redmi 9C",
           "href": "#"
         },
         {
-          "id": "cat-redmi-note-10-pro",
+          "id": 88888,
           "title": "Xiaomi Redmi Note 10 Pro",
           "href": "#"
         },
         {
-          "id": "cat-sharp-aquos",
+          "id": 88889,
           "title": "Sharp Aquos R2",
           "href": "#"
         }
@@ -842,503 +842,503 @@
   ],
   "categoryGroupsRight": [
     {
-      "id": "cat-womens-fashion",
+      "id": 1,
       "title": "WOMEN'S FASHION",
       "links": [
         {
-          "id": "cat-al-karam",
+          "id": 11,
           "title": "Al-Karam Studio",
           "href": "#"
         },
         {
-          "id": "cat-warda",
+          "id": 12,
           "title": "Warda",
           "href": "#"
         },
         {
-          "id": "cat-salitex",
+          "id": 13,
           "title": "Salitex",
           "href": "#"
         },
         {
-          "id": "cat-bonanza",
+          "id": 14,
           "title": "Bonanza Satrangi",
           "href": "#"
         },
         {
-          "id": "cat-edenrobe",
+          "id": 15,
           "title": "Edenrobe",
           "href": "#"
         },
         {
-          "id": "cat-firdous",
+          "id": 17,
           "title": "Firdous",
           "href": "#"
         },
         {
-          "id": "cat-junaid",
+          "id": 18,
           "title": "Junaid Jamshed",
           "href": "#"
         },
         {
-          "id": "cat-limelight",
+          "id": 19,
           "title": "Limelight",
           "href": "#"
         },
         {
-          "id": "cat-sana-safinaz",
+          "id": 111,
           "title": "Sana Safinaz",
           "href": "#"
         },
         {
-          "id": "cat-maahru",
+          "id": 112,
           "title": "Mahru",
           "href": "#"
         },
         {
-          "id": "cat-pushup-bra",
+          "id": 113,
           "title": "Pushup Bra",
           "href": "#"
         },
         {
-          "id": "cat-undergarments",
+          "id": 114,
           "title": "Women Undergarments",
           "href": "#"
         }
       ]
     },
     {
-      "id": "cat-mens-fashion",
+      "id": 2,
       "title": "MEN'S FASHION",
       "links": [
         {
-          "id": "cat-mens-shirts",
+          "id": 21,
           "title": "Men's Shirts",
           "href": "#"
         },
         {
-          "id": "cat-mens-tshirts",
+          "id": 22,
           "title": "Men's T-Shirts",
           "href": "#"
         }
       ]
     },
     {
-      "id": "cat-grocery",
+      "id": 3,
       "title": "ONLINE GROCERY STORE",
       "links": [
         {
-          "id": "cat-oil-ghee",
+          "id": 31,
           "title": "Oil & Ghee",
           "href": "#"
         },
         {
-          "id": "cat-basmati",
+          "id": 32,
           "title": "Basmati Rice",
           "href": "#"
         },
         {
-          "id": "cat-dried-fruits",
+          "id": 33,
           "title": "Dried Fruits",
           "href": "#"
         },
         {
-          "id": "cat-chocolates",
+          "id": 34,
           "title": "Chocolates",
           "href": "#"
         },
         {
-          "id": "cat-mattresses",
+          "id": 35,
           "title": "Mattresses",
           "href": "#"
         }
       ]
     },
     {
-      "id": "cat-books",
+      "id": 4,
       "title": "ONLINE BOOK STORE",
       "links": [
         {
-          "id": "cat-english-books",
+          "id": 41,
           "title": "English Books",
           "href": "#"
         },
         {
-          "id": "cat-islamic-books",
+          "id": 42,
           "title": "Islamic Books",
           "href": "#"
         },
         {
-          "id": "cat-history-books",
+          "id": 43,
           "title": "History Books",
           "href": "#"
         },
         {
-          "id": "cat-literature",
+          "id": 44,
           "title": "English Literature Books",
           "href": "#"
         },
         {
-          "id": "cat-kids-urdu",
+          "id": 45,
           "title": "Kids Urdu Stories",
           "href": "#"
         },
         {
-          "id": "cat-pride-prejudice",
+          "id": 46,
           "title": "Pride & Prejudice",
           "href": "#"
         },
         {
-          "id": "cat-harry-potter",
+          "id": 47,
           "title": "Harry Potter Story Books",
           "href": "#"
         },
         {
-          "id": "cat-namal",
+          "id": 48,
           "title": "Namal Novel",
           "href": "#"
         },
         {
-          "id": "cat-nimra-ahmed",
+          "id": 49,
           "title": "Nimra Ahmed Novels",
           "href": "#"
         }
       ]
     },
     {
-      "id": "cat-ac",
+      "id": 5,
       "title": "AIR CONDITIONERS",
       "links": [
         {
-          "id": "cat-kenwood-ac",
+          "id": 51,
           "title": "Kenwood Ac",
           "href": "#"
         },
         {
-          "id": "cat-haier-ac",
+          "id": 52,
           "title": "Haier Ac",
           "href": "#"
         },
         {
-          "id": "cat-gree-ac",
+          "id": 53,
           "title": "Gree Ac",
           "href": "#"
         },
         {
-          "id": "cat-dawlance-ac",
+          "id": 54,
           "title": "Dawlance Ac",
           "href": "#"
         },
         {
-          "id": "cat-orient-ac",
+          "id": 55,
           "title": "Orient Ac",
           "href": "#"
         },
         {
-          "id": "cat-ecostar-ac",
+          "id": 56,
           "title": "Ecostar Ac",
           "href": "#"
         },
         {
-          "id": "cat-inverex-ac",
+          "id": 57,
           "title": "Inverex Solar Ac",
           "href": "#"
         },
         {
-          "id": "cat-pel-ac",
+          "id": 58,
           "title": "Pel Ac",
           "href": "#"
         }
       ]
     },
     {
-      "id": "cat-top-mobiles",
+      "id": 6,
       "title": "TOP MOBILE PHONES",
       "links": [
         {
-          "id": "cat-nokia-g20",
+          "id": 61,
           "title": "Nokia G20",
           "href": "#"
         },
         {
-          "id": "cat-redmi-9",
+          "id": 62,
           "title": "redmi 9",
           "href": "#"
         },
         {
-          "id": "cat-realme-7-pro",
+          "id": 63,
           "title": "realme 7 pro",
           "href": "#"
         },
         {
-          "id": "cat-realme-c15",
+          "id": 64,
           "title": "realme c15",
           "href": "#"
         },
         {
-          "id": "cat-realme-c21",
+          "id": 65,
           "title": "realme c21",
           "href": "#"
         },
         {
-          "id": "cat-vivo-y20s",
+          "id": 66,
           "title": "vivo y20s",
           "href": "#"
         },
         {
-          "id": "cat-realme-c11",
+          "id": 67,
           "title": "realme c11 Price in Pakistan",
           "href": "#"
         },
         {
-          "id": "cat-itel-vision",
+          "id": 68,
           "title": "itel vision 1 pro price in pakistan",
           "href": "#"
         },
         {
-          "id": "cat-samsung-a02",
+          "id": 69,
           "title": "samsung galaxy a02 price in pakistan",
           "href": "#"
         },
         {
-          "id": "cat-infinix-hot-10",
+          "id":661,
           "title": "Infinix Hot 10",
           "href": "#"
         },
         {
-          "id": "cat-infinix-hot-8",
+          "id": 662,
           "title": "Infinix Hot 8",
           "href": "#"
         },
         {
-          "id": "cat-infinix-hot-9",
+          "id": 663,
           "title": "Infinix Hot 9",
           "href": "#"
         },
         {
-          "id": "cat-infinix-note-10-pro",
+          "id": 664,
           "title": "Infinix Note 10 Pro",
           "href": "#"
         },
         {
-          "id": "cat-infinix-note-7",
+          "id": 665,
           "title": "Infinix Note 7",
           "href": "#"
         },
         {
-          "id": "cat-infinix-note-8",
+          "id": 666,
           "title": "Infinix Note 8",
           "href": "#"
         },
         {
-          "id": "cat-infinix-zero-8",
+          "id": 667,
           "title": "Infinix Zero 8",
           "href": "#"
         },
         {
-          "id": "cat-infinix-smart-5",
+          "id": 668,
           "title": "Inifnix Smart 5",
           "href": "#"
         },
         {
-          "id": "cat-iphone-11",
+          "id": 669,
           "title": "iPhone 11",
           "href": "#"
         },
         {
-          "id": "cat-iphone-12",
+          "id": 6661,
           "title": "iPhone 12",
           "href": "#"
         },
         {
-          "id": "cat-iphone-12-pro-max",
+          "id": 6662,
           "title": "iphone 12 Pro Max",
           "href": "#"
         },
         {
-          "id": "cat-iphone-12-pro",
+          "id": 6663,
           "title": "iPhone 12 Pro",
           "href": "#"
         },
         {
-          "id": "cat-iphone-6",
+          "id": 6664,
           "title": "iPhone 6",
           "href": "#"
         },
         {
-          "id": "cat-itel-a25",
+          "id": 6665,
           "title": "Itel A25",
           "href": "#"
         },
         {
-          "id": "cat-mi-10t",
+          "id": 6666,
           "title": "Mi 10T",
           "href": "#"
         },
         {
-          "id": "cat-nokia-105",
+          "id": 6667,
           "title": "Nokia 105",
           "href": "#"
         },
         {
-          "id": "cat-oppo-a15",
+          "id": 6668,
           "title": "Oppo A15",
           "href": "#"
         },
         {
-          "id": "cat-oppo-a15s",
+          "id": 6669,
           "title": "Oppo A15S",
           "href": "#"
         },
         {
-          "id": "cat-oppo-a53",
+          "id": 66661,
           "title": "Oppo A53",
           "href": "#"
         },
         {
-          "id": "cat-oppo-a54",
+          "id": 66662,
           "title": "Oppo A54",
           "href": "#"
         },
         {
-          "id": "cat-infinix-zero-x-pro",
+          "id": 66663,
           "title": "Infinix Zero X Pro",
           "href": "#"
         },
         {
-          "id": "cat-infinix-zero-x-neo",
+          "id": 66664,
           "title": "Infinix Zero X Neo",
           "href": "#"
         },
         {
-          "id": "cat-oppo-f19",
+          "id": 66665,
           "title": "Oppo F19",
           "href": "#"
         },
         {
-          "id": "cat-oppo-reno-5",
+          "id": 66666,
           "title": "Oppo Reno 5",
           "href": "#"
         },
         {
-          "id": "cat-oppo-reno-5-pro",
+          "id": 66667,
           "title": "Oppo Reno 5 Pro",
           "href": "#"
         },
         {
-          "id": "cat-poco-m3-pro",
+          "id": 66668,
           "title": "Xiaomi Poco M3 Pro",
           "href": "#"
         },
         {
-          "id": "cat-realme-6-pro",
+          "id": 66669,
           "title": "Realme 6 Pro",
           "href": "#"
         },
         {
-          "id": "cat-realme-8",
+          "id": 6261,
           "title": "Realme 8",
           "href": "#"
         },
         {
-          "id": "cat-narzo-30a",
+          "id": 6262,
           "title": "Realme Narzo 30A",
           "href": "#"
         },
         {
-          "id": "cat-samsung-a02s",
+          "id": 6263,
           "title": "Samsung A02S",
           "href": "#"
         },
         {
-          "id": "cat-samsung-a11",
+          "id": 6264,
           "title": "Samsung A11",
           "href": "#"
         },
         {
-          "id": "cat-samsung-a12",
+          "id": 6265,
           "title": "Samsung A12",
           "href": "#"
         },
         {
-          "id": "cat-samsung-a31",
+          "id": 6266,
           "title": "Samsung A31",
           "href": "#"
         },
         {
-          "id": "cat-vivo-y33s",
+          "id": 6267,
           "title": "Vivo Y33s",
           "href": "#"
         },
         {
-          "id": "cat-infinix-note-11",
+          "id": 6268,
           "title": "Infinix Note 11",
           "href": "#"
         },
         {
-          "id": "cat-spark-6-go",
+          "id": 6269,
           "title": "Tecno Spark 6 Go",
           "href": "#"
         },
         {
-          "id": "cat-samsung-a52s",
+          "id": 6361,
           "title": "Samsung A52s",
           "href": "#"
         },
         {
-          "id": "cat-samsung-tab-a7",
+          "id": 6362,
           "title": "Samsung Tab A7 Lite",
           "href": "#"
         }
       ]
     },
     {
-      "id": "cat-lazada",
+      "id": 7,
       "title": "SHOP WORLDWIDE WITH LAZADA",
       "links": [
         {
-          "id": "cat-lazada-sg",
+          "id": 71,
           "title": "Singapore",
           "href": "#"
         },
         {
-          "id": "cat-lazada-my",
+          "id": 72,
           "title": "Malaysia",
           "href": "#"
         },
         {
-          "id": "cat-lazada-ph",
+          "id": 73,
           "title": "Philippines",
           "href": "#"
         },
         {
-          "id": "cat-lazada-id",
+          "id": 74,
           "title": "Indonesia",
           "href": "#"
         },
         {
-          "id": "cat-lazada-vn",
+          "id": 75,
           "title": "Vietnam",
           "href": "#"
         },
         {
-          "id": "cat-lazada-th",
+          "id": 76,
           "title": "Thailand",
           "href": "#"
         }
       ]
     },
     {
-      "id": "cat-miravia",
+      "id": 8,
       "title": "SHOP WORLDWIDE WITH MIRAVIA",
       "links": [
         {
-          "id": "cat-miravia-es",
+          "id": 81,
           "title": "Spain",
           "href": "#"
         },
         {
-          "id": "cat-miravia-pt",
+          "id": 82,
           "title": "Portugal",
           "href": "#"
         }

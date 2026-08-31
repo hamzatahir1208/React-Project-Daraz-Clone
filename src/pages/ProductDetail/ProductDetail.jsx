@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { usePageMeta } from "../../hooks/usePageMeta";
 import { useParams, Link } from 'react-router-dom';
 import { getProductById } from '../../services/productService';
 import { getCategoryPath } from '../../services/categoryService';
@@ -23,6 +24,10 @@ export default function ProductDetail() {
   const [selectedAddress, setSelectedAddress] = useState('');
   const [categoryPath, setCategoryPath] = useState([]);
   const loading = loadedProductId !== id;
+  usePageMeta(
+    `${product?.title} | Daraz.pk`,
+    "/images/product-fav-icon.png"
+  );
 
   const currentMaxQuantity = product ? (() => {
     if (product.variantGroups && product.variantGroups.length > 0) {
@@ -161,24 +166,24 @@ export default function ProductDetail() {
 
                 <div className="product-meta-row d-flex">
 
-                    <span className="product-rating-stars d-flex">
-                      {Array.from({ length: Math.round(product.rating) }).map((_, i) => (
-                        <img key={`star-${i + 1}`} src="/icons/star.png" alt="" className="star" />
-                      ))}
-                      <span className='ms-2 star-rating'>Ratings {product.rating}</span>
-                    </span>
-                    <span className='ms-1 text-muted'>|</span>
-                    <span className="ms-1 star-rating"> 304 Answered Questions</span>
+                  <span className="product-rating-stars d-flex">
+                    {Array.from({ length: Math.round(product.rating) }).map((_, i) => (
+                      <img key={`star-${i + 1}`} src="/icons/star.png" alt="" className="star" />
+                    ))}
+                    <span className='ms-2 star-rating'>Ratings {product.rating}</span>
+                  </span>
+                  <span className='ms-1 text-muted'>|</span>
+                  <span className="ms-1 star-rating"> 304 Answered Questions</span>
 
-                    <div className="meta-icons">
-                      <span className='i-left'>
-                        <img className='share-icon' src={shareIcon} alt="share" />
-                      </span>
-                      <span>
-                        <img className='heart-icon' src={heartIcon} alt="like" />
-                      </span>
-                    </div>
+                  <div className="meta-icons">
+                    <span className='i-left'>
+                      <img className='share-icon' src={shareIcon} alt="share" />
+                    </span>
+                    <span>
+                      <img className='heart-icon' src={heartIcon} alt="like" />
+                    </span>
                   </div>
+                </div>
                 <div className='product-meta-brand d-flex justify-content-start gap-1'>
                   <p className='text-dull'> Brand: </p>
                   <span className="ms-1">{product.brand || 'No Brand'}</span>
@@ -192,7 +197,7 @@ export default function ProductDetail() {
                   <div className="product-current-price">{CONTENT.CURRENCY} {product.discountPrice}</div>
                   <div className="product-original-price-wrap">
                     <span className="product-original-price">{CONTENT.CURRENCY} {product.price}</span>
-                    <span className="product-discount-tag">{product.discountPercent}</span>
+                    <span className="product-discount-tag">{product.discountPercent}%</span>
                   </div>
                 </div>
 
@@ -203,16 +208,16 @@ export default function ProductDetail() {
                   return (
                     <div className="product-variant-row" key={group.id}>
                       <h6 className="variant-title">{group.label}</h6>
-                      
+
                       <div className="variant-content">
                         <div className="variant-selected-name">
                           {selectedOption?.name}
                         </div>
-                        
+
                         <div className="variant-options">
                           {group.options.map((option, index) => {
                             const isSelected = selectedIdx === index;
-                            
+
                             return (
                               <button
                                 key={option.id}
@@ -229,7 +234,7 @@ export default function ProductDetail() {
                                 ) : (
                                   <span className="variant-option-text">{option.name}</span>
                                 )}
-                                
+
                                 {isSelected && (
                                   <span className="variant-selected-check"></span>
                                 )}

@@ -51,6 +51,7 @@ export default function Navbar({ isHomePage = false }) {
                 lastScrollY.current = scrollY;
                 ticking.current = false;
                 
+                // Home hieght disable for other pages
                 if (!isHomePage) {
                     setIsHomeScrolled(true);
                 }
@@ -329,7 +330,7 @@ export default function Navbar({ isHomePage = false }) {
             </header>
 
             <LoginModal
-                isOpen={isLoginModalOpen}
+                isLoginModalOpen={isLoginModalOpen}
                 onClose={handleModalClose}
                 initialMode={modalMode}
             />

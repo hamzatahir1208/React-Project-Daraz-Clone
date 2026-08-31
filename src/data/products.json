@@ -6,7 +6,7 @@
     "image": "https://img.drz.lazcdn.com/static/pk/p/b3af1348df2133ea3236b7c61b485b3f.jpg_720x720q80.jpg_.webp",
     "price": 1600,
     "discountPrice": 799,
-    "discountPercent": "-50%",
+    "discountPercent": "-50",
     "rating": 4.5,
     "ratingCount": 42,
     "brand": "Magic",
@@ -15,19 +15,19 @@
       "summary": "Magic Ready-to-Mix Hand Wash turns powder into 200ml liquid hand wash easily. Gentle on hands and effective against germs.",
       "bullets": [
         {
-          "icon": "🔥",
+          "icon": "1.",
           "text": "Fry onions in hot oil until light golden. Add meat and garlic paste."
         },
         {
-          "icon": "🍖",
+          "icon": "2.",
           "text": "Stir fry for 4-5 minutes on high heat."
         },
         {
-          "icon": "🥔",
+          "icon": "3.",
           "text": "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes."
         },
         {
-          "icon": "💧",
+          "icon": "4.",
           "text": "Add water (Beef/Lamb 4 cups"
         }
       ],
@@ -77,9 +77,9 @@
     },
     "seller": {
       "name": "Magic Official Store",
-      "sellerRating": "94%",
-      "shipOnTime": "98%",
-      "responseRate": "95%",
+      "sellerRating": "94",
+      "shipOnTime": "98",
+      "responseRate": "95",
       "isTopSeller": true
     },
     "specifications": {
@@ -330,7 +330,7 @@
     "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
     "price": 1500,
     "discountPrice": 699,
-    "discountPercent": "-53%",
+    "discountPercent": "-53",
     "rating": 4.7,
     "ratingCount": 185,
     "brand": "Generic",
@@ -359,9 +359,9 @@
     },
     "seller": {
       "name": "Global Audio Hub",
-      "sellerRating": "91%",
-      "shipOnTime": "95%",
-      "responseRate": "89%",
+      "sellerRating": "91",
+      "shipOnTime": "95",
+      "responseRate": "89",
       "isTopSeller": false
     },
     "specifications": {
@@ -430,7 +430,7 @@
     "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
     "price": 2500,
     "discountPrice": 1299,
-    "discountPercent": "-48%",
+    "discountPercent": "-48",
     "rating": 4.6,
     "ratingCount": 98,
     "brand": "SmartTech",
@@ -459,9 +459,9 @@
     },
     "seller": {
       "name": "SmartTech Store",
-      "sellerRating": "96%",
-      "shipOnTime": "99%",
-      "responseRate": "97%",
+      "sellerRating": "96",
+      "shipOnTime": "99",
+      "responseRate": "97",
       "isTopSeller": true
     },
     "specifications": {
@@ -528,7 +528,7 @@
     "image": "https://img.drz.lazcdn.com/static/pk/p/5401cdf01112e3606eb8a34341835da3.jpg_170x170q80.jpg",
     "price": 899,
     "discountPrice": 450,
-    "discountPercent": "-50%",
+    "discountPercent": "-50",
     "rating": 4.4,
     "ratingCount": 67,
     "brand": "Cooling",
@@ -556,9 +556,9 @@
     },
     "seller": {
       "name": "Home Comforts PK",
-      "sellerRating": "92%",
-      "shipOnTime": "94%",
-      "responseRate": "91%",
+      "sellerRating": "92",
+      "shipOnTime": "94",
+      "responseRate": "91",
       "isTopSeller": false
     },
     "specifications": {
@@ -615,7 +615,7 @@
     "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
     "price": 1600,
     "discountPrice": 899,
-    "discountPercent": "-44%",
+    "discountPercent": "-44",
     "rating": 4.8,
     "ratingCount": 112,
     "brand": "ChefMaster",
@@ -642,9 +642,9 @@
     },
     "seller": {
       "name": "Kitchen Essentials Store",
-      "sellerRating": "95%",
-      "shipOnTime": "97%",
-      "responseRate": "96%",
+      "sellerRating": "95",
+      "shipOnTime": "97",
+      "responseRate": "96",
       "isTopSeller": true
     },
     "specifications": {
@@ -696,7 +696,7 @@
     "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
     "price": 799,
     "discountPrice": 399,
-    "discountPercent": "-50%",
+    "discountPercent": "-50",
     "rating": 4.5,
     "ratingCount": 78,
     "brand": "Athletic",
@@ -722,9 +722,9 @@
     },
     "seller": {
       "name": "Athletic Wear Official",
-      "sellerRating": "93%",
-      "shipOnTime": "96%",
-      "responseRate": "92%",
+      "sellerRating": "93",
+      "shipOnTime": "96",
+      "responseRate": "92",
       "isTopSeller": false
     },
     "specifications": {
@@ -772,7 +772,7 @@
     "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
     "price": 1500,
     "discountPrice": 850,
-    "discountPercent": "-43%",
+    "discountPercent": "-43",
     "rating": 4.8,
     "ratingCount": 124,
     "brand": "GamerX",
@@ -799,9 +799,9 @@
     },
     "seller": {
       "name": "GamerX Official Store",
-      "sellerRating": "97%",
-      "shipOnTime": "99%",
-      "responseRate": "98%",
+      "sellerRating": "97",
+      "shipOnTime": "99",
+      "responseRate": "98",
       "isTopSeller": true
     },
     "specifications": {
@@ -842,7 +842,7 @@
     "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
     "price": 2800,
     "discountPrice": 1499,
-    "discountPercent": "-46%",
+    "discountPercent": "-46",
     "rating": 4.7,
     "ratingCount": 89,
     "brand": "GamerX",
@@ -868,9 +868,9 @@
     },
     "seller": {
       "name": "GamerX Official Store",
-      "sellerRating": "97%",
-      "shipOnTime": "99%",
-      "responseRate": "98%",
+      "sellerRating": "97",
+      "shipOnTime": "99",
+      "responseRate": "98",
       "isTopSeller": true
     },
     "specifications": {
@@ -911,7 +911,7 @@
     "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
     "price": 3500,
     "discountPrice": 1999,
-    "discountPercent": "-42%",
+    "discountPercent": "-42",
     "rating": 4.6,
     "ratingCount": 56,
     "brand": "TechVision",
@@ -937,9 +937,9 @@
     },
     "seller": {
       "name": "TechVision PK",
-      "sellerRating": "94%",
-      "shipOnTime": "96%",
-      "responseRate": "93%",
+      "sellerRating": "94",
+      "shipOnTime": "96",
+      "responseRate": "93",
       "isTopSeller": false
     },
     "specifications": {
@@ -980,7 +980,7 @@
     "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
     "price": 1200,
     "discountPrice": 699,
-    "discountPercent": "-41%",
+    "discountPercent": "-41",
     "rating": 4.9,
     "ratingCount": 210,
     "brand": "PowerGear",
@@ -1006,9 +1006,9 @@
     },
     "seller": {
       "name": "PowerGear Official",
-      "sellerRating": "98%",
-      "shipOnTime": "99%",
-      "responseRate": "99%",
+      "sellerRating": "98",
+      "shipOnTime": "99",
+      "responseRate": "99",
       "isTopSeller": true
     },
     "specifications": {
@@ -1049,7 +1049,7 @@
     "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
     "price": 2200,
     "discountPrice": 1150,
-    "discountPercent": "-47%",
+    "discountPercent": "-47",
     "rating": 4.5,
     "ratingCount": 78,
     "brand": "SoundBeat",
@@ -1075,9 +1075,9 @@
     },
     "seller": {
       "name": "SoundBeat Audio",
-      "sellerRating": "92%",
-      "shipOnTime": "95%",
-      "responseRate": "90%",
+      "sellerRating": "92",
+      "shipOnTime": "95",
+      "responseRate": "90",
       "isTopSeller": false
     },
     "specifications": {
@@ -1118,7 +1118,7 @@
     "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
     "price": 3200,
     "discountPrice": 1799,
-    "discountPercent": "-43%",
+    "discountPercent": "-43",
     "rating": 4.8,
     "ratingCount": 145,
     "brand": "ErgoDesk",
@@ -1145,9 +1145,9 @@
     },
     "seller": {
       "name": "ErgoDesk Store",
-      "sellerRating": "97%",
-      "shipOnTime": "98%",
-      "responseRate": "96%",
+      "sellerRating": "97",
+      "shipOnTime": "98",
+      "responseRate": "96",
       "isTopSeller": true
     },
     "specifications": {
@@ -1188,7 +1188,7 @@
     "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
     "price": 999,
     "discountPrice": 499,
-    "discountPercent": "-50%",
+    "discountPercent": "-50",
     "rating": 4.6,
     "ratingCount": 92,
     "brand": "GlobePlug",
@@ -1214,9 +1214,9 @@
     },
     "seller": {
       "name": "GlobePlug PK",
-      "sellerRating": "93%",
-      "shipOnTime": "96%",
-      "responseRate": "91%",
+      "sellerRating": "93",
+      "shipOnTime": "96",
+      "responseRate": "91",
       "isTopSeller": false
     },
     "specifications": {
@@ -1257,7 +1257,7 @@
     "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
     "price": 4000,
     "discountPrice": 2199,
-    "discountPercent": "-45%",
+    "discountPercent": "-45",
     "rating": 4.7,
     "ratingCount": 168,
     "brand": "BoomAudio",
@@ -1283,9 +1283,9 @@
     },
     "seller": {
       "name": "BoomAudio Store",
-      "sellerRating": "95%",
-      "shipOnTime": "97%",
-      "responseRate": "94%",
+      "sellerRating": "95",
+      "shipOnTime": "97",
+      "responseRate": "94",
       "isTopSeller": true
     },
     "specifications": {
@@ -1326,7 +1326,7 @@
     "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
     "price": 2500,
     "discountPrice": 1350,
-    "discountPercent": "-46%",
+    "discountPercent": "-46",
     "rating": 4.8,
     "ratingCount": 115,
     "brand": "Lumina",
@@ -1352,9 +1352,9 @@
     },
     "seller": {
       "name": "Lumina Home PK",
-      "sellerRating": "96%",
-      "shipOnTime": "98%",
-      "responseRate": "95%",
+      "sellerRating": "96",
+      "shipOnTime": "98",
+      "responseRate": "95",
       "isTopSeller": true
     },
     "specifications": {
@@ -1395,7 +1395,7 @@
     "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
     "price": 1400,
     "discountPrice": 799,
-    "discountPercent": "-42%",
+    "discountPercent": "-42",
     "rating": 4.9,
     "ratingCount": 240,
     "brand": "ThermoFlask",
@@ -1421,9 +1421,9 @@
     },
     "seller": {
       "name": "ThermoFlask PK",
-      "sellerRating": "98%",
-      "shipOnTime": "99%",
-      "responseRate": "97%",
+      "sellerRating": "98",
+      "shipOnTime": "99",
+      "responseRate": "97",
       "isTopSeller": true
     },
     "specifications": {
@@ -1464,7 +1464,7 @@
     "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
     "price": 1800,
     "discountPrice": 950,
-    "discountPercent": "-47%",
+    "discountPercent": "-47",
     "rating": 4.7,
     "ratingCount": 83,
     "brand": "ChefMaster",
@@ -1490,9 +1490,9 @@
     },
     "seller": {
       "name": "Kitchen Essentials Store",
-      "sellerRating": "95%",
-      "shipOnTime": "97%",
-      "responseRate": "96%",
+      "sellerRating": "95",
+      "shipOnTime": "97",
+      "responseRate": "96",
       "isTopSeller": true
     },
     "specifications": {
@@ -1533,7 +1533,7 @@
     "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
     "price": 1100,
     "discountPrice": 599,
-    "discountPercent": "-45%",
+    "discountPercent": "-45",
     "rating": 4.6,
     "ratingCount": 67,
     "brand": "HomeOrganized",
@@ -1559,9 +1559,9 @@
     },
     "seller": {
       "name": "HomeOrganized PK",
-      "sellerRating": "92%",
-      "shipOnTime": "94%",
-      "responseRate": "90%",
+      "sellerRating": "92",
+      "shipOnTime": "94",
+      "responseRate": "90",
       "isTopSeller": false
     },
     "specifications": {

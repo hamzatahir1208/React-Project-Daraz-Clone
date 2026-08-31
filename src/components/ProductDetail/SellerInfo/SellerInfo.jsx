@@ -25,15 +25,15 @@ export default function SellerInfo({ seller, product }) {
       <div className="pdp-seller-info__metrics">
         <div className="seller-metric-item">
           <span className="metric-label">Positive Seller Ratings</span>
-          <span className="metric-value">{seller?.sellerRating }</span>
+          <span className="metric-value">{seller?.sellerRating }%</span>
         </div>
         <div className="seller-metric-item">
           <span className="metric-label">Ship on Time</span>
-          <span className="metric-value">{seller?.shipOnTime}</span>
+          <span className="metric-value">{seller?.shipOnTime}%</span>
         </div>
         <div className="seller-metric-item">
           <span className="metric-label">Chat Response Rate</span>
-          <span className="metric-value">{seller?.responseRate}</span>
+          <span className="metric-value">{seller?.responseRate}%</span>
         </div>
       </div>
 

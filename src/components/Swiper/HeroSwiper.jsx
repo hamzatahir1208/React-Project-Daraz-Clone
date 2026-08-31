@@ -27,17 +27,7 @@ const swiperPaginationConfig = {
 
 const swiperModules = [Navigation, Pagination, Autoplay];
 
-const slides = Object.values(
-  import.meta.glob(
-    "../../assets/images/slider/*.{jpg,jpeg,png,webp}",
-    {
-      eager: true,
-      import: "default"
-    }
-  )
-);
-
-export default function HeroSwiper() {
+export default function HeroSwiper(  {slideData} ) {
   return (
     <div className="hero-swiper-wrap">
       <Swiper
@@ -47,7 +37,7 @@ export default function HeroSwiper() {
         navigation={swiperNavigationConfig}
         pagination={swiperPaginationConfig}
       >
-        {slides.map((slide, index) => (
+        {slideData.map((slide, index) => (
           <SwiperSlide key={slide}>
             <img
               src={slide}

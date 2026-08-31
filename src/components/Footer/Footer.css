@@ -212,10 +212,6 @@
   font-weight: 400;
 }
 
-.w-256 {
-  width: 256px;
-}
-
 .seo-text {
   white-space: pre-line !important;
 }
@@ -235,7 +231,7 @@
   font-weight: 300;
   line-height: 1.25em;
   margin: 0 0 5px;
-  width: 256px;
+  width: 100%;
 }
 
 /* footer-third */

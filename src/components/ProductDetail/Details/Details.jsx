@@ -12,7 +12,7 @@ const getSpecificationItems = (specifications = {}) => (
   Object.entries(specifications)
     .filter(([key]) => key !== 'WhatsInTheBox')
     .map(([key, value]) => ({
-      label: SPECIFICATION_LABELS[key] || key,
+      label: SPECIFICATION_LABELS[key],
       value,
     }))
 );

@@ -8,15 +8,9 @@ export default function Categories() {
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
-    let isCurrent = true;
     getAllCategories().then((data) => {
-      if (isCurrent) {
-        setCategories(data);
-      }
+      setCategories(data);
     });
-    return () => {
-      isCurrent = false;
-    };
   }, []);
 
   return (

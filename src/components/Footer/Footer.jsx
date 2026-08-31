@@ -1,12 +1,15 @@
-import React, { useState, useEffect } from 'react';
-import './Footer.css';
-import verifiedBy from '../../assets/verified-by.png';
-import { getFooterData } from '../../services/footerService';
-import { EXTERNAL_URLS } from '../../constants';
-import { messagesIcon } from '../../assets/icons';
-import { MessageModal } from '../../components';
+import React, { useState, useEffect } from "react";
+import "./Footer.css";
+import verifiedBy from "../../assets/verified-by.png";
+import { getFooterData } from "../../services/footerService";
+import { EXTERNAL_URLS } from "../../constants";
+import { messagesIcon } from "../../assets/icons";
+import { MessageModal } from "../../components";
 
-function CategoryLinkList({ group, marginClass = 'lzd-footer-categoty-margin' }) {
+function CategoryLinkList({
+  group,
+  marginClass = "lzd-footer-categoty-margin",
+}) {
   const lastId = group.links[group.links.length - 1]?.id;
 
   return (
@@ -20,7 +23,7 @@ function CategoryLinkList({ group, marginClass = 'lzd-footer-categoty-margin' })
           <a className="lzd-footer-category-tag" href={link.href}>
             {link.title}
           </a>
-          {link.id !== lastId ? ', ' : null}
+          {link.id !== lastId ? ", " : null}
         </React.Fragment>
       ))}
     </>
@@ -28,7 +31,7 @@ function CategoryLinkList({ group, marginClass = 'lzd-footer-categoty-margin' })
 }
 
 function SeoSection({ section }) {
-  if (section.type === 'heading-paragraph') {
+  if (section.type === "heading-paragraph") {
     return (
       <div className="lzd-footer-about lzd-footer-third-new">
         <h1 className={section.headingClass}>{section.heading}</h1>
@@ -37,7 +40,7 @@ function SeoSection({ section }) {
     );
   }
 
-  if (section.type === 'paragraph') {
+  if (section.type === "paragraph") {
     return (
       <div className="lzd-footer-about lzd-footer-third-new">
         {section.content}
@@ -45,16 +48,16 @@ function SeoSection({ section }) {
     );
   }
 
-  if (section.type === 'heading-blocks') {
+  if (section.type === "heading-blocks") {
     return (
       <div className="lzd-footer-about lzd-footer-third-new">
-        <h3 className="lzd-footer-title">{section.heading}</h3>
+        <h3 className="lzd-footer-title w-100 w-lg-auto">{section.heading}</h3>
         {section.blocks.map((block) => (
           <React.Fragment key={block.id}>
             <b className="fw-semibold">{block.title}</b>
             <br />
             <b className="seo-text">{block.text}</b>
-            {block.id !== 'seo-block-vendors' && (
+            {block.id !== "seo-block-vendors" && (
               <>
                 <br />
                 <br />
@@ -66,7 +69,7 @@ function SeoSection({ section }) {
     );
   }
 
-  if (section.type === 'blocks') {
+  if (section.type === "blocks") {
     return (
       <div className="lzd-footer-about lzd-footer-third-new">
         {section.blocks.map((block) => (
@@ -92,11 +95,21 @@ export default function Footer({ isHomePage = false }) {
   const closeMessageModal = () => setIsMessageModalOpen(false);
 
   useEffect(() => {
-    window.addEventListener('openChat', openMessageModal);
-    return () => window.removeEventListener('openChat', openMessageModal);
+    window.addEventListener("openChat", openMessageModal);
+    return () => window.removeEventListener("openChat", openMessageModal);
   }, []);
 
-  const { customerCareLinks, darazLinks, paymentMethods, internationalVentures, socialLinks, appStoreLinks, seoSections, categoryGroupsLeft, categoryGroupsRight } = getFooterData();
+  const {
+    customerCareLinks,
+    darazLinks,
+    paymentMethods,
+    internationalVentures,
+    socialLinks,
+    appStoreLinks,
+    seoSections,
+    categoryGroupsLeft,
+    categoryGroupsRight,
+  } = getFooterData();
   return (
     <footer className="new-desktop-footer daraz-pc-theme-style p-lg-0 p-3">
       {/* 1 */}
@@ -167,7 +180,7 @@ export default function Footer({ isHomePage = false }) {
       {/* 2 */}
       <div className="footer-second px-6">
         <div className="container p-0 d-flex align-item-center footer-second-row">
-          <div className='px-lg-0 px-3'>
+          <div className="px-lg-0 px-3">
             <h3 className="lzd-footer-h3">Payment Methods</h3>
             <div className="payment-card-list">
               {paymentMethods.map((pm) => (
@@ -177,7 +190,7 @@ export default function Footer({ isHomePage = false }) {
               ))}
             </div>
           </div>
-          <div className='px-lg-0 px-3'>
+          <div className="px-lg-0 px-3">
             <h3 className="lzd-footer-h3">Verified by</h3>
             <div className="lzd-footer-verified-item">
               <img src={verifiedBy} alt="Verified by Daraz" />
@@ -199,7 +212,9 @@ export default function Footer({ isHomePage = false }) {
 
               <div className="col-lg-3">
                 <div className="lzd-footer-top-category lzd-footer-category-left">
-                  <h3 className="lzd-footer-title">Top Categories &amp; Brands</h3>
+                  <h3 className="lzd-footer-title w-100 w-lg-auto">
+                    Top Categories &amp; Brands
+                  </h3>
                   {categoryGroupsLeft.map((group) => (
                     <CategoryLinkList key={group.id} group={group} />
                   ))}
@@ -227,7 +242,9 @@ export default function Footer({ isHomePage = false }) {
       <div className="footer-fourth">
         <div className="row g-0 px-6">
           <div className="col-lg-6 col-12 px-lg-0 px-3">
-            <h3 className="lzd-footer-title">Daraz International</h3>
+            <h3 className="lzd-footer-title w-100 w-lg-auto">
+              Daraz International
+            </h3>
             <div className="lzd-footer-venture-list">
               {internationalVentures.map((country) => (
                 <a
@@ -240,14 +257,16 @@ export default function Footer({ isHomePage = false }) {
                     alt={country.name}
                     className="lzd-footer-country-image"
                   />
-                  <span className="lzd-footer-country-text">{country.name}</span>
+                  <span className="lzd-footer-country-text">
+                    {country.name}
+                  </span>
                 </a>
               ))}
             </div>
           </div>
 
           <div className="col-lg-3 col-6 pt-lg-0 pt-3 px-lg-0 px-3">
-            <h3 className="lzd-footer-title">Follow Us</h3>
+            <h3 className="lzd-footer-title w-100 w-lg-auto">Follow Us</h3>
             <div className="lzd-follow-us-icon-list">
               {socialLinks.map((social) => (
                 <a
@@ -269,12 +288,11 @@ export default function Footer({ isHomePage = false }) {
         </div>
       </div>
 
-      <div tabIndex={0} className={`im-app im-app-mod ${isMessageModalOpen ? "d-none" : ""}`}>
-        <button
-          className="im-app-btn"
-          type="button"
-          onClick={openMessageModal}
-        >
+      <div
+        tabIndex={0}
+        className={`im-app im-app-mod ${isMessageModalOpen ? "d-none" : ""}`}
+      >
+        <button className="im-app-btn" type="button" onClick={openMessageModal}>
           <div className="button-mod-box">
             <img src={messagesIcon} alt="Messages" />
             <div className="im-app-title">Messages</div>
@@ -283,7 +301,7 @@ export default function Footer({ isHomePage = false }) {
       </div>
 
       <MessageModal
-        isOpen={isMessageModalOpen}
+        isMessageModalOpen={isMessageModalOpen}
         onClose={closeMessageModal}
       />
     </footer>

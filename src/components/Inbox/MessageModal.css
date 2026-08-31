@@ -15,7 +15,7 @@
 
   overflow: hidden;
   background: #fff;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  box-shadow: rgb(153, 153, 153) 0px 0px 7px;
   transform-origin: bottom right;
   transform: translateY(20px) scale(0.8);
   opacity: 0;
@@ -54,11 +54,14 @@
   font-weight: 400;
   box-sizing: content-box;
 }
-
+.mw-list-header img{
+  margin-bottom: 5px;
+}
 .mw-app-title{
   font-family: HelveticaNeue-Medium;
   margin-left: 8px;
-  color: #9e9e9e;
+  color: #757575;
+  margin-bottom: 4px;
 }
 
 .mw-list-body {
@@ -165,11 +168,12 @@
   font-family: HelveticaNeue-Medium;
   flex: 1;
   overflow: hidden;
-  color: #222;
+  color: #424242;
   font-size: 18px;
   font-weight: 400;
   white-space: nowrap;
   text-overflow: ellipsis;
+  line-height: 20px;
 }
 
 .mw-icon-btn {

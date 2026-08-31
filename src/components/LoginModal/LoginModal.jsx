@@ -9,7 +9,7 @@ const MODAL_TABS = {
   PHONE: 'phone',
 };
 
-export default function LoginModal({ isOpen = false, onClose = () => { }, initialTab = MODAL_TABS.PASSWORD }) {
+export default function LoginModal({ isLoginModalOpen = false, onClose = () => { }, initialTab = MODAL_TABS.PASSWORD }) {
   const { login } = useAuth();
   const [activeTab, setActiveTab] = useState(initialTab);
   const [isClosing, setIsClosing] = useState(false);
@@ -23,7 +23,7 @@ export default function LoginModal({ isOpen = false, onClose = () => { }, initia
     countryCode: CONTENT.DEFAULT_COUNTRY_CODE,
   });
 
-  if (!isOpen) return null;
+  if (!isLoginModalOpen) return null;
 
   const handleClose = () => {
     setIsClosing(true);
@@ -235,7 +235,9 @@ export default function LoginModal({ isOpen = false, onClose = () => { }, initia
                   onChange={handleChange}
                   required
                 />
-              </div>
+              </div>{errors.account && (
+                  <div className="login-field-error">{errors.account}</div>
+                )}
 
               <button type="submit" className="login-whatsapp-btn">
                 <img

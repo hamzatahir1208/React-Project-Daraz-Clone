@@ -8,15 +8,9 @@ export default function JustForYou() {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    let isCurrent = true;
     getJustForYouProducts().then((data) => {
-      if (isCurrent) {
-        setProducts(data);
-      }
+      setProducts(data);
     });
-    return () => {
-      isCurrent = false;
-    };
   }, []);
 
   return (
@@ -38,7 +32,7 @@ export default function JustForYou() {
                     <div className="just-for-you-price-box d-flex align-items-baseline">
                       <span className="just-for-you-currency">{CONTENT.CURRENCY}</span>
                       <span className="just-for-you-price-value">{product.discountPrice}</span>
-                      <span className="just-for-you-discount">{product.discountPercent}</span>
+                      <span className="just-for-you-discount">{product.discountPercent}%</span>
                     </div>
 
                     <div className="just-for-you-rating-box d-flex align-items-center justify-content-between">

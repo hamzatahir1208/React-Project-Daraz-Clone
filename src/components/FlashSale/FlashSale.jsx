@@ -8,15 +8,9 @@ export default function FlashSale() {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    let isCurrent = true;
     getFlashSaleProducts().then((data) => {
-      if (isCurrent) {
-        setProducts(data);
-      }
+      setProducts(data);
     });
-    return () => {
-      isCurrent = false;
-    };
   }, []);
 
   return (
@@ -52,7 +46,7 @@ export default function FlashSale() {
                         <span>{CONTENT.CURRENCY}</span>
                         <span>{product.price}</span>
                       </span>
-                      <span className="flash-sale-discount">{product.discountPercent}</span>
+                      <span className="flash-sale-discount">{product.discountPercent}%</span>
                     </div>
                   </div>
                 </Link>

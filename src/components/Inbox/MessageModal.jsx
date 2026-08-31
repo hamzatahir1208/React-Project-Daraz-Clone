@@ -14,12 +14,231 @@ const AUTH_STATES = {
   AUTHENTICATED: "authed",
 };
 
+const getAuthState = (isAuthenticated) =>
+  isAuthenticated ? AUTH_STATES.AUTHENTICATED : AUTH_STATES.GUEST;
+
+const stripProductActionMessages = (msgs = []) =>
+  msgs.filter((m) => m.type !== "send_product_action");
+
+const normalizeMessagesData = (data) => {
+  const messagesById = {};
+  if (data.messagesById) {
+    Object.entries(data.messagesById).forEach(([id, msgs]) => {
+      messagesById[id] = stripProductActionMessages(msgs);
+    });
+  }
+  return {
+    conversations: data.conversations ?? [],
+    messagesById,
+  };
+};
+
+const buildNewConversation = (seller, id) => ({
+  id,
+  name: seller.name,
+  avatarUrl: seller.avatarUrl || null,
+  avatarInitial: seller.name?.charAt(0),
+  lastMessage: "Start a conversation",
+  lastMessageTime: "Just now",
+  unreadCount: 0,
+});
+
+const buildProductActionMessage = (product) => ({
+  id: `transient-${Date.now()}`,
+  type: "send_product_action",
+  sender: "seller",
+  content: {
+    productId: product.id,
+    title: product.title,
+    image: product.images?.[0],
+    price: product.price?.current,
+    buttonLabel: "Send Product",
+  },
+});
+
+const buildTextMessage = (text) => ({
+  id: `local-${crypto.randomUUID()}`,
+  type: "text",
+  sender: "user",
+  content: { message: text },
+});
+
+// generic immutable "update the thread for one conversation id"
+const withThreadUpdate = (messagesById, id, updater) => ({
+  ...messagesById,
+  [id]: updater(messagesById[id] ?? []),
+});
+
+/* Small presentational sub-component */
+
+function ConversationListItem({ conversation, isActive, onSelect }) {
+  return (
+    <button
+      type="button"
+      className={`mw-list-item${isActive ? " mw-list-item--active" : ""}`}
+      onClick={onSelect}
+    >
+      <Avatar
+        url={conversation.avatarUrl}
+        initial={conversation.avatarInitial}
+        bg={conversation.avatarBg}
+        size="md"
+        shape="rounded"
+      />
+
+      <div className="mw-list-item__body">
+        <div className="mw-list-item__row">
+          <span className="mw-list-item__name">{conversation.name}</span>
+          <span className="mw-list-item__time">{conversation.lastMessageTime}</span>
+        </div>
+
+        <div className="mw-list-item__row">
+          <span className="mw-list-item__preview">{conversation.lastMessage}</span>
+
+          {conversation.unreadCount > 0 && (
+            <span className="mw-badge">{conversation.unreadCount}</span>
+          )}
+        </div>
+      </div>
+    </button>
+  );
+}
+
+function ConversationListBody({
+  authState,
+  loading,
+  error,
+  conversations,
+  selectedId,
+  onSelect,
+}) {
+  if (authState === AUTH_STATES.GUEST) return <EmptyState />;
+  if (loading) return <ListSkeleton />;
+  if (error) return <EmptyState subtitle={error} />;
+
+  if (conversations.length === 0) {
+    return (
+      <EmptyState
+        icon={<Mail size={40} strokeWidth={1.5} />}
+        subtitle="Once you start a new conversation, you'll see it listed here."
+      />
+    );
+  }
+
+  return conversations.map((conversation) => (
+    <ConversationListItem
+      key={conversation.id}
+      conversation={conversation}
+      isActive={conversation.id === selectedId}
+      onSelect={() => onSelect(conversation.id)}
+    />
+  ));
+}
+
+function ChatHeader({ selectedConversation, onBack, onClose }) {
+  return (
+    <header className="mw-chat-header">
+      {selectedConversation && (
+        <button
+          type="button"
+          className="mw-icon-btn mw-only-mobile"
+          onClick={onBack}
+          aria-label="Back to conversations"
+        >
+          <ArrowLeft size={18} />
+        </button>
+      )}
+
+      <span className="mw-chat-header-title">
+        {selectedConversation?.name ?? "Daraz"}
+      </span>
+
+      <button
+        type="button"
+        className="mw-icon-btn"
+        onClick={onClose}
+        aria-label="Close messages"
+      >
+        <X size={18} />
+      </button>
+    </header>
+  );
+}
+
+function ChatThreadBody({ selectedConversation, loading, error, thread, onAction }) {
+  if (!selectedConversation) {
+    return (
+      <EmptyState
+        icon={<Mail size={40} strokeWidth={1.5} />}
+        title="Use the App for exclusive offers!"
+        subtitle="Once you start a new conversation, you'll see it listed here."
+        footer={
+          <button
+            type="button"
+            className="mw-link-button"
+            onClick={() =>
+              window.dispatchEvent(new CustomEvent('openAuth', { detail: { mode: 'login' } }))
+            }
+          >
+            Login /Sign up
+          </button>
+        }
+      />
+    );
+  }
+
+  if (loading) return <ThreadSkeleton />;
+  if (error) return <EmptyState subtitle={error} />;
+  if (thread.length === 0) {
+    return <EmptyState subtitle="No messages in this conversation yet." />;
+  }
+
+  return thread.map((message) => (
+    <MessageRenderer key={message.id} message={message} onAction={onAction} />
+  ));
+}
+
+function MessageInputBar({ draft, onChange, onKeyDown, onSend }) {
+  return (
+    <footer className="mw-input-bar">
+      <button type="button" className="mw-icon-btn mw-icon-btn--circle" aria-label="Attach">
+        <Plus size={18} />
+      </button>
+
+      <div className="mw-input-pill">
+        <input
+          type="text"
+          value={draft}
+          onChange={onChange}
+          onKeyDown={onKeyDown}
+          placeholder="Type a message"
+          dir="auto"
+          aria-label="Message"
+        />
+        <Smile size={18} className="mw-input-pill__emoji" aria-hidden="true" />
+      </div>
+
+      <button
+        type="button"
+        className="mw-icon-btn"
+        onClick={onSend}
+        disabled={!draft.trim()}
+        aria-label="Send message"
+      >
+        <Send size={18} />
+      </button>
+    </footer>
+  );
+}
+
+/* Main component */
+
 export default function MessagesWidget({
-  isOpen = false,
+  isMessageModalOpen = false,
   onClose,
 }) {
   const { isAuthenticated } = useAuth();
-  const authState = isAuthenticated ? AUTH_STATES.AUTHENTICATED : AUTH_STATES.GUEST;
+  const authState = getAuthState(isAuthenticated);
 
   const [conversations, setConversations] = useState([]);
   const [messagesById, setMessagesById] = useState({});
@@ -31,7 +250,7 @@ export default function MessagesWidget({
 
   const selectedConversation = useMemo(
     () => conversations.find(({ id }) => id === selectedId) ?? null,
-    [conversations, selectedId]
+    [conversations, selectedId, authState]
   );
 
   const thread = useMemo(
@@ -45,25 +264,14 @@ export default function MessagesWidget({
 
     try {
       const data = await getMessagesData();
+      const { conversations: nextConversations, messagesById: nextMessagesById } =
+        normalizeMessagesData(data);
 
-      // messages states
-      const cleanedMessagesById = {};
-      if (data.messagesById) {
-        Object.entries(data.messagesById).forEach(([id, msgs]) => {
-          cleanedMessagesById[id] = msgs.filter(m => m.type !== "send_product_action");
-        });
-      }
-
-      setConversations(data.conversations ?? []);
-      setMessagesById(cleanedMessagesById);
+      setConversations(nextConversations);
+      setMessagesById(nextMessagesById);
       setSelectedId((currentId) => {
-        const hasCurrent = data.conversations?.some(
-          ({ id }) => id === currentId
-        );
-
-        return hasCurrent
-          ? currentId
-          : data.conversations?.[0]?.id ?? null;
+        const hasCurrent = nextConversations.some(({ id }) => id === currentId);
+        return hasCurrent ? currentId : nextConversations[0]?.id ?? null;
       });
     } catch (loadError) {
       console.error("Failed to load messages:", loadError);
@@ -77,10 +285,14 @@ export default function MessagesWidget({
   }, []);
 
   useEffect(() => {
-    if (isOpen && authState === AUTH_STATES.AUTHENTICATED) {
+    if (isMessageModalOpen && authState === AUTH_STATES.AUTHENTICATED) {
       loadMessages();
+    } else {
+      setConversations([]);
+      setMessagesById({});
+      setSelectedId(null);
     }
-  }, [authState, isOpen, loadMessages]);
+  }, [authState, isMessageModalOpen, loadMessages]);
 
   useEffect(() => {
     if (!threadRef.current) return;
@@ -92,61 +304,43 @@ export default function MessagesWidget({
     const handleOpenChat = (event) => {
       const { seller, product } = event.detail;
       if (!seller) return;
-      
-      const existingConv = conversations.find(c => c.name === seller.name || c.id === seller.id);
-      
-      let convIdToUse = existingConv ? existingConv.id : `conv-${Date.now()}`;
+
+      const existingConv = conversations.find(
+        (c) => c.name === seller.name || c.id === seller.id
+      );
+      const convIdToUse = existingConv ? existingConv.id : `conv-${Date.now()}`;
 
       if (!existingConv) {
         // Create a temporary conversation for the new seller
-        const newConv = {
-          id: convIdToUse,
-          name: seller.name,
-          avatarUrl: seller.avatarUrl || null,
-          avatarInitial: seller.name?.charAt(0),
-          lastMessage: "Start a conversation",
-          lastMessageTime: "Just now",
-          unreadCount: 0
-        };
-        
-        setConversations(prev => [newConv, ...prev]);
-        setMessagesById(prev => ({ ...prev, [convIdToUse]: [] }));
+        const newConv = buildNewConversation(seller, convIdToUse);
+        setConversations((prev) => [newConv, ...prev]);
+        setMessagesById((prev) => ({ ...prev, [convIdToUse]: [] }));
       }
-      
+
       setSelectedId(convIdToUse);
 
-      // If a product context was passed (e.g. clicked Chat Now on PDP),
       // inject the transient "Send Product" action card into the thread
       if (product) {
         setMessagesById((currentMessages) => {
           const currentThread = currentMessages[convIdToUse] ?? [];
-          // Avoid duplicating if it's already the last message
           const lastMsg = currentThread[currentThread.length - 1];
-          if (lastMsg && lastMsg.type === "send_product_action" && lastMsg.content.productId === product.id) {
+
+          if (
+            lastMsg &&
+            lastMsg.type === "send_product_action" &&
+            lastMsg.content.productId === product.id
+          ) {
             return currentMessages;
           }
-          
-          const transientMsg = {
-            id: `transient-${Date.now()}`,
-            type: "send_product_action",
-            sender: "seller",
-            content: {
-              productId: product.id,
-              title: product.title,
-              image: product.images?.[0],
-              price: product.price?.current,
-              buttonLabel: "Send Product"
-            }
-          };
 
-          return {
-            ...currentMessages,
-            [convIdToUse]: [...currentThread, transientMsg]
-          };
+          return withThreadUpdate(currentMessages, convIdToUse, (t) => [
+            ...t,
+            buildProductActionMessage(product),
+          ]);
         });
       }
     };
-    
+
     window.addEventListener('openChat', handleOpenChat);
     return () => window.removeEventListener('openChat', handleOpenChat);
   }, [conversations]);
@@ -163,20 +357,20 @@ export default function MessagesWidget({
 
   const handleAction = async (actionType, message) => {
     if (actionType === 'send_product' && selectedId) {
-      setMessagesById((currentMessages) => ({
-        ...currentMessages,
-        [selectedId]: (currentMessages[selectedId] ?? []).filter(m => m.id !== message.id),
-      }));
+      setMessagesById((currentMessages) =>
+        withThreadUpdate(currentMessages, selectedId, (t) =>
+          t.filter((m) => m.id !== message.id)
+        )
+      );
 
       // Call the mock backend service to send it
       const response = await sendProductToSeller(selectedId, message.content.productId, message.content);
-      
+
       if (response.success) {
         // Add the returned permanent product card message
-        setMessagesById((currentMessages) => ({
-          ...currentMessages,
-          [selectedId]: [...(currentMessages[selectedId] ?? []), response.message],
-        }));
+        setMessagesById((currentMessages) =>
+          withThreadUpdate(currentMessages, selectedId, (t) => [...t, response.message])
+        );
       }
     }
   };
@@ -186,199 +380,74 @@ export default function MessagesWidget({
 
     if (!messageText || !selectedId) return;
 
-    const newMessage = {
-      id: `local-${crypto.randomUUID()}`,
-      type: "text",
-      sender: "user",
-      content: {
-        message: messageText,
-      },
-    };
-
-    setMessagesById((currentMessages) => ({
-      ...currentMessages,
-      [selectedId]: [...(currentMessages[selectedId] ?? []), newMessage],
-    }));
+    setMessagesById((currentMessages) =>
+      withThreadUpdate(currentMessages, selectedId, (t) => [
+        ...t,
+        buildTextMessage(messageText),
+      ])
+    );
 
     setDraft("");
   };
 
-  const onConversationSelect = (id) => () => handleSelect(id);
   const handleDraftChange = (event) => setDraft(event.target.value);
   const handleDraftKeyDown = (event) => {
     if (event.key === "Enter") handleSend();
   };
 
-  if (!isOpen) return null;
+  if (!isMessageModalOpen) return null;
 
   return (
-      <div
-        className={`mw-modal${selectedId || authState === AUTH_STATES.GUEST ? " mw-modal--chat-active" : ""}`}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Messages"
-      >
-        <aside className="mw-list-panel">
-          <header className="mw-list-header">
-            <img src={messagesEmptyIcon} alt="Messages" />
-            <div className="mw-app-title">Messages</div>
-          </header>
+    <div
+      className={`mw-modal${selectedId || authState === AUTH_STATES.GUEST ? " mw-modal--chat-active" : ""}`}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Messages"
+    >
+      <aside className="mw-list-panel">
+        <header className="mw-list-header">
+          <img src={messagesEmptyIcon} alt="Messages" />
+          <div className="mw-app-title">Messages</div>
+        </header>
 
-          <div className="mw-list-body bg-empty-state">
-            {authState === AUTH_STATES.GUEST ? (
-              <EmptyState />
-            ) : loading ? (
-              <ListSkeleton />
-            ) : error ? (
-              <EmptyState subtitle={error} />
-            ) : conversations.length === 0 ? (
-              <EmptyState
-                icon={<Mail size={40} strokeWidth={1.5} />}
-                subtitle="Once you start a new conversation, you'll see it listed here."
-              />
-            ) : (
-              conversations.map((conversation) => (
-                <button
-                  key={conversation.id}
-                  type="button"
-                  className={`mw-list-item${
-                    conversation.id === selectedId
-                      ? " mw-list-item--active"
-                      : ""
-                  }`}
-                  onClick={onConversationSelect(conversation.id)}
-                >
-                  <Avatar
-                    url={conversation.avatarUrl}
-                    initial={conversation.avatarInitial}
-                    bg={conversation.avatarBg}
-                    size="md"
-                    shape="rounded"
-                  />
+        <div className="mw-list-body bg-empty-state">
+          <ConversationListBody
+            authState={authState}
+            loading={loading}
+            error={error}
+            conversations={conversations}
+            selectedId={selectedId}
+            onSelect={handleSelect}
+          />
+        </div>
+      </aside>
 
-                  <div className="mw-list-item__body">
-                    <div className="mw-list-item__row">
-                      <span className="mw-list-item__name">
-                        {conversation.name}
-                      </span>
-                      <span className="mw-list-item__time">
-                        {conversation.lastMessageTime}
-                      </span>
-                    </div>
+      <section className="mw-chat-panel">
+        <ChatHeader
+          selectedConversation={selectedConversation}
+          onBack={handleBackToList}
+          onClose={onClose}
+        />
 
-                    <div className="mw-list-item__row">
-                      <span className="mw-list-item__preview">
-                        {conversation.lastMessage}
-                      </span>
+        <div className="mw-thread" ref={threadRef}>
+          <ChatThreadBody
+            selectedConversation={selectedConversation}
+            loading={loading}
+            error={error}
+            thread={thread}
+            onAction={handleAction}
+          />
+        </div>
 
-                      {conversation.unreadCount > 0 && (
-                        <span className="mw-badge">
-                          {conversation.unreadCount}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </button>
-              ))
-            )}
-          </div>
-        </aside>
-
-        <section className="mw-chat-panel">
-          <header className="mw-chat-header">
-            {selectedConversation && (
-              <button
-                type="button"
-                className="mw-icon-btn mw-only-mobile"
-                onClick={handleBackToList}
-                aria-label="Back to conversations"
-              >
-                <ArrowLeft size={18} />
-              </button>
-            )}
-
-            <span className="mw-chat-header-title">
-              {selectedConversation?.name ?? "Daraz"}
-            </span>
-
-            <button
-              type="button"
-              className="mw-icon-btn"
-              onClick={onClose}
-              aria-label="Close messages"
-            >
-              <X size={18} />
-            </button>
-          </header>
-
-          <div className="mw-thread" ref={threadRef}>
-            {!selectedConversation ? (
-              <EmptyState
-                icon={<Mail size={40} strokeWidth={1.5} />}
-                title="Use the App for exclusive offers!"
-                subtitle="Once you start a new conversation, you'll see it listed here."
-                footer={
-                  <button
-                    type="button"
-                    className="mw-link-button"
-                    onClick={() => window.dispatchEvent(new CustomEvent('openAuth', { detail: { mode: 'login' } }))}
-                  >
-                    Login /Sign up
-                  </button>
-                }
-              />
-            ) : loading ? (
-              <ThreadSkeleton />
-            ) : error ? (
-              <EmptyState subtitle={error} />
-            ) : thread.length === 0 ? (
-              <EmptyState subtitle="No messages in this conversation yet." />
-            ) : (
-              thread.map((message) => (
-                <MessageRenderer key={message.id} message={message} onAction={handleAction} />
-              ))
-            )}
-          </div>
-
-          {selectedConversation && (
-            <footer className="mw-input-bar">
-              <button
-                type="button"
-                className="mw-icon-btn mw-icon-btn--circle"
-                aria-label="Attach"
-              >
-                <Plus size={18} />
-              </button>
-
-              <div className="mw-input-pill">
-                <input
-                  type="text"
-                  value={draft}
-                  onChange={handleDraftChange}
-                  onKeyDown={handleDraftKeyDown}
-                  placeholder="Type a message"
-                  dir="auto"
-                  aria-label="Message"
-                />
-                <Smile
-                  size={18}
-                  className="mw-input-pill__emoji"
-                  aria-hidden="true"
-                />
-              </div>
-
-              <button
-                type="button"
-                className="mw-icon-btn"
-                onClick={handleSend}
-                disabled={!draft.trim()}
-                aria-label="Send message"
-              >
-                <Send size={18} />
-              </button>
-            </footer>
-          )}
-        </section>
-      </div>
+        {selectedConversation && (
+          <MessageInputBar
+            draft={draft}
+            onChange={handleDraftChange}
+            onKeyDown={handleDraftKeyDown}
+            onSend={handleSend}
+          />
+        )}
+      </section>
+    </div>
   );
 }

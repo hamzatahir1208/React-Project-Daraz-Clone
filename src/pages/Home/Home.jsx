@@ -1,10 +1,27 @@
+import { useState, useEffect } from 'react';
+import { usePageMeta } from "../../hooks/usePageMeta";
 import { HeroSwiper, FlashSale, Categories, JustForYou, NavToTop } from '../../components';
 import { SECTIONS, EXTERNAL_URLS } from '../../constants';
 import heroLogo from '../../assets/images/hero-logo.jpg';
 import starIcon from '../../assets/images/star.png';
+import {getSlidesData} from '../../services/homeService'
 import './Home.css';
 
 function Home() {
+
+  const [swiperSlides, setSwiperSlides] = useState([]);
+
+  useEffect(() => {
+    getSlidesData().then((data) => {
+      setSwiperSlides(data);
+    });
+  }, []);
+
+  usePageMeta(
+    "Online Shopping in Pakistan: Fashion, Electronics & Groceries - Daraz.pk",
+    "/images/home-fav-icon.ico"
+  );
+
   return (
     <section id={SECTIONS.CONTENT} className="home-main-section px-lg-0 px-3">
       <div className="home-page">
@@ -14,7 +31,9 @@ function Home() {
               <div className="hero-section">
                 <div className="hero-container">
                   <div className="hero-row">
-                    <HeroSwiper />
+                    <HeroSwiper 
+                      slideData={swiperSlides}
+                    />
 
                     <div className="pc-download-module">
                       {/* Header */}
