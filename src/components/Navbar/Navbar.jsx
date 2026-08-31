@@ -4,7 +4,8 @@ import LoginModal from "../LoginModal/LoginModal";
 import './Navbar.css';
 import logo from "../../assets/logo.png";
 import CategoryMenu from "../CategoryMenu/CategoryMenu";
-import { MODAL_MODES, ROUTES } from "../../constants";
+import NavList from "./NavList";
+import { MODAL_MODES, HOME_ROUTE } from "../../constants";
 import { searchIcon, hamburgerIcon, cartIcon, arrowDownIcon } from "../../assets/icons";
 import { useAuth } from "../../context";
 
@@ -66,19 +67,7 @@ export default function Navbar({ isHomePage = false }) {
         };
     }, [isHomePage]);
 
-    // Close user dropdown on outside click
-    useEffect(() => {
-        const handleClickOutside = (e) => {
-            if (userDropdownRef.current && !userDropdownRef.current.contains(e.target)) {
-                setUserDropdownOpen(false);
-            }
-        };
 
-        document.addEventListener('mousedown', handleClickOutside);
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-        };
-    }, []);
 
     // Global listener for opening auth modal from other components
     useEffect(() => {
@@ -114,107 +103,80 @@ export default function Navbar({ isHomePage = false }) {
         logout();
     };
 
-    useEffect(() => {
-        if (isLoginModalOpen) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = '';
-        }
 
-        return () => {
-            document.body.style.overflow = '';
-        };
-    }, [isLoginModalOpen]);
+
+
+    const dropdownItems = [
+        { label: 'Manage My Account', href: '#account', icon: 'bi bi-emoji-smile', linkClassName: 'dz-user-dropdown__item d-flex align-items-center' },
+        { label: 'My Orders', href: '#orders', icon: 'bi bi-box-seam', linkClassName: 'dz-user-dropdown__item d-flex align-items-center' },
+        { label: 'My Wishlist & Followed Stores', href: '#wishlist', icon: 'bi bi-heart', linkClassName: 'dz-user-dropdown__item d-flex align-items-center' },
+        { label: 'My Reviews', href: '#reviews', icon: 'bi bi-star', linkClassName: 'dz-user-dropdown__item d-flex align-items-center' },
+        { label: 'My Returns & Cancellations', href: '#returns', icon: 'bi bi-x-circle', linkClassName: 'dz-user-dropdown__item d-flex align-items-center' },
+        { label: 'Logout', isButton: true, onClick: handleLogout, icon: 'bi bi-box-arrow-right', linkClassName: 'dz-user-dropdown__item dz-user-dropdown__logout d-flex align-items-center border-0 bg-transparent w-100 text-start' },
+    ];
+
+    const topbarItems = [
+        { label: 'SAVE MORE ON APP', href: '#save-more', liClassName: 'd-lg-block d-none' },
+        { label: 'SELL ON DARAZ', href: '#sell', liClassName: 'd-lg-block d-none' },
+        { label: 'HELP & SUPPORT', href: '#help', liClassName: 'd-lg-block d-none' },
+        isAuthenticated ? {
+            customNode: (
+                <li className="d-lg-block d-none position-relative dz-user-dropdown" ref={userDropdownRef}>
+                    <button
+                        type="button"
+                        className="dz-topbar__user-btn d-flex align-items-center bg-transparent border-0 p-0"
+                        onClick={toggleUserDropdown}
+                        aria-expanded={userDropdownOpen}
+                    >
+                        <span className="dz-topbar__user-name">
+                            {user?.name ? `${user.name}'S ACCOUNT` : `${user?.username?.toUpperCase() || 'USER'}'S ACCOUNT`}
+                        </span>
+                    </button>
+
+                    {userDropdownOpen && (
+                        <>
+                            <div 
+                                className="dz-user-dropdown__overlay" 
+                                style={{position: 'fixed', top: 0, right: 0, bottom: 0, left: 0, zIndex: 9998}} 
+                                onClick={() => setUserDropdownOpen(false)}
+                            />
+                            <div className="dz-user-dropdown__menu shadow">
+                                <NavList items={dropdownItems} ulClassName="list-unstyled mb-0" />
+                            </div>
+                        </>
+                    )}
+                </li>
+            )
+        } : null,
+        !isAuthenticated ? { label: 'LOGIN', href: '#login', onClick: handleLoginClick, liClassName: 'd-lg-block d-none' } : null,
+        !isAuthenticated ? { label: 'SIGN UP', href: '#signup', onClick: handleRegisterClick, liClassName: 'd-lg-block d-none' } : null,
+        { label: 'زبان تبدیل کریں', href: '#lang', liClassName: 'd-lg-block d-none' }
+    ].filter(Boolean);
+
+    const mobileItems = [
+        { label: 'Save More on App', href: '#save-more' },
+        { label: 'Cart', href: '#cart' },
+        { label: 'Sell on Daraz', href: '#sell' },
+        { label: 'Help & Support', href: '#help' },
+        ...(isAuthenticated ? [
+            { label: user?.name ? `${user.name}'s Account` : `${user?.username}'s Account`, href: '#account', linkClassName: 'fw-bold' },
+            { label: 'My Orders', href: '#orders', onClick: () => setMobileMenuOpen(false) },
+            { label: 'My Wishlist & Followed Stores', href: '#wishlist', onClick: () => setMobileMenuOpen(false) },
+            { label: 'Logout', isButton: true, onClick: handleLogout, linkClassName: 'bg-transparent border-0 p-0 text-white text-start w-100 fw-medium' },
+        ] : [
+            { label: 'Login', href: '#login', onClick: handleLoginClick },
+            { label: 'Sign Up', href: '#signup', onClick: handleRegisterClick },
+        ]),
+        { label: 'زبان تبدیل کریں', href: '#lang' },
+    ];
 
     return (
         <>
+            {isLoginModalOpen && <style>{`body { overflow: hidden !important; }`}</style>}
             <header className="dz-header sticky-top">
                 <div className={`dz-topbar ${isScrolled ? "dz-topbar--hidden" : ""}`}>
                     <div className="container-fluid g-0 px-6">
-                        <ul className="dz-topbar__links d-flex justify-content-end align-items-center list-unstyled mb-0 gap-lg-0 gap-md-4 gap-3 g-0">
-                            <li className="d-lg-block d-none">
-                                <a href="#save-more">SAVE MORE ON APP</a>
-                            </li>
-                            <li className="d-lg-block d-none">
-                                <a href="#sell">SELL ON DARAZ</a>
-                            </li>
-                            <li className="d-lg-block d-none">
-                                <a href="#help">HELP &amp; SUPPORT</a>
-                            </li>
-                            {isAuthenticated ? (
-                                <li className="d-lg-block d-none position-relative dz-user-dropdown" ref={userDropdownRef}>
-                                    <button
-                                        type="button"
-                                        className="dz-topbar__user-btn d-flex align-items-center bg-transparent border-0 p-0"
-                                        onClick={toggleUserDropdown}
-                                        aria-expanded={userDropdownOpen}
-                                    >
-                                        <span className="dz-topbar__user-name">
-                                            {user?.name ? `${user.name}'S ACCOUNT` : `${user?.username?.toUpperCase() || 'USER'}'S ACCOUNT`}
-                                        </span>
-                                    </button>
-
-                                    {userDropdownOpen && (
-                                        <div className="dz-user-dropdown__menu shadow">
-                                            <ul className="list-unstyled mb-0">
-                                                <li>
-                                                    <a href="#account" className="dz-user-dropdown__item d-flex align-items-center">
-                                                        <i className="bi bi-emoji-smile me-2"></i>
-                                                        <span>Manage My Account</span>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="#orders" className="dz-user-dropdown__item d-flex align-items-center">
-                                                        <i className="bi bi-box-seam me-2"></i>
-                                                        <span>My Orders</span>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="#wishlist" className="dz-user-dropdown__item d-flex align-items-center">
-                                                        <i className="bi bi-heart me-2"></i>
-                                                        <span>My Wishlist & Followed Stores</span>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="#reviews" className="dz-user-dropdown__item d-flex align-items-center">
-                                                        <i className="bi bi-star me-2"></i>
-                                                        <span>My Reviews</span>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="#returns" className="dz-user-dropdown__item d-flex align-items-center">
-                                                        <i className="bi bi-x-circle me-2"></i>
-                                                        <span>My Returns &amp; Cancellations</span>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <button
-                                                        type="button"
-                                                        className="dz-user-dropdown__item dz-user-dropdown__logout d-flex align-items-center border-0 bg-transparent w-100 text-start"
-                                                        onClick={handleLogout}
-                                                    >
-                                                        <i className="bi bi-box-arrow-right me-2"></i>
-                                                        <span>Logout</span>
-                                                    </button>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                    )}
-                                </li>
-                            ) : (
-                                <>
-                                    <li className="d-lg-block d-none">
-                                        <a href="#login" onClick={handleLoginClick}>LOGIN</a>
-                                    </li>
-                                    <li className="d-lg-block d-none">
-                                        <a href="#signup" onClick={handleRegisterClick}>SIGN UP</a>
-                                    </li>
-                                </>
-                            )}
-                            <li className="d-lg-block d-none">
-                                <a href="#lang">زبان تبدیل کریں</a>
-                            </li>
-                        </ul>
+                        <NavList items={topbarItems} ulClassName="dz-topbar__links d-flex justify-content-end align-items-center list-unstyled mb-0 gap-lg-0 gap-md-4 gap-3 g-0" />
                     </div>
                 </div>
 
@@ -222,7 +184,7 @@ export default function Navbar({ isHomePage = false }) {
                     <div className="container-fluid g-0">
                         <div className="dz-navbar__inner d-flex align-items-center gap-2 gap-lg-0 g-0 px-6">
                             <div className="logo_wrapper">
-                                <Link to={ROUTES.HOME} className="dz-navbar__logo d-flex align-items-center gap-2 flex-shrink-0">
+                                <Link to={HOME_ROUTE} className="dz-navbar__logo d-flex align-items-center gap-2 flex-shrink-0">
                                     <img src={logo} alt="Logo" height="40" />
                                 </Link>
                             </div>
@@ -269,55 +231,14 @@ export default function Navbar({ isHomePage = false }) {
                                     <img src={hamburgerIcon} alt="Menu" width="22" height="22" />
                                 </button>
 
-                                <Link to={ROUTES.HOME} className="dz-navbar_cart d-flex align-items-center d-none d-lg-block" aria-label="Cart">
+                                <Link to={HOME_ROUTE} className="dz-navbar_cart d-flex align-items-center d-none d-lg-block" aria-label="Cart">
                                     <img src={cartIcon} alt="Cart" width="30" height="30" />
                                 </Link>
                             </div>
                         </div>
 
                         {mobileMenuOpen && (
-                            <ul className="dz-navbar_mobileLinks text-decoration-none d-lg-none list-unstyled d-flex flex-column gap-2 pt-2 pb-3 mb-0 border-top border-white border-opacity-25">
-                                <li>
-                                    <a href="#save-more">Save More on App</a>
-                                </li>
-                                <li>
-                                    <a href="#cart">Cart</a>
-                                </li>
-                                <li>
-                                    <a href="#sell">Sell on Daraz</a>
-                                </li>
-                                <li>
-                                    <a href="#help">Help &amp; Support</a>
-                                </li>
-                                {isAuthenticated ? (
-                                    <>
-                                        <li>
-                                            <a href="#account" className="fw-bold">{user?.name ? `${user.name}'s Account` : `${user?.username}'s Account`}</a>
-                                        </li>
-                                        <li>
-                                            <a href="#orders" onClick={() => setMobileMenuOpen(false)}>My Orders</a>
-                                        </li>
-                                        <li>
-                                            <a href="#wishlist" onClick={() => setMobileMenuOpen(false)}>My Wishlist &amp; Followed Stores</a>
-                                        </li>
-                                        <li>
-                                            <a href="#logout" onClick={handleLogout}>Logout</a>
-                                        </li>
-                                    </>
-                                ) : (
-                                    <>
-                                        <li>
-                                            <a href="#login" onClick={handleLoginClick}>Login</a>
-                                        </li>
-                                        <li>
-                                            <a href="#signup" onClick={handleRegisterClick}>Sign Up</a>
-                                        </li>
-                                    </>
-                                )}
-                                <li>
-                                    <a href="#lang">زبان تبدیل کریں</a>
-                                </li>
-                            </ul>
+                            <NavList items={mobileItems} ulClassName="dz-navbar_mobileLinks text-decoration-none d-lg-none list-unstyled d-flex flex-column gap-2 pt-2 pb-3 mb-0 border-top border-white border-opacity-25" />
                         )}
                     </div>
                 </nav>

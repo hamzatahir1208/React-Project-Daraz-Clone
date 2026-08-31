@@ -419,3 +419,22 @@
 .login-whatsapp-btn:hover {
   background-color: #d05813;
 }
+.login-field-error {
+  color: #ff4747;
+  font-size: 12px;
+  margin-top: 4px;
+  text-align: left;
+}
+
+.login-form-error {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.login-field-input.has-error {
+  border-color: #ff4747;
+}
+
+.login-field-input.has-error:focus {
+  border-color: #ff4747;
+}

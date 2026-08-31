@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { getAllCategories } from '../../services/categoryService';
-import { SECTIONS, ROUTES } from '../../constants';
+import { CATEGORIES_PAGE_ROUTE } from '../../constants';
 import './Categories.css';
 
 export default function Categories() {
@@ -14,7 +14,7 @@ export default function Categories() {
   }, []);
 
   return (
-    <section id={SECTIONS.CATEGORIES} className="categories-section">
+    <section id={"categories"} className="categories-section">
       <div className="container p-0">
         <div className="categories-header">
           <h2 className="categories-title">Categories</h2>
@@ -24,7 +24,7 @@ export default function Categories() {
             {categories.map((cat) => (
               <Link
                 key={cat.id}
-                to={`${ROUTES.CATEGORIES_PREFIX}${cat.id}`}
+                to={`${CATEGORIES_PAGE_ROUTE}${cat.id}`}
                 className="category-item-card text-decoration-none"
               >
                 <div className="category-image-wrap">

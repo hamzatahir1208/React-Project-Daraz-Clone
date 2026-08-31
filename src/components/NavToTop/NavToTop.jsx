@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { SECTIONS } from '../../constants';
 import './NavToTop.css';
 
 const NAV_TO_TOP = {
@@ -10,9 +9,9 @@ const NAV_TO_TOP = {
 };
 
 const navItems = [
-  { id: SECTIONS.FLASH_SALE, label: 'Flash Sale', icon: 'bi-fire' },
-  { id: SECTIONS.CATEGORIES, label: 'Categories', icon: 'bi-grid-3x3-gap-fill' },
-  { id: SECTIONS.JUST_FOR_YOU, label: 'Just For You', icon: 'bi-person' },
+  { id: "flash-sale", label: 'Flash Sale', icon: 'bi-fire' },
+  { id: "categories", label: 'Categories', icon: 'bi-grid-3x3-gap-fill' },
+  { id: "justForYou", label: 'Just For You', icon: 'bi-person' },
 ];
 
 const NavToTop = () => {

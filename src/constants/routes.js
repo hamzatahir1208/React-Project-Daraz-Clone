@@ -1,13 +1,4 @@
-export const ROUTES = {
-  HOME: '/',
-  PRODUCT_DETAIL: 'product/:id',
-  PRODUCT_PREFIX: '/product/',
-  CATEGORIES_PREFIX: '#'
-};
-
-export const SECTIONS = {
-  CONTENT: 'content',
-  FLASH_SALE: 'flash-sale',
-  CATEGORIES: 'categories',
-  JUST_FOR_YOU: 'justForYou',
-};
+export const HOME_ROUTE = '/';
+export const PRODUCT_DETAIL_ROUTE = 'product/:id';
+export const PRODUCT_PAGE_ROUTE = '/product/';
+export const CATEGORIES_PAGE_ROUTE = '#';

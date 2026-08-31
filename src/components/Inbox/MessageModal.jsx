@@ -50,8 +50,10 @@ const buildProductActionMessage = (product) => ({
   content: {
     productId: product.id,
     title: product.title,
-    image: product.images?.[0],
-    price: product.price?.current,
+    image: product.image || (product.images && product.images[0]),
+    price: product.discountPrice ? `Rs. ${product.discountPrice}` : `Rs. ${product.price}`,
+    originalPrice: product.discountPrice ? `Rs. ${product.price}` : "",
+    discountLabel: product.discountPercent ? `${product.discountPercent}%` : "",
     buttonLabel: "Send Product",
   },
 });
@@ -172,7 +174,7 @@ function ChatThreadBody({ selectedConversation, loading, error, thread, onAction
         icon={<Mail size={40} strokeWidth={1.5} />}
         title="Use the App for exclusive offers!"
         subtitle="Once you start a new conversation, you'll see it listed here."
-        footer={
+        bottomSection={
           <button
             type="button"
             className="mw-link-button"
@@ -267,11 +269,36 @@ export default function MessagesWidget({
       const { conversations: nextConversations, messagesById: nextMessagesById } =
         normalizeMessagesData(data);
 
-      setConversations(nextConversations);
-      setMessagesById(nextMessagesById);
-      setSelectedId((currentId) => {
-        const hasCurrent = nextConversations.some(({ id }) => id === currentId);
-        return hasCurrent ? currentId : nextConversations[0]?.id ?? null;
+      setConversations((prevConvs) => {
+        // preserve transient conversations that aren't in the fetched data
+        const prevTransient = prevConvs.filter(c => !nextConversations.find(nc => nc.id === c.id));
+        const combinedConvs = [...prevTransient, ...nextConversations];
+        
+        setMessagesById((prevMsgs) => {
+          const combinedMsgs = { ...nextMessagesById };
+          
+          // preserve transient product cards in fetched conversations
+          Object.keys(combinedMsgs).forEach(id => {
+             const transientMsg = (prevMsgs[id] || []).find(m => m.type === "send_product_action");
+             if (transientMsg) {
+                 combinedMsgs[id] = [...combinedMsgs[id], transientMsg];
+             }
+          });
+          
+          // preserve messages for transient conversations
+          prevTransient.forEach(c => {
+             combinedMsgs[c.id] = prevMsgs[c.id] || [];
+          });
+          
+          return combinedMsgs;
+        });
+
+        setSelectedId((currentId) => {
+          const hasCurrent = combinedConvs.some(({ id }) => id === currentId);
+          return hasCurrent ? currentId : combinedConvs[0]?.id ?? null;
+        });
+
+        return combinedConvs;
       });
     } catch (loadError) {
       console.error("Failed to load messages:", loadError);

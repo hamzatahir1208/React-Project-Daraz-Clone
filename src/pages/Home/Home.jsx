@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
 import { usePageMeta } from "../../hooks/usePageMeta";
-import { HeroSwiper, FlashSale, Categories, JustForYou, NavToTop } from '../../components';
-import { SECTIONS, EXTERNAL_URLS } from '../../constants';
+import { Swiper, FlashSale, Categories, JustForYou, NavToTop } from '../../components';
+import { EXTERNAL_URLS, SWIPER_AUTOPLAY_CONFIG, SWIPER_NAVIGATION_CONFIG, SWIPER_PAGINATION_CONFIG, HOME_PAGE_META, DOWNLOAD_MODULE } from '../../constants';
 import heroLogo from '../../assets/images/hero-logo.jpg';
 import starIcon from '../../assets/images/star.png';
 import {getSlidesData} from '../../services/homeService'
 import './Home.css';
+import '../../components/Swiper/heroSwiper.css';
 
 function Home() {
 
@@ -18,12 +19,12 @@ function Home() {
   }, []);
 
   usePageMeta(
-    "Online Shopping in Pakistan: Fashion, Electronics & Groceries - Daraz.pk",
-    "/images/home-fav-icon.ico"
+    HOME_PAGE_META.TITLE,
+    HOME_PAGE_META.FAVICON
   );
 
   return (
-    <section id={SECTIONS.CONTENT} className="home-main-section px-lg-0 px-3">
+    <section id={"content"} className="home-main-section px-lg-0 px-3">
       <div className="home-page">
         <div className='view'>
           <div className="scrollview">
@@ -31,8 +32,22 @@ function Home() {
               <div className="hero-section">
                 <div className="hero-container">
                   <div className="hero-row">
-                    <HeroSwiper 
-                      slideData={swiperSlides}
+                    <Swiper
+                      slides={swiperSlides}
+                      autoplay={SWIPER_AUTOPLAY_CONFIG}
+                      loop={true}
+                      navigation={SWIPER_NAVIGATION_CONFIG}
+                      pagination={SWIPER_PAGINATION_CONFIG}
+                      wrapperClassName="hero-swiper-wrap"
+                      prevButtonClassName="swiper-button-prev"
+                      nextButtonClassName="swiper-button-next"
+                      renderSlide={(slide, index) => (
+                        <img
+                          src={slide}
+                          alt={`slide-${index}`}
+                          loading="lazy"
+                        />
+                      )}
                     />
 
                     <div className="pc-download-module">
@@ -41,7 +56,7 @@ function Home() {
                         <div className="logo">
                           <img src={heroLogo} alt="Daraz App Logo" />
                         </div>
-                        <span className="title two-line-clamp">TRY DARAZ APP</span>
+                        <span className="title two-line-clamp">{DOWNLOAD_MODULE.TITLE}</span>
                       </div>
 
                       {/* Content */}
@@ -52,10 +67,10 @@ function Home() {
                             alt="star"
                             className='score-img'
                           />
-                          <span className="rated-txt">4.8 Rated</span>
+                          <span className="rated-txt">{DOWNLOAD_MODULE.RATING_TEXT}</span>
                         </div>
                         <div className="enjoy-tips-wrap">
-                          <span className="enjoy-tips two-line-clamp">Download the App now</span>
+                          <span className="enjoy-tips two-line-clamp">{DOWNLOAD_MODULE.TIPS}</span>
                         </div>
                         <div className="free-voucher-icons">
                           <div className="icon-item">
@@ -65,7 +80,7 @@ function Home() {
                                 alt="Free Shipping"
                               />
                             </div>
-                            <span className="txt two-line-clamp">Free Shipping</span>
+                            <span className="txt two-line-clamp">{DOWNLOAD_MODULE.FREE_SHIPPING}</span>
                           </div>
                           <div className="icon-item">
                             <div className="badge">
@@ -74,7 +89,7 @@ function Home() {
                                 alt="Exclusive Vouchers"
                               />
                             </div>
-                            <span className="txt two-line-clamp">Exclusive Vouchers</span>
+                            <span className="txt two-line-clamp">{DOWNLOAD_MODULE.EXCLUSIVE_VOUCHERS}</span>
                           </div>
                         </div>
                       </div>
@@ -100,7 +115,7 @@ function Home() {
                             ></a>
                           </div>
                         </div>
-                        <span className="download-tips two-line-clamp">Download the App Now!</span>
+                        <span className="download-tips two-line-clamp">{DOWNLOAD_MODULE.TIPS_BOTTOM}</span>
                       </div>
                     </div>
 
@@ -115,14 +130,14 @@ function Home() {
                     <div className="dl-header-info">
                       <img src={heroLogo} alt="Daraz App Logo" className="mobile-app-logo" />
                       <div className="dl-title-group">
-                        <span className="title fw-semibold">TRY DARAZ APP</span>
-                        <span className="subtitle">Best shopping experience</span>
+                        <span className="title fw-semibold">{DOWNLOAD_MODULE.TITLE}</span>
+                        <span className="subtitle">{DOWNLOAD_MODULE.SUBTITLE}</span>
                       </div>
                     </div>
 
                     <div className="dl-rating">
                       <i className="bi bi-star-fill"></i>
-                      <span className="rated-txt">4.8</span>
+                      <span className="rated-txt">{DOWNLOAD_MODULE.RATING_SCORE}</span>
                     </div>
                   </div>
 
@@ -134,7 +149,7 @@ function Home() {
                         alt="Free Shipping"
                         className="mobile-feature-icon"
                       />
-                      <span className="txt">Free Shipping</span>
+                      <span className="txt">{DOWNLOAD_MODULE.FREE_SHIPPING}</span>
                     </div>
 
                     <div className="dl-chip">
@@ -143,7 +158,7 @@ function Home() {
                         alt="Exclusive Vouchers"
                         className="mobile-feature-icon"
                       />
-                      <span className="txt">Exclusive Vouchers</span>
+                      <span className="txt">{DOWNLOAD_MODULE.EXCLUSIVE_VOUCHERS}</span>
                     </div>
                   </div>
 

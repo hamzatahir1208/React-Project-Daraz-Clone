@@ -15,7 +15,7 @@ export default function LoginModal({ isLoginModalOpen = false, onClose = () => {
   const [isClosing, setIsClosing] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [errors, setErrors] = useState({ account: '', password: '', form: '' });
+  const [errors, setErrors] = useState({ account: '', password: '', phone: '', form: '' });
   const [formData, setFormData] = useState({
     account: '',
     password: '',
@@ -33,9 +33,35 @@ export default function LoginModal({ isLoginModalOpen = false, onClose = () => {
     if (e.target !== e.currentTarget) return;
     if (isClosing) {
       setIsClosing(false);
-      setErrors({ account: '', password: '', form: '' });
+      setErrors({ account: '', password: '', phone: '', form: '' });
       onClose();
     }
+  };
+
+  const validateField = (name, value) => {
+    let error = '';
+    const trimmed = (value || '').trim();
+    if (name === 'account') {
+      if (!trimmed) {
+        error = 'Please enter your Email.';
+      } else {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(trimmed)) {
+          error = 'Please enter a valid email address.';
+        }
+      }
+    } else if (name === 'password') {
+      if (!value) {
+        error = 'Please enter your password.';
+      } else if (value.length < 6) {
+        error = 'Password must be at least 6 characters.';
+      }
+    } else if (name === 'phone') {
+      if (!trimmed) {
+        error = 'Please enter your phone number.';
+      }
+    }
+    return error;
   };
 
   const handleChange = (e) => {
@@ -46,28 +72,24 @@ export default function LoginModal({ isLoginModalOpen = false, onClose = () => {
     }
   };
 
+  const handleBlur = (e) => {
+    const { name, value } = e.target;
+    const error = validateField(name, value);
+    setErrors((prev) => ({ ...prev, [name]: error }));
+  };
+
   const validatePasswordForm = () => {
-    const newErrors = {};
-    const account = (formData.account || '').trim();
-    const password = formData.password || '';
+    const accountError = validateField('account', formData.account);
+    const passwordError = validateField('password', formData.password);
+    
+    setErrors(prev => ({ ...prev, account: accountError, password: passwordError }));
+    return !accountError && !passwordError;
+  };
 
-    if (!account) {
-      newErrors.account = 'Please enter your Phone or Email.';
-    } else if (account.includes('@')) {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(account)) {
-        newErrors.account = 'Please enter a valid email address.';
-      }
-    }
-
-    if (!password) {
-      newErrors.password = 'Please enter your password.';
-    } else if (password.length < 6) {
-      newErrors.password = 'Password must be at least 6 characters.';
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+  const validatePhoneForm = () => {
+    const phoneError = validateField('phone', formData.phone);
+    setErrors(prev => ({ ...prev, phone: phoneError }));
+    return !phoneError;
   };
 
   const handlePasswordSubmit = async (e) => {
@@ -87,30 +109,18 @@ export default function LoginModal({ isLoginModalOpen = false, onClose = () => {
 
   const handlePhoneSubmit = async (e) => {
     e.preventDefault();
-    const phone = (formData.phone || '').trim();
-    if (!phone) {
-      setErrors({ account: 'Please enter your phone number.' });
-      return;
-    }
-    try {
-      setIsSubmitting(true);
-      await login(phone, 'phone-login');
-      handleClose();
-    } catch (err) {
-      setErrors((prev) => ({ ...prev, form: err.message || 'Login failed. Please try again.' }));
-    } finally {
-      setIsSubmitting(false);
-    }
+    // Do nothing for phone number for now as per instructions
+    return;
   };
 
   const handleContainerClick = (e) => e.stopPropagation();
   const selectPasswordTab = () => {
     setActiveTab(MODAL_TABS.PASSWORD);
-    setErrors({ account: '', password: '', form: '' });
+    setErrors({ account: '', password: '', phone: '', form: '' });
   };
   const selectPhoneTab = () => {
     setActiveTab(MODAL_TABS.PHONE);
-    setErrors({ account: '', password: '', form: '' });
+    setErrors({ account: '', password: '', phone: '', form: '' });
   };
   const togglePasswordVisibility = () => setShowPassword((prev) => !prev);
   const preventDefaultAction = (e) => e.preventDefault();
@@ -161,9 +171,10 @@ export default function LoginModal({ isLoginModalOpen = false, onClose = () => {
                   type="text"
                   name="account"
                   className={`login-field-input ${errors.account ? 'has-error' : ''}`}
-                  placeholder="Please enter your Phone or Email"
+                  placeholder="Please enter your Email"
                   value={formData.account}
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   disabled={isSubmitting}
                 />
                 {errors.account && (
@@ -179,6 +190,7 @@ export default function LoginModal({ isLoginModalOpen = false, onClose = () => {
                   placeholder="Please enter your password"
                   value={formData.password}
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   disabled={isSubmitting}
                 />
                 <button
@@ -229,15 +241,17 @@ export default function LoginModal({ isLoginModalOpen = false, onClose = () => {
                 <input
                   type="tel"
                   name="phone"
-                  className="login-field-input login-phone-input"
+                  className={`login-field-input login-phone-input ${errors.phone ? 'has-error' : ''}`}
                   placeholder="Please enter your phone number"
                   value={formData.phone}
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   required
                 />
-              </div>{errors.account && (
-                  <div className="login-field-error">{errors.account}</div>
-                )}
+              </div>
+              {errors.phone && (
+                <div className="login-field-error">{errors.phone}</div>
+              )}
 
               <button type="submit" className="login-whatsapp-btn">
                 <img

@@ -4,7 +4,7 @@ import { useParams, Link } from 'react-router-dom';
 import { getProductById } from '../../services/productService';
 import { getCategoryPath } from '../../services/categoryService';
 import { ProductGallery, DeliveryInfo, SellerInfo, QnaSection, Details, Reviews } from '../../components/ProductDetail';
-import { CONTENT, ROUTES } from '../../constants';
+import { CONTENT, CATEGORIES_PAGE_ROUTE } from '../../constants';
 import { shareIcon, heartIcon } from '../../assets/icons/index';
 import './Product.css';
 
@@ -139,7 +139,7 @@ export default function ProductDetail() {
             {categoryPath.map((category) => (
               <li className="breadcrumb-item" key={category.id}>
                 <Link
-                  to={`${ROUTES.CATEGORIES_PREFIX}${category.slug}`}
+                  to={`${CATEGORIES_PAGE_ROUTE}${category.slug}`}
                   className="text-decoration-none text-secondary"
                 >
                   {category.name}

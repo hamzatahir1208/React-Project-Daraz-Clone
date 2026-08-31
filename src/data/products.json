@@ -1594,5 +1594,2495 @@
         ]
       }
     ]
+  },
+  {
+    "id": 113,
+    "categoryId": "gaming-mice",
+    "title": "High Performance Gaming Mouse RGB Backlit 7 Buttons",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+    "price": 1500,
+    "discountPrice": 850,
+    "discountPercent": "-43",
+    "rating": 4.8,
+    "ratingCount": 124,
+    "brand": "GamerX",
+    "location": "Pakistan",
+    "description": "High precision optical gaming mouse with customizable DPI, 7 programmable buttons, and vibrant RGB lighting.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg"
+    ],
+    "highlights": [
+      "Up to 7200 DPI Optical Tracking Engine",
+      "7 Programmable Macro Buttons",
+      "RGB Chroma Breathing Lighting",
+      "Ergonomic contoured grip design"
+    ],
+    "delivery": {
+      "city": "Karachi",
+      "location": "Sindh, Karachi - Clifton",
+      "fee": 119,
+      "estimatedDays": "2-4 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "6 Months Seller Warranty"
+    },
+    "seller": {
+      "name": "GamerX Official Store",
+      "sellerRating": "97",
+      "shipOnTime": "99",
+      "responseRate": "98",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "GamerX",
+      "SKU": "101928374_PK-3847291",
+      "Interface": "USB Wired",
+      "WhatsInTheBox": "1x Gaming Mouse, 1x User Manual"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-101",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v101-1",
+            "name": "RGB Black",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+            "price": 850,
+            "stock": 45
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 114,
+    "categoryId": "gaming-keyboards",
+    "title": "Mechanical Feel Gaming Keyboard USB Wired LED",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+    "price": 2800,
+    "discountPrice": 1499,
+    "discountPercent": "-46",
+    "rating": 4.7,
+    "ratingCount": 89,
+    "brand": "GamerX",
+    "location": "Pakistan",
+    "description": "Tactile mechanical-feel wired gaming keyboard with multi-zone LED backlighting and durable keycaps.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg"
+    ],
+    "highlights": [
+      "Tactile mechanical switch feeling",
+      "Rainbow LED backlit with breathing mode",
+      "Waterproof & spill-resistant structure"
+    ],
+    "delivery": {
+      "city": "Lahore",
+      "location": "Punjab, Lahore - Model Town",
+      "fee": 149,
+      "estimatedDays": "3-5 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "6 Months Brand Warranty"
+    },
+    "seller": {
+      "name": "GamerX Official Store",
+      "sellerRating": "97",
+      "shipOnTime": "99",
+      "responseRate": "98",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "GamerX",
+      "SKU": "102837492_PK-2938471",
+      "Interface": "USB Wired Braided Cable",
+      "WhatsInTheBox": "1x Mechanical-Feel Keyboard"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-102",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v102-1",
+            "name": "Full Size 104 Keys",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+            "price": 1499,
+            "stock": 20
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 115,
+    "categoryId": "webcams",
+    "title": "HD 1080P Web Camera with Noise Canceller Mic",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+    "price": 3500,
+    "discountPrice": 1999,
+    "discountPercent": "-42",
+    "rating": 4.6,
+    "ratingCount": 56,
+    "brand": "TechVision",
+    "location": "Pakistan",
+    "description": "Full HD 1080p USB webcam with built-in noise reducing microphone, ideal for video conferencing and online classes.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg"
+    ],
+    "highlights": [
+      "Full HD 1080P video calling at 30fps",
+      "Built-in omnidirectional noise cancelling microphone",
+      "Plug and Play USB 2.0 driver-free setup"
+    ],
+    "delivery": {
+      "city": "Karachi",
+      "location": "Sindh, Karachi - North Nazimabad",
+      "fee": 119,
+      "estimatedDays": "2-4 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "3 Months Seller Warranty"
+    },
+    "seller": {
+      "name": "TechVision PK",
+      "sellerRating": "94",
+      "shipOnTime": "96",
+      "responseRate": "93",
+      "isTopSeller": false
+    },
+    "specifications": {
+      "Brand": "TechVision",
+      "SKU": "103948271_PK-3847192",
+      "Resolution": "1920 x 1080",
+      "WhatsInTheBox": "1x USB Webcam, 1x Privacy Cover"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-103",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v103-1",
+            "name": "1080P Black",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+            "price": 1999,
+            "stock": 15
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 116,
+    "categoryId": "wireless-chargers",
+    "title": "Ultra Thin Fast Wireless Charging Pad 15W Max",
+    "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+    "price": 1200,
+    "discountPrice": 699,
+    "discountPercent": "-41",
+    "rating": 4.9,
+    "ratingCount": 210,
+    "brand": "PowerGear",
+    "location": "Pakistan",
+    "description": "Fast 15W wireless charging pad compatible with Qi-enabled smartphones. Sleek ultra-thin aluminum alloy body.",
+    "isFlashSale": false,
+    "images": [
+      "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg"
+    ],
+    "highlights": [
+      "15W Fast charging Qi certified",
+      "Intelligent temperature control protection",
+      "Ultra-thin 5mm aluminum profile"
+    ],
+    "delivery": {
+      "city": "Islamabad",
+      "location": "ICT, Islamabad - G-11 Sector",
+      "fee": 139,
+      "estimatedDays": "3-5 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "6 Months Warranty"
+    },
+    "seller": {
+      "name": "PowerGear Official",
+      "sellerRating": "98",
+      "shipOnTime": "99",
+      "responseRate": "99",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "PowerGear",
+      "SKU": "104928371_PK-4839201",
+      "Input": "9V/2A, 5V/2A",
+      "WhatsInTheBox": "1x Wireless Charger, 1x USB-C Cable"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-104",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v104-1",
+            "name": "Silver Aluminum",
+            "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+            "price": 699,
+            "stock": 60
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 117,
+    "categoryId": "neckband-earphones",
+    "title": "Sport Bluetooth In-Ear Headphones Sweatproof",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+    "price": 2200,
+    "discountPrice": 1150,
+    "discountPercent": "-47",
+    "rating": 4.5,
+    "ratingCount": 78,
+    "brand": "SoundBeat",
+    "location": "Pakistan",
+    "description": "Sweatproof neckband bluetooth earphones engineered for workout stability, deep bass, and clear voice calls.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg"
+    ],
+    "highlights": [
+      "Flexible ergonomic neckband design",
+      "Magnetic earbuds latch together when not in use",
+      "12 Hours continuous music playtime"
+    ],
+    "delivery": {
+      "city": "Karachi",
+      "location": "Sindh, Karachi - Defence Phase 5",
+      "fee": 119,
+      "estimatedDays": "2-4 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "3 Months Seller Warranty"
+    },
+    "seller": {
+      "name": "SoundBeat Audio",
+      "sellerRating": "92",
+      "shipOnTime": "95",
+      "responseRate": "90",
+      "isTopSeller": false
+    },
+    "specifications": {
+      "Brand": "SoundBeat",
+      "SKU": "105928371_PK-1928374",
+      "Playtime": "12 Hours",
+      "WhatsInTheBox": "1x Bluetooth Neckband, 2x Extra Ear Tips"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-105",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v105-1",
+            "name": "Black & Red",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+            "price": 1150,
+            "stock": 35
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 118,
+    "categoryId": "laptop-stands",
+    "title": "Adjustable Laptop Stand Ergonomic Aluminum",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+    "price": 3200,
+    "discountPrice": 1799,
+    "discountPercent": "-43",
+    "rating": 4.8,
+    "ratingCount": 145,
+    "brand": "ErgoDesk",
+    "location": "Pakistan",
+    "description": "Sturdy foldable aluminum alloy laptop stand with adjustable height levels to improve posture and heat dissipation.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg"
+    ],
+    "highlights": [
+      "6 Adjustable height & angle levels",
+      "Premium aluminum alloy with anti-slip silicone pads",
+      "Supports laptops from 10 to 15.6 inches",
+      "Foldable design with free carrying pouch"
+    ],
+    "delivery": {
+      "city": "Lahore",
+      "location": "Punjab, Lahore - Johar Town",
+      "fee": 149,
+      "estimatedDays": "3-5 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "1 Year Manufacturer Warranty"
+    },
+    "seller": {
+      "name": "ErgoDesk Store",
+      "sellerRating": "97",
+      "shipOnTime": "98",
+      "responseRate": "96",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "ErgoDesk",
+      "SKU": "106928371_PK-3847291",
+      "Material": "Aluminum Alloy",
+      "WhatsInTheBox": "1x Laptop Stand, 1x Carrying Pouch"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-106",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v106-1",
+            "name": "Silver Aluminum",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+            "price": 1799,
+            "stock": 45
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 119,
+    "categoryId": "travel-adapters",
+    "title": "Universal Travel Power Adapter Wall Charger",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+    "price": 999,
+    "discountPrice": 499,
+    "discountPercent": "-50",
+    "rating": 4.6,
+    "ratingCount": 92,
+    "brand": "GlobePlug",
+    "location": "Pakistan",
+    "description": "All-in-one international travel plug adapter with dual USB charging ports suitable for over 150 countries.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg"
+    ],
+    "highlights": [
+      "Covers US, EU, UK, AU plug standards",
+      "Dual 2.4A USB ports for phone charging",
+      "Built-in fuse safety protection"
+    ],
+    "delivery": {
+      "city": "Karachi",
+      "location": "Sindh, Karachi - Tariq Road",
+      "fee": 119,
+      "estimatedDays": "2-4 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "Warranty Not Available"
+    },
+    "seller": {
+      "name": "GlobePlug PK",
+      "sellerRating": "93",
+      "shipOnTime": "96",
+      "responseRate": "91",
+      "isTopSeller": false
+    },
+    "specifications": {
+      "Brand": "GlobePlug",
+      "SKU": "107928371_PK-2938471",
+      "Ports": "Dual USB + Universal AC Socket",
+      "WhatsInTheBox": "1x Travel Adapter"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-107",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v107-1",
+            "name": "Universal White",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+            "price": 499,
+            "stock": 50
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 120,
+    "categoryId": "portable-speakers",
+    "title": "Portable Waterproof Bluetooth Speaker Bass",
+    "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+    "price": 4000,
+    "discountPrice": 2199,
+    "discountPercent": "-45",
+    "rating": 4.7,
+    "ratingCount": 168,
+    "brand": "BoomAudio",
+    "location": "Pakistan",
+    "description": "IPX7 waterproof portable speaker delivering 360-degree surround audio and rich bass for outdoor outdoor parties.",
+    "isFlashSale": false,
+    "images": [
+      "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg"
+    ],
+    "highlights": [
+      "IPX7 Waterproof rating (Submersible up to 1 meter)",
+      "Dual passive radiators for punchy bass",
+      "Up to 15 hours playtime on single charge"
+    ],
+    "delivery": {
+      "city": "Multan",
+      "location": "Punjab, Multan - Bosan Road",
+      "fee": 149,
+      "estimatedDays": "3-5 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "6 Months Warranty"
+    },
+    "seller": {
+      "name": "BoomAudio Store",
+      "sellerRating": "95",
+      "shipOnTime": "97",
+      "responseRate": "94",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "BoomAudio",
+      "SKU": "108928371_PK-3948271",
+      "Output Power": "10W RMS",
+      "WhatsInTheBox": "1x Bluetooth Speaker, 1x AUX Cable, 1x Type-C Cable"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-108",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v108-1",
+            "name": "Camouflage",
+            "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+            "price": 2199,
+            "stock": 25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 121,
+    "categoryId": "desk-lamps",
+    "title": "Smart LED Desk Lamp Touch Control Eye-Care",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+    "price": 2500,
+    "discountPrice": 1350,
+    "discountPercent": "-46",
+    "rating": 4.8,
+    "ratingCount": 115,
+    "brand": "Lumina",
+    "location": "Pakistan",
+    "description": "Eye-caring dimmable LED table lamp with multiple brightness modes, flexible neck, and touch control interface.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg"
+    ],
+    "highlights": [
+      "Flicker-free eye protection technology",
+      "3 Color Modes (Warm, Warm White, Cool White)",
+      "Touch sensitive dimmer control"
+    ],
+    "delivery": {
+      "city": "Karachi",
+      "location": "Sindh, Karachi - Gulberg",
+      "fee": 119,
+      "estimatedDays": "2-4 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "6 Months Seller Warranty"
+    },
+    "seller": {
+      "name": "Lumina Home PK",
+      "sellerRating": "96",
+      "shipOnTime": "98",
+      "responseRate": "95",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "Lumina",
+      "SKU": "109928371_PK-4839201",
+      "Bulb Type": "LED 8W",
+      "WhatsInTheBox": "1x Desk Lamp, 1x Power Adapter"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-109",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v109-1",
+            "name": "Pure White",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+            "price": 1350,
+            "stock": 30
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 122,
+    "categoryId": "water-bottles",
+    "title": "Stainless Steel Vacuum Insulated Water Bottle 500ml",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+    "price": 1400,
+    "discountPrice": 799,
+    "discountPercent": "-42",
+    "rating": 4.9,
+    "ratingCount": 240,
+    "brand": "ThermoFlask",
+    "location": "Pakistan",
+    "description": "Double-wall vacuum insulated stainless steel water bottle keeping drinks cold for 24 hours or hot for 12 hours.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg"
+    ],
+    "highlights": [
+      "100% Leakproof BPA-free cap",
+      "Keeps beverage Hot for 12hrs / Cold for 24hrs",
+      "18/8 Food grade stainless steel inner wall"
+    ],
+    "delivery": {
+      "city": "Peshawar",
+      "location": "KPK, Peshawar - University Road",
+      "fee": 149,
+      "estimatedDays": "4-6 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "Warranty Not Available"
+    },
+    "seller": {
+      "name": "ThermoFlask PK",
+      "sellerRating": "98",
+      "shipOnTime": "99",
+      "responseRate": "97",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "ThermoFlask",
+      "SKU": "110928371_PK-2938471",
+      "Capacity": "500ml",
+      "WhatsInTheBox": "1x Vacuum Flask Bottle"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-110",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v110-1",
+            "name": "Matte Black 500ml",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+            "price": 799,
+            "stock": 50
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 123,
+    "categoryId": "kitchen-scales",
+    "title": "Digital Kitchen Food Scale High Precision 5kg",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+    "price": 1800,
+    "discountPrice": 950,
+    "discountPercent": "-47",
+    "rating": 4.7,
+    "ratingCount": 83,
+    "brand": "ChefMaster",
+    "location": "Pakistan",
+    "description": "Precision electronic kitchen scale with LCD display and tare function for accurate cooking and baking measurements.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg"
+    ],
+    "highlights": [
+      "High precision sensor measures up to 5kg in 1g increments",
+      "Tare function zeroes out container weight",
+      "Clear backlit LCD screen"
+    ],
+    "delivery": {
+      "city": "Karachi",
+      "location": "Sindh, Karachi - Bahadurabad",
+      "fee": 119,
+      "estimatedDays": "2-4 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "3 Months Warranty"
+    },
+    "seller": {
+      "name": "Kitchen Essentials Store",
+      "sellerRating": "95",
+      "shipOnTime": "97",
+      "responseRate": "96",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "ChefMaster",
+      "SKU": "111928371_PK-3847291",
+      "Max Capacity": "5000g / 11lbs",
+      "WhatsInTheBox": "1x Kitchen Scale, 2x AAA Batteries"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-111",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v111-1",
+            "name": "Stainless Steel Silver",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+            "price": 950,
+            "stock": 25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 124,
+    "categoryId": "storage-boxes",
+    "title": "Foldable Storage Box Organizer Fabric Bin",
+    "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+    "price": 1100,
+    "discountPrice": 599,
+    "discountPercent": "-45",
+    "rating": 4.6,
+    "ratingCount": 67,
+    "brand": "HomeOrganized",
+    "location": "Pakistan",
+    "description": "Collapsible fabric storage cube bin with reinforced handles, ideal for clothes, toys, and household essentials.",
+    "isFlashSale": false,
+    "images": [
+      "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg"
+    ],
+    "highlights": [
+      "Heavy duty non-woven breathable fabric",
+      "Foldable design saves space when not in use",
+      "Dual sewn-in handles for easy transport"
+    ],
+    "delivery": {
+      "city": "Sialkot",
+      "location": "Punjab, Sialkot - Paris Road",
+      "fee": 139,
+      "estimatedDays": "3-5 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "Warranty Not Available"
+    },
+    "seller": {
+      "name": "HomeOrganized PK",
+      "sellerRating": "92",
+      "shipOnTime": "94",
+      "responseRate": "90",
+      "isTopSeller": false
+    },
+    "specifications": {
+      "Brand": "HomeOrganized",
+      "SKU": "112928371_PK-4839201",
+      "Dimensions": "30cm x 30cm x 30cm",
+      "WhatsInTheBox": "1x Storage Box Organizer"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-112",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v112-1",
+            "name": "Grey Linen 30x30cm",
+            "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+            "price": 599,
+            "stock": 40
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 125,
+    "categoryId": "gaming-mice",
+    "title": "High Performance Gaming Mouse RGB Backlit 7 Buttons",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+    "price": 1500,
+    "discountPrice": 850,
+    "discountPercent": "-43",
+    "rating": 4.8,
+    "ratingCount": 124,
+    "brand": "GamerX",
+    "location": "Pakistan",
+    "description": "High precision optical gaming mouse with customizable DPI, 7 programmable buttons, and vibrant RGB lighting.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg"
+    ],
+    "highlights": [
+      "Up to 7200 DPI Optical Tracking Engine",
+      "7 Programmable Macro Buttons",
+      "RGB Chroma Breathing Lighting",
+      "Ergonomic contoured grip design"
+    ],
+    "delivery": {
+      "city": "Karachi",
+      "location": "Sindh, Karachi - Clifton",
+      "fee": 119,
+      "estimatedDays": "2-4 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "6 Months Seller Warranty"
+    },
+    "seller": {
+      "name": "GamerX Official Store",
+      "sellerRating": "97",
+      "shipOnTime": "99",
+      "responseRate": "98",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "GamerX",
+      "SKU": "101928374_PK-3847291",
+      "Interface": "USB Wired",
+      "WhatsInTheBox": "1x Gaming Mouse, 1x User Manual"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-101",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v101-1",
+            "name": "RGB Black",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+            "price": 850,
+            "stock": 45
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 126,
+    "categoryId": "gaming-keyboards",
+    "title": "Mechanical Feel Gaming Keyboard USB Wired LED",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+    "price": 2800,
+    "discountPrice": 1499,
+    "discountPercent": "-46",
+    "rating": 4.7,
+    "ratingCount": 89,
+    "brand": "GamerX",
+    "location": "Pakistan",
+    "description": "Tactile mechanical-feel wired gaming keyboard with multi-zone LED backlighting and durable keycaps.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg"
+    ],
+    "highlights": [
+      "Tactile mechanical switch feeling",
+      "Rainbow LED backlit with breathing mode",
+      "Waterproof & spill-resistant structure"
+    ],
+    "delivery": {
+      "city": "Lahore",
+      "location": "Punjab, Lahore - Model Town",
+      "fee": 149,
+      "estimatedDays": "3-5 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "6 Months Brand Warranty"
+    },
+    "seller": {
+      "name": "GamerX Official Store",
+      "sellerRating": "97",
+      "shipOnTime": "99",
+      "responseRate": "98",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "GamerX",
+      "SKU": "102837492_PK-2938471",
+      "Interface": "USB Wired Braided Cable",
+      "WhatsInTheBox": "1x Mechanical-Feel Keyboard"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-102",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v102-1",
+            "name": "Full Size 104 Keys",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+            "price": 1499,
+            "stock": 20
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 127,
+    "categoryId": "webcams",
+    "title": "HD 1080P Web Camera with Noise Canceller Mic",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+    "price": 3500,
+    "discountPrice": 1999,
+    "discountPercent": "-42",
+    "rating": 4.6,
+    "ratingCount": 56,
+    "brand": "TechVision",
+    "location": "Pakistan",
+    "description": "Full HD 1080p USB webcam with built-in noise reducing microphone, ideal for video conferencing and online classes.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg"
+    ],
+    "highlights": [
+      "Full HD 1080P video calling at 30fps",
+      "Built-in omnidirectional noise cancelling microphone",
+      "Plug and Play USB 2.0 driver-free setup"
+    ],
+    "delivery": {
+      "city": "Karachi",
+      "location": "Sindh, Karachi - North Nazimabad",
+      "fee": 119,
+      "estimatedDays": "2-4 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "3 Months Seller Warranty"
+    },
+    "seller": {
+      "name": "TechVision PK",
+      "sellerRating": "94",
+      "shipOnTime": "96",
+      "responseRate": "93",
+      "isTopSeller": false
+    },
+    "specifications": {
+      "Brand": "TechVision",
+      "SKU": "103948271_PK-3847192",
+      "Resolution": "1920 x 1080",
+      "WhatsInTheBox": "1x USB Webcam, 1x Privacy Cover"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-103",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v103-1",
+            "name": "1080P Black",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+            "price": 1999,
+            "stock": 15
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 128,
+    "categoryId": "wireless-chargers",
+    "title": "Ultra Thin Fast Wireless Charging Pad 15W Max",
+    "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+    "price": 1200,
+    "discountPrice": 699,
+    "discountPercent": "-41",
+    "rating": 4.9,
+    "ratingCount": 210,
+    "brand": "PowerGear",
+    "location": "Pakistan",
+    "description": "Fast 15W wireless charging pad compatible with Qi-enabled smartphones. Sleek ultra-thin aluminum alloy body.",
+    "isFlashSale": false,
+    "images": [
+      "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg"
+    ],
+    "highlights": [
+      "15W Fast charging Qi certified",
+      "Intelligent temperature control protection",
+      "Ultra-thin 5mm aluminum profile"
+    ],
+    "delivery": {
+      "city": "Islamabad",
+      "location": "ICT, Islamabad - G-11 Sector",
+      "fee": 139,
+      "estimatedDays": "3-5 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "6 Months Warranty"
+    },
+    "seller": {
+      "name": "PowerGear Official",
+      "sellerRating": "98",
+      "shipOnTime": "99",
+      "responseRate": "99",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "PowerGear",
+      "SKU": "104928371_PK-4839201",
+      "Input": "9V/2A, 5V/2A",
+      "WhatsInTheBox": "1x Wireless Charger, 1x USB-C Cable"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-104",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v104-1",
+            "name": "Silver Aluminum",
+            "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+            "price": 699,
+            "stock": 60
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 129,
+    "categoryId": "neckband-earphones",
+    "title": "Sport Bluetooth In-Ear Headphones Sweatproof",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+    "price": 2200,
+    "discountPrice": 1150,
+    "discountPercent": "-47",
+    "rating": 4.5,
+    "ratingCount": 78,
+    "brand": "SoundBeat",
+    "location": "Pakistan",
+    "description": "Sweatproof neckband bluetooth earphones engineered for workout stability, deep bass, and clear voice calls.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg"
+    ],
+    "highlights": [
+      "Flexible ergonomic neckband design",
+      "Magnetic earbuds latch together when not in use",
+      "12 Hours continuous music playtime"
+    ],
+    "delivery": {
+      "city": "Karachi",
+      "location": "Sindh, Karachi - Defence Phase 5",
+      "fee": 119,
+      "estimatedDays": "2-4 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "3 Months Seller Warranty"
+    },
+    "seller": {
+      "name": "SoundBeat Audio",
+      "sellerRating": "92",
+      "shipOnTime": "95",
+      "responseRate": "90",
+      "isTopSeller": false
+    },
+    "specifications": {
+      "Brand": "SoundBeat",
+      "SKU": "105928371_PK-1928374",
+      "Playtime": "12 Hours",
+      "WhatsInTheBox": "1x Bluetooth Neckband, 2x Extra Ear Tips"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-105",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v105-1",
+            "name": "Black & Red",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+            "price": 1150,
+            "stock": 35
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 130,
+    "categoryId": "laptop-stands",
+    "title": "Adjustable Laptop Stand Ergonomic Aluminum",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+    "price": 3200,
+    "discountPrice": 1799,
+    "discountPercent": "-43",
+    "rating": 4.8,
+    "ratingCount": 145,
+    "brand": "ErgoDesk",
+    "location": "Pakistan",
+    "description": "Sturdy foldable aluminum alloy laptop stand with adjustable height levels to improve posture and heat dissipation.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg"
+    ],
+    "highlights": [
+      "6 Adjustable height & angle levels",
+      "Premium aluminum alloy with anti-slip silicone pads",
+      "Supports laptops from 10 to 15.6 inches",
+      "Foldable design with free carrying pouch"
+    ],
+    "delivery": {
+      "city": "Lahore",
+      "location": "Punjab, Lahore - Johar Town",
+      "fee": 149,
+      "estimatedDays": "3-5 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "1 Year Manufacturer Warranty"
+    },
+    "seller": {
+      "name": "ErgoDesk Store",
+      "sellerRating": "97",
+      "shipOnTime": "98",
+      "responseRate": "96",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "ErgoDesk",
+      "SKU": "106928371_PK-3847291",
+      "Material": "Aluminum Alloy",
+      "WhatsInTheBox": "1x Laptop Stand, 1x Carrying Pouch"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-106",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v106-1",
+            "name": "Silver Aluminum",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+            "price": 1799,
+            "stock": 45
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 131,
+    "categoryId": "travel-adapters",
+    "title": "Universal Travel Power Adapter Wall Charger",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+    "price": 999,
+    "discountPrice": 499,
+    "discountPercent": "-50",
+    "rating": 4.6,
+    "ratingCount": 92,
+    "brand": "GlobePlug",
+    "location": "Pakistan",
+    "description": "All-in-one international travel plug adapter with dual USB charging ports suitable for over 150 countries.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg"
+    ],
+    "highlights": [
+      "Covers US, EU, UK, AU plug standards",
+      "Dual 2.4A USB ports for phone charging",
+      "Built-in fuse safety protection"
+    ],
+    "delivery": {
+      "city": "Karachi",
+      "location": "Sindh, Karachi - Tariq Road",
+      "fee": 119,
+      "estimatedDays": "2-4 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "Warranty Not Available"
+    },
+    "seller": {
+      "name": "GlobePlug PK",
+      "sellerRating": "93",
+      "shipOnTime": "96",
+      "responseRate": "91",
+      "isTopSeller": false
+    },
+    "specifications": {
+      "Brand": "GlobePlug",
+      "SKU": "107928371_PK-2938471",
+      "Ports": "Dual USB + Universal AC Socket",
+      "WhatsInTheBox": "1x Travel Adapter"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-107",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v107-1",
+            "name": "Universal White",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+            "price": 499,
+            "stock": 50
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 132,
+    "categoryId": "portable-speakers",
+    "title": "Portable Waterproof Bluetooth Speaker Bass",
+    "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+    "price": 4000,
+    "discountPrice": 2199,
+    "discountPercent": "-45",
+    "rating": 4.7,
+    "ratingCount": 168,
+    "brand": "BoomAudio",
+    "location": "Pakistan",
+    "description": "IPX7 waterproof portable speaker delivering 360-degree surround audio and rich bass for outdoor outdoor parties.",
+    "isFlashSale": false,
+    "images": [
+      "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg"
+    ],
+    "highlights": [
+      "IPX7 Waterproof rating (Submersible up to 1 meter)",
+      "Dual passive radiators for punchy bass",
+      "Up to 15 hours playtime on single charge"
+    ],
+    "delivery": {
+      "city": "Multan",
+      "location": "Punjab, Multan - Bosan Road",
+      "fee": 149,
+      "estimatedDays": "3-5 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "6 Months Warranty"
+    },
+    "seller": {
+      "name": "BoomAudio Store",
+      "sellerRating": "95",
+      "shipOnTime": "97",
+      "responseRate": "94",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "BoomAudio",
+      "SKU": "108928371_PK-3948271",
+      "Output Power": "10W RMS",
+      "WhatsInTheBox": "1x Bluetooth Speaker, 1x AUX Cable, 1x Type-C Cable"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-108",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v108-1",
+            "name": "Camouflage",
+            "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+            "price": 2199,
+            "stock": 25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 133,
+    "categoryId": "desk-lamps",
+    "title": "Smart LED Desk Lamp Touch Control Eye-Care",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+    "price": 2500,
+    "discountPrice": 1350,
+    "discountPercent": "-46",
+    "rating": 4.8,
+    "ratingCount": 115,
+    "brand": "Lumina",
+    "location": "Pakistan",
+    "description": "Eye-caring dimmable LED table lamp with multiple brightness modes, flexible neck, and touch control interface.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg"
+    ],
+    "highlights": [
+      "Flicker-free eye protection technology",
+      "3 Color Modes (Warm, Warm White, Cool White)",
+      "Touch sensitive dimmer control"
+    ],
+    "delivery": {
+      "city": "Karachi",
+      "location": "Sindh, Karachi - Gulberg",
+      "fee": 119,
+      "estimatedDays": "2-4 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "6 Months Seller Warranty"
+    },
+    "seller": {
+      "name": "Lumina Home PK",
+      "sellerRating": "96",
+      "shipOnTime": "98",
+      "responseRate": "95",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "Lumina",
+      "SKU": "109928371_PK-4839201",
+      "Bulb Type": "LED 8W",
+      "WhatsInTheBox": "1x Desk Lamp, 1x Power Adapter"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-109",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v109-1",
+            "name": "Pure White",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+            "price": 1350,
+            "stock": 30
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 134,
+    "categoryId": "water-bottles",
+    "title": "Stainless Steel Vacuum Insulated Water Bottle 500ml",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+    "price": 1400,
+    "discountPrice": 799,
+    "discountPercent": "-42",
+    "rating": 4.9,
+    "ratingCount": 240,
+    "brand": "ThermoFlask",
+    "location": "Pakistan",
+    "description": "Double-wall vacuum insulated stainless steel water bottle keeping drinks cold for 24 hours or hot for 12 hours.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg"
+    ],
+    "highlights": [
+      "100% Leakproof BPA-free cap",
+      "Keeps beverage Hot for 12hrs / Cold for 24hrs",
+      "18/8 Food grade stainless steel inner wall"
+    ],
+    "delivery": {
+      "city": "Peshawar",
+      "location": "KPK, Peshawar - University Road",
+      "fee": 149,
+      "estimatedDays": "4-6 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "Warranty Not Available"
+    },
+    "seller": {
+      "name": "ThermoFlask PK",
+      "sellerRating": "98",
+      "shipOnTime": "99",
+      "responseRate": "97",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "ThermoFlask",
+      "SKU": "110928371_PK-2938471",
+      "Capacity": "500ml",
+      "WhatsInTheBox": "1x Vacuum Flask Bottle"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-110",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v110-1",
+            "name": "Matte Black 500ml",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+            "price": 799,
+            "stock": 50
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 135,
+    "categoryId": "kitchen-scales",
+    "title": "Digital Kitchen Food Scale High Precision 5kg",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+    "price": 1800,
+    "discountPrice": 950,
+    "discountPercent": "-47",
+    "rating": 4.7,
+    "ratingCount": 83,
+    "brand": "ChefMaster",
+    "location": "Pakistan",
+    "description": "Precision electronic kitchen scale with LCD display and tare function for accurate cooking and baking measurements.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg"
+    ],
+    "highlights": [
+      "High precision sensor measures up to 5kg in 1g increments",
+      "Tare function zeroes out container weight",
+      "Clear backlit LCD screen"
+    ],
+    "delivery": {
+      "city": "Karachi",
+      "location": "Sindh, Karachi - Bahadurabad",
+      "fee": 119,
+      "estimatedDays": "2-4 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "3 Months Warranty"
+    },
+    "seller": {
+      "name": "Kitchen Essentials Store",
+      "sellerRating": "95",
+      "shipOnTime": "97",
+      "responseRate": "96",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "ChefMaster",
+      "SKU": "111928371_PK-3847291",
+      "Max Capacity": "5000g / 11lbs",
+      "WhatsInTheBox": "1x Kitchen Scale, 2x AAA Batteries"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-111",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v111-1",
+            "name": "Stainless Steel Silver",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+            "price": 950,
+            "stock": 25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 136,
+    "categoryId": "storage-boxes",
+    "title": "Foldable Storage Box Organizer Fabric Bin",
+    "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+    "price": 1100,
+    "discountPrice": 599,
+    "discountPercent": "-45",
+    "rating": 4.6,
+    "ratingCount": 67,
+    "brand": "HomeOrganized",
+    "location": "Pakistan",
+    "description": "Collapsible fabric storage cube bin with reinforced handles, ideal for clothes, toys, and household essentials.",
+    "isFlashSale": false,
+    "images": [
+      "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg"
+    ],
+    "highlights": [
+      "Heavy duty non-woven breathable fabric",
+      "Foldable design saves space when not in use",
+      "Dual sewn-in handles for easy transport"
+    ],
+    "delivery": {
+      "city": "Sialkot",
+      "location": "Punjab, Sialkot - Paris Road",
+      "fee": 139,
+      "estimatedDays": "3-5 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "Warranty Not Available"
+    },
+    "seller": {
+      "name": "HomeOrganized PK",
+      "sellerRating": "92",
+      "shipOnTime": "94",
+      "responseRate": "90",
+      "isTopSeller": false
+    },
+    "specifications": {
+      "Brand": "HomeOrganized",
+      "SKU": "112928371_PK-4839201",
+      "Dimensions": "30cm x 30cm x 30cm",
+      "WhatsInTheBox": "1x Storage Box Organizer"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-112",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v112-1",
+            "name": "Grey Linen 30x30cm",
+            "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+            "price": 599,
+            "stock": 40
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 137,
+    "categoryId": "gaming-mice",
+    "title": "High Performance Gaming Mouse RGB Backlit 7 Buttons",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+    "price": 1500,
+    "discountPrice": 850,
+    "discountPercent": "-43",
+    "rating": 4.8,
+    "ratingCount": 124,
+    "brand": "GamerX",
+    "location": "Pakistan",
+    "description": "High precision optical gaming mouse with customizable DPI, 7 programmable buttons, and vibrant RGB lighting.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg"
+    ],
+    "highlights": [
+      "Up to 7200 DPI Optical Tracking Engine",
+      "7 Programmable Macro Buttons",
+      "RGB Chroma Breathing Lighting",
+      "Ergonomic contoured grip design"
+    ],
+    "delivery": {
+      "city": "Karachi",
+      "location": "Sindh, Karachi - Clifton",
+      "fee": 119,
+      "estimatedDays": "2-4 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "6 Months Seller Warranty"
+    },
+    "seller": {
+      "name": "GamerX Official Store",
+      "sellerRating": "97",
+      "shipOnTime": "99",
+      "responseRate": "98",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "GamerX",
+      "SKU": "101928374_PK-3847291",
+      "Interface": "USB Wired",
+      "WhatsInTheBox": "1x Gaming Mouse, 1x User Manual"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-101",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v101-1",
+            "name": "RGB Black",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+            "price": 850,
+            "stock": 45
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 138,
+    "categoryId": "gaming-keyboards",
+    "title": "Mechanical Feel Gaming Keyboard USB Wired LED",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+    "price": 2800,
+    "discountPrice": 1499,
+    "discountPercent": "-46",
+    "rating": 4.7,
+    "ratingCount": 89,
+    "brand": "GamerX",
+    "location": "Pakistan",
+    "description": "Tactile mechanical-feel wired gaming keyboard with multi-zone LED backlighting and durable keycaps.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg"
+    ],
+    "highlights": [
+      "Tactile mechanical switch feeling",
+      "Rainbow LED backlit with breathing mode",
+      "Waterproof & spill-resistant structure"
+    ],
+    "delivery": {
+      "city": "Lahore",
+      "location": "Punjab, Lahore - Model Town",
+      "fee": 149,
+      "estimatedDays": "3-5 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "6 Months Brand Warranty"
+    },
+    "seller": {
+      "name": "GamerX Official Store",
+      "sellerRating": "97",
+      "shipOnTime": "99",
+      "responseRate": "98",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "GamerX",
+      "SKU": "102837492_PK-2938471",
+      "Interface": "USB Wired Braided Cable",
+      "WhatsInTheBox": "1x Mechanical-Feel Keyboard"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-102",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v102-1",
+            "name": "Full Size 104 Keys",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+            "price": 1499,
+            "stock": 20
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 139,
+    "categoryId": "webcams",
+    "title": "HD 1080P Web Camera with Noise Canceller Mic",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+    "price": 3500,
+    "discountPrice": 1999,
+    "discountPercent": "-42",
+    "rating": 4.6,
+    "ratingCount": 56,
+    "brand": "TechVision",
+    "location": "Pakistan",
+    "description": "Full HD 1080p USB webcam with built-in noise reducing microphone, ideal for video conferencing and online classes.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg"
+    ],
+    "highlights": [
+      "Full HD 1080P video calling at 30fps",
+      "Built-in omnidirectional noise cancelling microphone",
+      "Plug and Play USB 2.0 driver-free setup"
+    ],
+    "delivery": {
+      "city": "Karachi",
+      "location": "Sindh, Karachi - North Nazimabad",
+      "fee": 119,
+      "estimatedDays": "2-4 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "3 Months Seller Warranty"
+    },
+    "seller": {
+      "name": "TechVision PK",
+      "sellerRating": "94",
+      "shipOnTime": "96",
+      "responseRate": "93",
+      "isTopSeller": false
+    },
+    "specifications": {
+      "Brand": "TechVision",
+      "SKU": "103948271_PK-3847192",
+      "Resolution": "1920 x 1080",
+      "WhatsInTheBox": "1x USB Webcam, 1x Privacy Cover"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-103",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v103-1",
+            "name": "1080P Black",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+            "price": 1999,
+            "stock": 15
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 140,
+    "categoryId": "wireless-chargers",
+    "title": "Ultra Thin Fast Wireless Charging Pad 15W Max",
+    "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+    "price": 1200,
+    "discountPrice": 699,
+    "discountPercent": "-41",
+    "rating": 4.9,
+    "ratingCount": 210,
+    "brand": "PowerGear",
+    "location": "Pakistan",
+    "description": "Fast 15W wireless charging pad compatible with Qi-enabled smartphones. Sleek ultra-thin aluminum alloy body.",
+    "isFlashSale": false,
+    "images": [
+      "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg"
+    ],
+    "highlights": [
+      "15W Fast charging Qi certified",
+      "Intelligent temperature control protection",
+      "Ultra-thin 5mm aluminum profile"
+    ],
+    "delivery": {
+      "city": "Islamabad",
+      "location": "ICT, Islamabad - G-11 Sector",
+      "fee": 139,
+      "estimatedDays": "3-5 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "6 Months Warranty"
+    },
+    "seller": {
+      "name": "PowerGear Official",
+      "sellerRating": "98",
+      "shipOnTime": "99",
+      "responseRate": "99",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "PowerGear",
+      "SKU": "104928371_PK-4839201",
+      "Input": "9V/2A, 5V/2A",
+      "WhatsInTheBox": "1x Wireless Charger, 1x USB-C Cable"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-104",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v104-1",
+            "name": "Silver Aluminum",
+            "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+            "price": 699,
+            "stock": 60
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 141,
+    "categoryId": "neckband-earphones",
+    "title": "Sport Bluetooth In-Ear Headphones Sweatproof",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+    "price": 2200,
+    "discountPrice": 1150,
+    "discountPercent": "-47",
+    "rating": 4.5,
+    "ratingCount": 78,
+    "brand": "SoundBeat",
+    "location": "Pakistan",
+    "description": "Sweatproof neckband bluetooth earphones engineered for workout stability, deep bass, and clear voice calls.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg"
+    ],
+    "highlights": [
+      "Flexible ergonomic neckband design",
+      "Magnetic earbuds latch together when not in use",
+      "12 Hours continuous music playtime"
+    ],
+    "delivery": {
+      "city": "Karachi",
+      "location": "Sindh, Karachi - Defence Phase 5",
+      "fee": 119,
+      "estimatedDays": "2-4 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "3 Months Seller Warranty"
+    },
+    "seller": {
+      "name": "SoundBeat Audio",
+      "sellerRating": "92",
+      "shipOnTime": "95",
+      "responseRate": "90",
+      "isTopSeller": false
+    },
+    "specifications": {
+      "Brand": "SoundBeat",
+      "SKU": "105928371_PK-1928374",
+      "Playtime": "12 Hours",
+      "WhatsInTheBox": "1x Bluetooth Neckband, 2x Extra Ear Tips"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-105",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v105-1",
+            "name": "Black & Red",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+            "price": 1150,
+            "stock": 35
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 142,
+    "categoryId": "laptop-stands",
+    "title": "Adjustable Laptop Stand Ergonomic Aluminum",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+    "price": 3200,
+    "discountPrice": 1799,
+    "discountPercent": "-43",
+    "rating": 4.8,
+    "ratingCount": 145,
+    "brand": "ErgoDesk",
+    "location": "Pakistan",
+    "description": "Sturdy foldable aluminum alloy laptop stand with adjustable height levels to improve posture and heat dissipation.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg"
+    ],
+    "highlights": [
+      "6 Adjustable height & angle levels",
+      "Premium aluminum alloy with anti-slip silicone pads",
+      "Supports laptops from 10 to 15.6 inches",
+      "Foldable design with free carrying pouch"
+    ],
+    "delivery": {
+      "city": "Lahore",
+      "location": "Punjab, Lahore - Johar Town",
+      "fee": 149,
+      "estimatedDays": "3-5 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "1 Year Manufacturer Warranty"
+    },
+    "seller": {
+      "name": "ErgoDesk Store",
+      "sellerRating": "97",
+      "shipOnTime": "98",
+      "responseRate": "96",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "ErgoDesk",
+      "SKU": "106928371_PK-3847291",
+      "Material": "Aluminum Alloy",
+      "WhatsInTheBox": "1x Laptop Stand, 1x Carrying Pouch"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-106",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v106-1",
+            "name": "Silver Aluminum",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+            "price": 1799,
+            "stock": 45
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 143,
+    "categoryId": "travel-adapters",
+    "title": "Universal Travel Power Adapter Wall Charger",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+    "price": 999,
+    "discountPrice": 499,
+    "discountPercent": "-50",
+    "rating": 4.6,
+    "ratingCount": 92,
+    "brand": "GlobePlug",
+    "location": "Pakistan",
+    "description": "All-in-one international travel plug adapter with dual USB charging ports suitable for over 150 countries.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg"
+    ],
+    "highlights": [
+      "Covers US, EU, UK, AU plug standards",
+      "Dual 2.4A USB ports for phone charging",
+      "Built-in fuse safety protection"
+    ],
+    "delivery": {
+      "city": "Karachi",
+      "location": "Sindh, Karachi - Tariq Road",
+      "fee": 119,
+      "estimatedDays": "2-4 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "Warranty Not Available"
+    },
+    "seller": {
+      "name": "GlobePlug PK",
+      "sellerRating": "93",
+      "shipOnTime": "96",
+      "responseRate": "91",
+      "isTopSeller": false
+    },
+    "specifications": {
+      "Brand": "GlobePlug",
+      "SKU": "107928371_PK-2938471",
+      "Ports": "Dual USB + Universal AC Socket",
+      "WhatsInTheBox": "1x Travel Adapter"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-107",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v107-1",
+            "name": "Universal White",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+            "price": 499,
+            "stock": 50
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 144,
+    "categoryId": "portable-speakers",
+    "title": "Portable Waterproof Bluetooth Speaker Bass",
+    "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+    "price": 4000,
+    "discountPrice": 2199,
+    "discountPercent": "-45",
+    "rating": 4.7,
+    "ratingCount": 168,
+    "brand": "BoomAudio",
+    "location": "Pakistan",
+    "description": "IPX7 waterproof portable speaker delivering 360-degree surround audio and rich bass for outdoor outdoor parties.",
+    "isFlashSale": false,
+    "images": [
+      "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg"
+    ],
+    "highlights": [
+      "IPX7 Waterproof rating (Submersible up to 1 meter)",
+      "Dual passive radiators for punchy bass",
+      "Up to 15 hours playtime on single charge"
+    ],
+    "delivery": {
+      "city": "Multan",
+      "location": "Punjab, Multan - Bosan Road",
+      "fee": 149,
+      "estimatedDays": "3-5 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "6 Months Warranty"
+    },
+    "seller": {
+      "name": "BoomAudio Store",
+      "sellerRating": "95",
+      "shipOnTime": "97",
+      "responseRate": "94",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "BoomAudio",
+      "SKU": "108928371_PK-3948271",
+      "Output Power": "10W RMS",
+      "WhatsInTheBox": "1x Bluetooth Speaker, 1x AUX Cable, 1x Type-C Cable"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-108",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v108-1",
+            "name": "Camouflage",
+            "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+            "price": 2199,
+            "stock": 25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 145,
+    "categoryId": "desk-lamps",
+    "title": "Smart LED Desk Lamp Touch Control Eye-Care",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+    "price": 2500,
+    "discountPrice": 1350,
+    "discountPercent": "-46",
+    "rating": 4.8,
+    "ratingCount": 115,
+    "brand": "Lumina",
+    "location": "Pakistan",
+    "description": "Eye-caring dimmable LED table lamp with multiple brightness modes, flexible neck, and touch control interface.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg"
+    ],
+    "highlights": [
+      "Flicker-free eye protection technology",
+      "3 Color Modes (Warm, Warm White, Cool White)",
+      "Touch sensitive dimmer control"
+    ],
+    "delivery": {
+      "city": "Karachi",
+      "location": "Sindh, Karachi - Gulberg",
+      "fee": 119,
+      "estimatedDays": "2-4 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "6 Months Seller Warranty"
+    },
+    "seller": {
+      "name": "Lumina Home PK",
+      "sellerRating": "96",
+      "shipOnTime": "98",
+      "responseRate": "95",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "Lumina",
+      "SKU": "109928371_PK-4839201",
+      "Bulb Type": "LED 8W",
+      "WhatsInTheBox": "1x Desk Lamp, 1x Power Adapter"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-109",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v109-1",
+            "name": "Pure White",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/624dffc16f56a7dc4ae4e60d32b783f0.jpg_400x400q80.jpg",
+            "price": 1350,
+            "stock": 30
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 146,
+    "categoryId": "water-bottles",
+    "title": "Stainless Steel Vacuum Insulated Water Bottle 500ml",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+    "price": 1400,
+    "discountPrice": 799,
+    "discountPercent": "-42",
+    "rating": 4.9,
+    "ratingCount": 240,
+    "brand": "ThermoFlask",
+    "location": "Pakistan",
+    "description": "Double-wall vacuum insulated stainless steel water bottle keeping drinks cold for 24 hours or hot for 12 hours.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg"
+    ],
+    "highlights": [
+      "100% Leakproof BPA-free cap",
+      "Keeps beverage Hot for 12hrs / Cold for 24hrs",
+      "18/8 Food grade stainless steel inner wall"
+    ],
+    "delivery": {
+      "city": "Peshawar",
+      "location": "KPK, Peshawar - University Road",
+      "fee": 149,
+      "estimatedDays": "4-6 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "Warranty Not Available"
+    },
+    "seller": {
+      "name": "ThermoFlask PK",
+      "sellerRating": "98",
+      "shipOnTime": "99",
+      "responseRate": "97",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "ThermoFlask",
+      "SKU": "110928371_PK-2938471",
+      "Capacity": "500ml",
+      "WhatsInTheBox": "1x Vacuum Flask Bottle"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-110",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v110-1",
+            "name": "Matte Black 500ml",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/c6cb7b297dd6b16fa74e42be34649e2c.jpg_170x170q80.jpg",
+            "price": 799,
+            "stock": 50
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 147,
+    "categoryId": "kitchen-scales",
+    "title": "Digital Kitchen Food Scale High Precision 5kg",
+    "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+    "price": 1800,
+    "discountPrice": 950,
+    "discountPercent": "-47",
+    "rating": 4.7,
+    "ratingCount": 83,
+    "brand": "ChefMaster",
+    "location": "Pakistan",
+    "description": "Precision electronic kitchen scale with LCD display and tare function for accurate cooking and baking measurements.",
+    "isFlashSale": false,
+    "images": [
+      "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg"
+    ],
+    "highlights": [
+      "High precision sensor measures up to 5kg in 1g increments",
+      "Tare function zeroes out container weight",
+      "Clear backlit LCD screen"
+    ],
+    "delivery": {
+      "city": "Karachi",
+      "location": "Sindh, Karachi - Bahadurabad",
+      "fee": 119,
+      "estimatedDays": "2-4 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "3 Months Warranty"
+    },
+    "seller": {
+      "name": "Kitchen Essentials Store",
+      "sellerRating": "95",
+      "shipOnTime": "97",
+      "responseRate": "96",
+      "isTopSeller": true
+    },
+    "specifications": {
+      "Brand": "ChefMaster",
+      "SKU": "111928371_PK-3847291",
+      "Max Capacity": "5000g / 11lbs",
+      "WhatsInTheBox": "1x Kitchen Scale, 2x AAA Batteries"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-111",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v111-1",
+            "name": "Stainless Steel Silver",
+            "image": "https://img.drz.lazcdn.com/static/pk/p/4e6cb87a2efdfdf8f1c5383d3ba1330e.jpg_170x170q80.jpg",
+            "price": 950,
+            "stock": 25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 148,
+    "categoryId": "storage-boxes",
+    "title": "Foldable Storage Box Organizer Fabric Bin",
+    "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+    "price": 1100,
+    "discountPrice": 599,
+    "discountPercent": "-45",
+    "rating": 4.6,
+    "ratingCount": 67,
+    "brand": "HomeOrganized",
+    "location": "Pakistan",
+    "description": "Collapsible fabric storage cube bin with reinforced handles, ideal for clothes, toys, and household essentials.",
+    "isFlashSale": false,
+    "images": [
+      "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg"
+    ],
+    "highlights": [
+      "Heavy duty non-woven breathable fabric",
+      "Foldable design saves space when not in use",
+      "Dual sewn-in handles for easy transport"
+    ],
+    "delivery": {
+      "city": "Sialkot",
+      "location": "Punjab, Sialkot - Paris Road",
+      "fee": 139,
+      "estimatedDays": "3-5 Days",
+      "cashOnDelivery": true,
+      "returnPolicy": "7 Days Return",
+      "warranty": "Warranty Not Available"
+    },
+    "seller": {
+      "name": "HomeOrganized PK",
+      "sellerRating": "92",
+      "shipOnTime": "94",
+      "responseRate": "90",
+      "isTopSeller": false
+    },
+    "specifications": {
+      "Brand": "HomeOrganized",
+      "SKU": "112928371_PK-4839201",
+      "Dimensions": "30cm x 30cm x 30cm",
+      "WhatsInTheBox": "1x Storage Box Organizer"
+    },
+    "details": [
+      "Fry onions in hot oil until light golden. Add meat and garlic paste.",
+      "Stir fry for 4-5 minutes on high heat.",
+      "Add Shan Sindhi Biryani Mix, potatoes, yogurt, ginger paste and stir fry for 5 minutes.",
+      "Add water (Beef/Lamb 4 cups"
+    ],
+    "reviews": [],
+    "qna": [],
+    "variantGroups": [
+      {
+        "id": "vg-112",
+        "label": "Color Family",
+        "type": "image",
+        "options": [
+          {
+            "id": "v112-1",
+            "name": "Grey Linen 30x30cm",
+            "image": "https://static-01.daraz.pk/p/5401cdf01112e3606eb8a34341835da3.jpg",
+            "price": 599,
+            "stock": 40
+          }
+        ]
+      }
+    ]
   }
 ]

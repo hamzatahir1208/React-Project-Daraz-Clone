@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from '../Navbar/Navbar';
 import Footer from '../Footer/Footer';
@@ -6,24 +5,15 @@ import Footer from '../Footer/Footer';
 export default function Layout() {
   const location = useLocation();
   const isHomePage = location.pathname === "/";
-
-  useEffect(() => {
-    if (isHomePage) {
-      document.body.classList.add("page-home");
-      document.body.classList.remove("page-product");
-    } else {
-      document.body.classList.add("page-product");
-      document.body.classList.remove("page-home");
-    }
-  }, [isHomePage]);
+  const pageClass = isHomePage ? "page-home" : "page-product";
 
   return (
-    <>
+    <div className={pageClass}>
       <Navbar isHomePage={isHomePage}/>
       <main>
         <Outlet />
       </main>
       <Footer isHomePage={isHomePage}/>
-    </>
+    </div>
   );
 }

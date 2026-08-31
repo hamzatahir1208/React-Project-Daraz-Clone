@@ -285,17 +285,8 @@
   object-fit: cover;
 }
 
-.mw-avatar[style*="#111111"] {
-  background: #111111;
-}
 
-.mw-avatar[style*="#f6d3de"] {
-  background: #f6d3de;
-}
 
-.mw-avatar[style*="#f0d9d0"] {
-  background: #f0d9d0;
-}
 
 .mw-card {
   max-width: 320px;
