@@ -113,3 +113,73 @@
   outline: 1px solid #f57224;
   outline-offset: -1px;
 }
+
+/* Small screen accordion styles */
+.custom-menu-dropdown--accordion {
+  width: 220px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.accordion-menu {
+  width: 100%;
+  margin: 0;
+  padding: 8px 0;
+  box-sizing: border-box;
+  background: #fff;
+  list-style: none;
+}
+
+.accordion-sub-menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #fafafa;
+  border-left: 2px solid #f57224;
+}
+
+.accordion-item {
+  color: #757575;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 27px;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.accordion-item:hover,
+.accordion-item.active {
+  background: #f0f0f0;
+  color: #f57224;
+}
+
+.accordion-item > button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  padding-left: calc(15px + var(--menu-level, 0) * 12px);
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.accordion-item > button:focus-visible {
+  outline: 1px solid #f57224;
+  outline-offset: -1px;
+}
+
+.accordion-arrow {
+  margin-left: 8px;
+  font-size: 11px;
+}
+
+.accordion-arrow i {
+  text-shadow: 1.5px 0 0 currentColor;
+}
