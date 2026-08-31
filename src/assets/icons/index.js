@@ -13,6 +13,7 @@ import heartIcon from './heart.svg';
 import infoIcon from './info.svg';
 import locationIcon from './location.svg';
 import messagesIcon from './messages.svg';
+import messagesEmptyIcon from './messagesEmpty.svg';
 import qnaAnswerIcon from './qna-answer.svg';
 import qnaQuestionIcon from './qna-question.svg';
 import qnaNullIcon from './qna-null.svg';
@@ -38,6 +39,7 @@ export {
   infoIcon,
   locationIcon,
   messagesIcon,
+  messagesEmptyIcon,
   qnaAnswerIcon,
   qnaAnswerIcon as answerIcon,
   qnaQuestionIcon,

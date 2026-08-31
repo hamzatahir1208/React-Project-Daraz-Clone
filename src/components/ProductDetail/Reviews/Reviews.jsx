@@ -3,6 +3,7 @@ import Popover from "../../Popover/Popover";
 import Pagination from "../../Pagination/Pagination";
 import FilterMenu from "./FilterMenu";
 import SortMenu from "./SortMenu";
+import ReviewOptionsMenu from "./ReviewOptionsMenu";
 import "./Reviews.css";
 
 const REVIEWS_CONFIG = {
@@ -51,6 +52,7 @@ const Reviews = ({ product }) => {
   const [sortBy, setSortBy] = useState("relevance");
   const [filterByStar, setFilterByStar] = useState("all");
   const [activePopover, setActivePopover] = useState(null);
+  const [notHelpfulReviews, setNotHelpfulReviews] = useState({});
 
   const { title, reviews = EMPTY_REVIEWS } = product || {};
 
@@ -91,6 +93,20 @@ const Reviews = ({ product }) => {
   const handleFilterSelect = (value) => {
     setFilterByStar(value);
     setCurrentPage(1);
+    setActivePopover(null);
+  };
+
+  const handleToggleNotHelpful = (reviewId) => {
+    setNotHelpfulReviews((prev) => ({
+      ...prev,
+      [reviewId]: !prev[reviewId],
+    }));
+    setActivePopover(null);
+  };
+
+  const handleReportAbuse = (reviewId) => {
+    // TODO: Integrate with report abuse endpoint / modal flow when available
+    console.log(`[Report Abuse] Review ID: ${reviewId}`);
     setActivePopover(null);
   };
 
@@ -215,32 +231,58 @@ const Reviews = ({ product }) => {
 
         <div className="rv-list">
           {paginatedReviews.length > 0 ? (
-            paginatedReviews.map((review) => (
-              <div className="rv-item" key={review.id}>
-                <Stars rating={review.rating} className="rv-star-md" />
+            paginatedReviews.map((review) => {
+              const isNotHelpful = Boolean(notHelpfulReviews[review.id]);
+              const popoverId = `review-options-${review.id}`;
 
-                <p className="rv-username">{review.userName}</p>
+              return (
+                <div className="rv-item" key={review.id}>
+                  <Stars rating={review.rating} className="rv-star-md" />
 
-                <p className="rv-comment">{review.comment}</p>
+                  <p className="rv-username">{review.userName}</p>
 
-                {review.images?.length > 0 && (
-                  <div className="rv-images">
-                    {review.images.map((src) => (
-                      <img className="rv-image" src={src} alt="" key={src} />
-                    ))}
+                  <p className="rv-comment">{review.comment}</p>
+
+                  {review.images?.length > 0 && (
+                    <div className="rv-images">
+                      {review.images.map((src) => (
+                        <img className="rv-image" src={src} alt="" key={src} />
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="rv-footer">
+                    <span className="rv-helpful">
+                      <i className="bi bi-hand-thumbs-up" />
+                      {review.helpfulCount || 0}
+                    </span>
+
+                    <Popover
+                      className="rv-review-popover"
+                      contentClassName="rv-dropdown-menu rv-review-options-menu"
+                      isOpen={activePopover === popoverId}
+                      onOpen={() => setActivePopover(popoverId)}
+                      onClose={closePopover}
+                      trigger={(
+                        <button
+                          type="button"
+                          className="rv-menu-btn"
+                          aria-label="More options"
+                        >
+                          <i className="bi bi-three-dots-vertical rv-menu" />
+                        </button>
+                      )}
+                    >
+                      <ReviewOptionsMenu
+                        isNotHelpful={isNotHelpful}
+                        onToggleNotHelpful={() => handleToggleNotHelpful(review.id)}
+                        onReportAbuse={() => handleReportAbuse(review.id)}
+                      />
+                    </Popover>
                   </div>
-                )}
-
-                <div className="rv-footer">
-                  <span className="rv-helpful">
-                    <i className="bi bi-hand-thumbs-up" />
-                    {review.helpfulCount || 0}
-                  </span>
-
-                  <i className="bi bi-three-dots-vertical rv-menu" />
                 </div>
-              </div>
-            ))
+              );
+            })
           ) : (
             <p className="rv-empty">No reviews match this star filter.</p>
           )}

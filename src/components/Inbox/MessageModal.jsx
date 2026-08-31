@@ -3,7 +3,7 @@ import { ArrowLeft, Mail, Plus, Send, Smile, X } from "lucide-react";
 import { Avatar } from "./MessageStates/Avatar";
 import { EmptyState, ListSkeleton, ThreadSkeleton } from "./MessageStates/Skeleton";
 import { MessageRenderer } from "./MessageStates/MessageRenderer";
-import { messagesIcon } from '../../assets/icons';
+import { messagesEmptyIcon } from '../../assets/icons';
 
 import { getMessagesData, sendProductToSeller } from "../../services/chatService";
 import { useAuth } from "../../context";
@@ -220,7 +220,7 @@ export default function MessagesWidget({
       >
         <aside className="mw-list-panel">
           <header className="mw-list-header">
-            <img src={messagesIcon} alt="Messages" />
+            <img src={messagesEmptyIcon} alt="Messages" />
             <div className="mw-app-title">Messages</div>
           </header>
 

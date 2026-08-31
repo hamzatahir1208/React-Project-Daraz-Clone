@@ -6,7 +6,7 @@ export function AuthProvider({ children }) {
   // user is initialized to null, representing unauthenticated state.
   const [user, setUser] = useState(null);
   // const [user, setUser] = useState({ id: 1, name: "Test User" });
-
+  
   const isAuthenticated = Boolean(user);
 
   const value = useMemo(() => ({
