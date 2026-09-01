@@ -4,15 +4,14 @@ import { Avatar } from "./MessageStates/Avatar";
 import { EmptyState, ListSkeleton, ThreadSkeleton } from "./MessageStates/Skeleton";
 import { MessageRenderer } from "./MessageStates/MessageRenderer";
 import { messagesEmptyIcon } from '../../assets/icons';
-
+import { AUTH_STATES } from "../../constants";
 import { getMessagesData, sendProductToSeller } from "../../services/chatService";
 import { useAuth } from "../../context";
 import "./MessageModal.css";
+import { useDispatch } from "react-redux";
+import { openAuthModal } from "../../features/ui/uiSlice";
+import { MODAL_MODES } from "../../constants";
 
-const AUTH_STATES = {
-  GUEST: "guest",
-  AUTHENTICATED: "authed",
-};
 
 const getAuthState = (isAuthenticated) =>
   isAuthenticated ? AUTH_STATES.AUTHENTICATED : AUTH_STATES.GUEST;
@@ -169,6 +168,7 @@ function ChatHeader({ selectedConversation, onBack, onClose }) {
 
 function ChatThreadBody({ selectedConversation, loading, error, thread, onAction }) {
   if (!selectedConversation) {
+    const dispatch = useDispatch();
     return (
       <EmptyState
         icon={<Mail size={40} strokeWidth={1.5} />}
@@ -178,9 +178,7 @@ function ChatThreadBody({ selectedConversation, loading, error, thread, onAction
           <button
             type="button"
             className="mw-link-button"
-            onClick={() =>
-              window.dispatchEvent(new CustomEvent('openAuth', { detail: { mode: 'login' } }))
-            }
+            onClick={() => dispatch(openAuthModal({ modalMode: MODAL_MODES.LOGIN }))}
           >
             Login /Sign up
           </button>
@@ -273,23 +271,23 @@ export default function MessagesWidget({
         // preserve transient conversations that aren't in the fetched data
         const prevTransient = prevConvs.filter(c => !nextConversations.find(nc => nc.id === c.id));
         const combinedConvs = [...prevTransient, ...nextConversations];
-        
+
         setMessagesById((prevMsgs) => {
           const combinedMsgs = { ...nextMessagesById };
-          
+
           // preserve transient product cards in fetched conversations
           Object.keys(combinedMsgs).forEach(id => {
-             const transientMsg = (prevMsgs[id] || []).find(m => m.type === "send_product_action");
-             if (transientMsg) {
-                 combinedMsgs[id] = [...combinedMsgs[id], transientMsg];
-             }
+            const transientMsg = (prevMsgs[id] || []).find(m => m.type === "send_product_action");
+            if (transientMsg) {
+              combinedMsgs[id] = [...combinedMsgs[id], transientMsg];
+            }
           });
-          
+
           // preserve messages for transient conversations
           prevTransient.forEach(c => {
-             combinedMsgs[c.id] = prevMsgs[c.id] || [];
+            combinedMsgs[c.id] = prevMsgs[c.id] || [];
           });
-          
+
           return combinedMsgs;
         });
 

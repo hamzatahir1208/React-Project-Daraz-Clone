@@ -5,22 +5,17 @@ import './Navbar.css';
 import logo from "../../assets/logo.png";
 import CategoryMenu from "../CategoryMenu/CategoryMenu";
 import NavList from "./NavList";
-import { MODAL_MODES, HOME_ROUTE } from "../../constants";
-import { searchIcon, hamburgerIcon, cartIcon, arrowDownIcon } from "../../assets/icons";
+import { MODAL_MODES, HOME_ROUTE, NAVBAR_SCROLL } from "../../constants";
+import { searchIcon, hamburgerIcon, cartIcon } from "../../assets/icons";
 import { useAuth } from "../../context";
+import { useDispatch, useSelector } from "react-redux";
+import { openAuthModal, closeAuthModal } from "../../features/ui/uiSlice";
 
-const NAVBAR_SCROLL = {
-    SHOW_THRESHOLD: 0,
-    HOME_HIDE_THRESHOLD: 20,
-    TOPBAR_HIDE_THRESHOLD: 550,
-};
 
 export default function Navbar({ isHomePage = false }) {
     const { user, isAuthenticated, logout } = useAuth();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-    const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
     const [userDropdownOpen, setUserDropdownOpen] = useState(false);
-    const [modalMode, setModalMode] = useState(MODAL_MODES.LOGIN);
     const [isScrolled, setIsScrolled] = useState(false);
     const [isHomeScrolled, setIsHomeScrolled] = useState(true);
 
@@ -43,7 +38,7 @@ export default function Navbar({ isHomePage = false }) {
                 if (scrollY >= NAVBAR_SCROLL.HOME_HIDE_THRESHOLD) {
                     setIsHomeScrolled(true);
                 }
-                
+
                 if (scrollY <= NAVBAR_SCROLL.SHOW_THRESHOLD) {
                     setIsScrolled(false);
                     setIsHomeScrolled(false);
@@ -51,7 +46,7 @@ export default function Navbar({ isHomePage = false }) {
 
                 lastScrollY.current = scrollY;
                 ticking.current = false;
-                
+
                 // Home hieght disable for other pages
                 if (!isHomePage) {
                     setIsHomeScrolled(true);
@@ -67,34 +62,21 @@ export default function Navbar({ isHomePage = false }) {
         };
     }, [isHomePage]);
 
+    const dispatch = useDispatch();
+    const { isLoginModalOpen, modalMode } = useSelector((state) => state.ui);
 
-
-    // Global listener for opening auth modal from other components
-    useEffect(() => {
-        const handleOpenAuth = (e) => {
-            const mode = e.detail?.mode || MODAL_MODES.LOGIN;
-            setModalMode(mode);
-            setIsLoginModalOpen(true);
-        };
-
-        window.addEventListener('openAuth', handleOpenAuth);
-        return () => {
-            window.removeEventListener('openAuth', handleOpenAuth);
-        };
-    }, []);
-
-    const openLogin = (e, mode = MODAL_MODES.LOGIN) => {
+    const openLogin = (e) => {
         if (e) e.preventDefault();
-        setModalMode(mode);
-        setIsLoginModalOpen(true);
+        dispatch(openAuthModal({ modalMode }));
     };
+
+    const handleModalClose = () => dispatch(closeAuthModal());
 
     const handleLoginClick = (e) => openLogin(e, MODAL_MODES.LOGIN);
     const handleRegisterClick = (e) => openLogin(e, MODAL_MODES.REGISTER);
     const handleSearchSubmit = (e) => e.preventDefault();
     const toggleMobileMenu = () => setMobileMenuOpen((prev) => !prev);
     const toggleUserDropdown = () => setUserDropdownOpen((prev) => !prev);
-    const handleModalClose = () => setIsLoginModalOpen(false);
 
     const handleLogout = (e) => {
         if (e) e.preventDefault();
@@ -102,9 +84,6 @@ export default function Navbar({ isHomePage = false }) {
         setMobileMenuOpen(false);
         logout();
     };
-
-
-
 
     const dropdownItems = [
         { label: 'Manage My Account', href: '#account', icon: 'bi bi-emoji-smile', linkClassName: 'dz-user-dropdown__item d-flex align-items-center' },
@@ -135,9 +114,9 @@ export default function Navbar({ isHomePage = false }) {
 
                     {userDropdownOpen && (
                         <>
-                            <div 
-                                className="dz-user-dropdown__overlay" 
-                                style={{position: 'fixed', top: 0, right: 0, bottom: 0, left: 0, zIndex: 9998}} 
+                            <div
+                                className="dz-user-dropdown__overlay"
+                                style={{ position: 'fixed', top: 0, right: 0, bottom: 0, left: 0, zIndex: 9998 }}
                                 onClick={() => setUserDropdownOpen(false)}
                             />
                             <div className="dz-user-dropdown__menu shadow">
@@ -253,7 +232,6 @@ export default function Navbar({ isHomePage = false }) {
             <LoginModal
                 isLoginModalOpen={isLoginModalOpen}
                 onClose={handleModalClose}
-                initialMode={modalMode}
             />
         </>
     );

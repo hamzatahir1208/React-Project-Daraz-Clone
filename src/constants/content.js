@@ -10,3 +10,19 @@ export const MODAL_MODES = {
   LOGIN: 'login',
   REGISTER: 'register',
 };
+
+export const MODAL_TABS = {
+  PASSWORD: 'password',
+  PHONE: 'phone',
+};
+
+export const AUTH_STATES = {
+  GUEST: "guest",
+  AUTHENTICATED: "authed",
+};
+
+export const NAVBAR_SCROLL = {
+    SHOW_THRESHOLD: 0,
+    HOME_HIDE_THRESHOLD: 20,
+    TOPBAR_HIDE_THRESHOLD: 550,
+};

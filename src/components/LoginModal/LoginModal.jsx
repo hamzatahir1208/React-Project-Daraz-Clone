@@ -1,13 +1,9 @@
 import { useState } from 'react';
-import { CONTENT, EXTERNAL_URLS } from '../../constants';
+import { CONTENT, EXTERNAL_URLS, MODAL_TABS } from '../../constants';
 import { closeIcon, eyeIcon, eyeCloseIcon, googleIcon, facebookIcon } from '../../assets/icons';
 import { useAuth } from '../../context';
 import './LoginModal.css';
 
-const MODAL_TABS = {
-  PASSWORD: 'password',
-  PHONE: 'phone',
-};
 
 export default function LoginModal({ isLoginModalOpen = false, onClose = () => { }, initialTab = MODAL_TABS.PASSWORD }) {
   const { login } = useAuth();
@@ -109,7 +105,7 @@ export default function LoginModal({ isLoginModalOpen = false, onClose = () => {
 
   const handlePhoneSubmit = async (e) => {
     e.preventDefault();
-    // Do nothing for phone number for now as per instructions
+    // Do nothing for phone number for now 
     return;
   };
 
