@@ -29,7 +29,7 @@ function Home() {
         <div className='view'>
           <div className="scrollview px-lg-3 p-0">
             <div className="home-content">
-              <div className="hero-section px-lg-5 p-0">
+              <div className="hero-section">
                 <div className="hero-container">
                   <div className="hero-row">
                     <Swiper
