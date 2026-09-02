@@ -197,9 +197,3 @@
     grid-template-columns: 120px minmax(0, 1fr);
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .pd-collapsible {
-    transition: none;
-  }
-}

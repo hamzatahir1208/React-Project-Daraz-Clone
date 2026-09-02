@@ -121,7 +121,7 @@
 .login-modal-region-header {
   height: 46px;
   padding: 26px 36px 0;
-  overflow: hidden;
+  /* overflow: hidden; */
 }
 
 .login-modal-region-body {

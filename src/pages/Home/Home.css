@@ -409,4 +409,6 @@
   .mobile-download-module {
     display: none;
   }
+  .hero-swiper-wrap {
+    max-width: 1188px;}
 }

@@ -111,7 +111,7 @@ export default function Footer({ isHomePage = false }) {
     categoryGroupsRight,
   } = getFooterData();
   return (
-    <footer className="new-desktop-footer daraz-pc-theme-style p-lg-0 p-3">
+    <footer className="new-desktop-footer daraz-pc-theme-style px-3">
       {/* 1 */}
       <div className="footer-first">
         <div className="container p-3 p-lg-0">

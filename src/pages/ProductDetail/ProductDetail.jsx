@@ -112,7 +112,7 @@ export default function ProductDetail() {
   }
 
   return (
-    <div className="wrapper px-lg-0 px-3">
+    <div className="wrapper px-lg-3 px-3">
 
       <div className="px-6 breadcrumb-wrapper">
         <nav aria-label="breadcrumb" className="breadcrumb-body">

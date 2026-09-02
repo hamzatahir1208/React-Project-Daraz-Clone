@@ -192,12 +192,12 @@ export default function Navbar({ isHomePage = false }) {
                                     </div>
                                 </form>
                                 {!isHomePage && (
-                                    <div className="hotBorder--3N6k">
-                                        <a className="hotItem--10sm" href="#watch">watch for boys</a>
-                                        <a className="hotItem--10sm" href="#makeup">makeup</a>
-                                        <a className="hotItem--10sm" href="#bangles">kashmiri bangles</a>
-                                        <a className="hotItem--10sm" href="#bags">bags for girls</a>
-                                        <a className="hotItem--10sm" href="#airpods">airpods</a>
+                                    <div className="hotBorder-list d-none d-md-block">
+                                        <a className="hotItem-item" href="#watch">watch for boys</a>
+                                        <a className="hotItem-item" href="#makeup">makeup</a>
+                                        <a className="hotItem-item" href="#bangles">kashmiri bangles</a>
+                                        <a className="hotItem-item" href="#bags">bags for girls</a>
+                                        <a className="hotItem-item" href="#airpods">airpods</a>
                                     </div>
                                 )}
                             </div>
