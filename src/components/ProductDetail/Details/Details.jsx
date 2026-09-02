@@ -39,8 +39,7 @@ const Details = ({ product }) => {
 
   const specificationItems = getSpecificationItems(product.specifications);
   const description = getDescriptionContent(product, specificationItems);
-  const whatsInTheBox = product.whatsInTheBox
-    || product.specifications?.WhatsInTheBox;
+  const whatsInTheBox = product.specifications?.WhatsInTheBox;
 
   const handleToggle = () => {
     if (isExpanded) {

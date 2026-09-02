@@ -11,6 +11,7 @@
     "ratingCount": 42,
     "brand": "Magic",
     "location": "Pakistan",
+    "quantity": 15,
     "description": {
       "summary": "Magic Ready-to-Mix Hand Wash turns powder into 200ml liquid hand wash easily. Gentle on hands and effective against germs.",
       "bullets": [
@@ -86,9 +87,9 @@
       "brand": "Magic",
       "sku": "102938475_PK-1234567",
       "condition": "Brand New",
-      "volume": "200ml Refill"
+      "volume": "200ml Refill",
+      "WhatsInTheBox": "1x Handwash Powder Sachet (20g)"
     },
-    "whatsInTheBox": "1x Handwash Powder Sachet (20g)",
     "reviews": [
       {
         "id": "r1-1",
@@ -335,6 +336,7 @@
     "ratingCount": 185,
     "brand": "Generic",
     "location": "Overseas",
+    "quantity": 12,
     "description": "High sound quality wireless Bluetooth earbuds with noise reduction, long battery life, and comfortable ergonomics.",
     "isFlashSale": true,
     "images": [
@@ -435,6 +437,7 @@
     "ratingCount": 98,
     "brand": "SmartTech",
     "location": "Pakistan",
+    "quantity": 10,
     "description": "Feature-packed full touch screen smartwatch with heart rate monitoring, step tracking, and customizable watch faces.",
     "isFlashSale": true,
     "images": [
@@ -533,6 +536,7 @@
     "ratingCount": 67,
     "brand": "Cooling",
     "location": "Pakistan",
+    "quantity": 15,
     "description": "Compact and portable rechargeable mini USB desk fan. Perfect for summer office desk and personal cooling.",
     "isFlashSale": true,
     "images": [
@@ -620,6 +624,7 @@
     "ratingCount": 112,
     "brand": "ChefMaster",
     "location": "Pakistan",
+    "quantity": 15,
     "description": "Premium 5-piece stainless steel kitchen knife set with sharp blades and ergonomic handles for versatile cooking.",
     "isFlashSale": true,
     "images": [
@@ -701,6 +706,7 @@
     "ratingCount": 78,
     "brand": "Athletic",
     "location": "Pakistan",
+    "quantity": 10,
     "description": "Lightweight and breathable quick-dry sports T-shirt designed for gym workouts, running, and casual active wear.",
     "isFlashSale": true,
     "images": [
@@ -777,6 +783,7 @@
     "ratingCount": 124,
     "brand": "GamerX",
     "location": "Pakistan",
+    "quantity": 20,
     "description": "High precision optical gaming mouse with customizable DPI, 7 programmable buttons, and vibrant RGB lighting.",
     "isFlashSale": false,
     "images": [
@@ -847,6 +854,7 @@
     "ratingCount": 89,
     "brand": "GamerX",
     "location": "Pakistan",
+    "quantity": 15,
     "description": "Tactile mechanical-feel wired gaming keyboard with multi-zone LED backlighting and durable keycaps.",
     "isFlashSale": false,
     "images": [
@@ -916,6 +924,7 @@
     "ratingCount": 56,
     "brand": "TechVision",
     "location": "Pakistan",
+    "quantity": 15,
     "description": "Full HD 1080p USB webcam with built-in noise reducing microphone, ideal for video conferencing and online classes.",
     "isFlashSale": false,
     "images": [
@@ -985,6 +994,7 @@
     "ratingCount": 210,
     "brand": "PowerGear",
     "location": "Pakistan",
+    "quantity": 10,
     "description": "Fast 15W wireless charging pad compatible with Qi-enabled smartphones. Sleek ultra-thin aluminum alloy body.",
     "isFlashSale": false,
     "images": [
@@ -1054,6 +1064,7 @@
     "ratingCount": 78,
     "brand": "SoundBeat",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Sweatproof neckband bluetooth earphones engineered for workout stability, deep bass, and clear voice calls.",
     "isFlashSale": false,
     "images": [
@@ -1123,6 +1134,7 @@
     "ratingCount": 145,
     "brand": "ErgoDesk",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Sturdy foldable aluminum alloy laptop stand with adjustable height levels to improve posture and heat dissipation.",
     "isFlashSale": false,
     "images": [
@@ -1193,6 +1205,7 @@
     "ratingCount": 92,
     "brand": "GlobePlug",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "All-in-one international travel plug adapter with dual USB charging ports suitable for over 150 countries.",
     "isFlashSale": false,
     "images": [
@@ -1262,6 +1275,7 @@
     "ratingCount": 168,
     "brand": "BoomAudio",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "IPX7 waterproof portable speaker delivering 360-degree surround audio and rich bass for outdoor outdoor parties.",
     "isFlashSale": false,
     "images": [
@@ -1331,6 +1345,7 @@
     "ratingCount": 115,
     "brand": "Lumina",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Eye-caring dimmable LED table lamp with multiple brightness modes, flexible neck, and touch control interface.",
     "isFlashSale": false,
     "images": [
@@ -1400,6 +1415,7 @@
     "ratingCount": 240,
     "brand": "ThermoFlask",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Double-wall vacuum insulated stainless steel water bottle keeping drinks cold for 24 hours or hot for 12 hours.",
     "isFlashSale": false,
     "images": [
@@ -1469,6 +1485,7 @@
     "ratingCount": 83,
     "brand": "ChefMaster",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Precision electronic kitchen scale with LCD display and tare function for accurate cooking and baking measurements.",
     "isFlashSale": false,
     "images": [
@@ -1538,6 +1555,7 @@
     "ratingCount": 67,
     "brand": "HomeOrganized",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Collapsible fabric storage cube bin with reinforced handles, ideal for clothes, toys, and household essentials.",
     "isFlashSale": false,
     "images": [
@@ -1607,6 +1625,7 @@
     "ratingCount": 124,
     "brand": "GamerX",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "High precision optical gaming mouse with customizable DPI, 7 programmable buttons, and vibrant RGB lighting.",
     "isFlashSale": false,
     "images": [
@@ -1677,6 +1696,7 @@
     "ratingCount": 89,
     "brand": "GamerX",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Tactile mechanical-feel wired gaming keyboard with multi-zone LED backlighting and durable keycaps.",
     "isFlashSale": false,
     "images": [
@@ -1746,6 +1766,7 @@
     "ratingCount": 56,
     "brand": "TechVision",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Full HD 1080p USB webcam with built-in noise reducing microphone, ideal for video conferencing and online classes.",
     "isFlashSale": false,
     "images": [
@@ -1815,6 +1836,7 @@
     "ratingCount": 210,
     "brand": "PowerGear",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Fast 15W wireless charging pad compatible with Qi-enabled smartphones. Sleek ultra-thin aluminum alloy body.",
     "isFlashSale": false,
     "images": [
@@ -1884,6 +1906,7 @@
     "ratingCount": 78,
     "brand": "SoundBeat",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Sweatproof neckband bluetooth earphones engineered for workout stability, deep bass, and clear voice calls.",
     "isFlashSale": false,
     "images": [
@@ -1953,6 +1976,7 @@
     "ratingCount": 145,
     "brand": "ErgoDesk",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Sturdy foldable aluminum alloy laptop stand with adjustable height levels to improve posture and heat dissipation.",
     "isFlashSale": false,
     "images": [
@@ -2023,6 +2047,7 @@
     "ratingCount": 92,
     "brand": "GlobePlug",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "All-in-one international travel plug adapter with dual USB charging ports suitable for over 150 countries.",
     "isFlashSale": false,
     "images": [
@@ -2092,6 +2117,7 @@
     "ratingCount": 168,
     "brand": "BoomAudio",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "IPX7 waterproof portable speaker delivering 360-degree surround audio and rich bass for outdoor outdoor parties.",
     "isFlashSale": false,
     "images": [
@@ -2161,6 +2187,7 @@
     "ratingCount": 115,
     "brand": "Lumina",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Eye-caring dimmable LED table lamp with multiple brightness modes, flexible neck, and touch control interface.",
     "isFlashSale": false,
     "images": [
@@ -2230,6 +2257,7 @@
     "ratingCount": 240,
     "brand": "ThermoFlask",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Double-wall vacuum insulated stainless steel water bottle keeping drinks cold for 24 hours or hot for 12 hours.",
     "isFlashSale": false,
     "images": [
@@ -2299,6 +2327,7 @@
     "ratingCount": 83,
     "brand": "ChefMaster",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Precision electronic kitchen scale with LCD display and tare function for accurate cooking and baking measurements.",
     "isFlashSale": false,
     "images": [
@@ -2368,6 +2397,7 @@
     "ratingCount": 67,
     "brand": "HomeOrganized",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Collapsible fabric storage cube bin with reinforced handles, ideal for clothes, toys, and household essentials.",
     "isFlashSale": false,
     "images": [
@@ -2437,6 +2467,7 @@
     "ratingCount": 124,
     "brand": "GamerX",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "High precision optical gaming mouse with customizable DPI, 7 programmable buttons, and vibrant RGB lighting.",
     "isFlashSale": false,
     "images": [
@@ -2507,6 +2538,7 @@
     "ratingCount": 89,
     "brand": "GamerX",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Tactile mechanical-feel wired gaming keyboard with multi-zone LED backlighting and durable keycaps.",
     "isFlashSale": false,
     "images": [
@@ -2576,6 +2608,7 @@
     "ratingCount": 56,
     "brand": "TechVision",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Full HD 1080p USB webcam with built-in noise reducing microphone, ideal for video conferencing and online classes.",
     "isFlashSale": false,
     "images": [
@@ -2645,6 +2678,7 @@
     "ratingCount": 210,
     "brand": "PowerGear",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Fast 15W wireless charging pad compatible with Qi-enabled smartphones. Sleek ultra-thin aluminum alloy body.",
     "isFlashSale": false,
     "images": [
@@ -2714,6 +2748,7 @@
     "ratingCount": 78,
     "brand": "SoundBeat",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Sweatproof neckband bluetooth earphones engineered for workout stability, deep bass, and clear voice calls.",
     "isFlashSale": false,
     "images": [
@@ -2783,6 +2818,7 @@
     "ratingCount": 145,
     "brand": "ErgoDesk",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Sturdy foldable aluminum alloy laptop stand with adjustable height levels to improve posture and heat dissipation.",
     "isFlashSale": false,
     "images": [
@@ -2853,6 +2889,7 @@
     "ratingCount": 92,
     "brand": "GlobePlug",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "All-in-one international travel plug adapter with dual USB charging ports suitable for over 150 countries.",
     "isFlashSale": false,
     "images": [
@@ -2922,6 +2959,7 @@
     "ratingCount": 168,
     "brand": "BoomAudio",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "IPX7 waterproof portable speaker delivering 360-degree surround audio and rich bass for outdoor outdoor parties.",
     "isFlashSale": false,
     "images": [
@@ -2991,6 +3029,7 @@
     "ratingCount": 115,
     "brand": "Lumina",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Eye-caring dimmable LED table lamp with multiple brightness modes, flexible neck, and touch control interface.",
     "isFlashSale": false,
     "images": [
@@ -3060,6 +3099,7 @@
     "ratingCount": 240,
     "brand": "ThermoFlask",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Double-wall vacuum insulated stainless steel water bottle keeping drinks cold for 24 hours or hot for 12 hours.",
     "isFlashSale": false,
     "images": [
@@ -3129,6 +3169,7 @@
     "ratingCount": 83,
     "brand": "ChefMaster",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Precision electronic kitchen scale with LCD display and tare function for accurate cooking and baking measurements.",
     "isFlashSale": false,
     "images": [
@@ -3198,6 +3239,7 @@
     "ratingCount": 67,
     "brand": "HomeOrganized",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Collapsible fabric storage cube bin with reinforced handles, ideal for clothes, toys, and household essentials.",
     "isFlashSale": false,
     "images": [
@@ -3267,6 +3309,7 @@
     "ratingCount": 124,
     "brand": "GamerX",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "High precision optical gaming mouse with customizable DPI, 7 programmable buttons, and vibrant RGB lighting.",
     "isFlashSale": false,
     "images": [
@@ -3337,6 +3380,7 @@
     "ratingCount": 89,
     "brand": "GamerX",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Tactile mechanical-feel wired gaming keyboard with multi-zone LED backlighting and durable keycaps.",
     "isFlashSale": false,
     "images": [
@@ -3406,6 +3450,7 @@
     "ratingCount": 56,
     "brand": "TechVision",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Full HD 1080p USB webcam with built-in noise reducing microphone, ideal for video conferencing and online classes.",
     "isFlashSale": false,
     "images": [
@@ -3475,6 +3520,7 @@
     "ratingCount": 210,
     "brand": "PowerGear",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Fast 15W wireless charging pad compatible with Qi-enabled smartphones. Sleek ultra-thin aluminum alloy body.",
     "isFlashSale": false,
     "images": [
@@ -3544,6 +3590,7 @@
     "ratingCount": 78,
     "brand": "SoundBeat",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Sweatproof neckband bluetooth earphones engineered for workout stability, deep bass, and clear voice calls.",
     "isFlashSale": false,
     "images": [
@@ -3613,6 +3660,7 @@
     "ratingCount": 145,
     "brand": "ErgoDesk",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Sturdy foldable aluminum alloy laptop stand with adjustable height levels to improve posture and heat dissipation.",
     "isFlashSale": false,
     "images": [
@@ -3683,6 +3731,7 @@
     "ratingCount": 92,
     "brand": "GlobePlug",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "All-in-one international travel plug adapter with dual USB charging ports suitable for over 150 countries.",
     "isFlashSale": false,
     "images": [
@@ -3752,6 +3801,7 @@
     "ratingCount": 168,
     "brand": "BoomAudio",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "IPX7 waterproof portable speaker delivering 360-degree surround audio and rich bass for outdoor outdoor parties.",
     "isFlashSale": false,
     "images": [
@@ -3821,6 +3871,7 @@
     "ratingCount": 115,
     "brand": "Lumina",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Eye-caring dimmable LED table lamp with multiple brightness modes, flexible neck, and touch control interface.",
     "isFlashSale": false,
     "images": [
@@ -3890,6 +3941,7 @@
     "ratingCount": 240,
     "brand": "ThermoFlask",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Double-wall vacuum insulated stainless steel water bottle keeping drinks cold for 24 hours or hot for 12 hours.",
     "isFlashSale": false,
     "images": [
@@ -3959,6 +4011,7 @@
     "ratingCount": 83,
     "brand": "ChefMaster",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Precision electronic kitchen scale with LCD display and tare function for accurate cooking and baking measurements.",
     "isFlashSale": false,
     "images": [
@@ -4028,6 +4081,7 @@
     "ratingCount": 67,
     "brand": "HomeOrganized",
     "location": "Pakistan",
+    "quantity": 12,
     "description": "Collapsible fabric storage cube bin with reinforced handles, ideal for clothes, toys, and household essentials.",
     "isFlashSale": false,
     "images": [

@@ -21,6 +21,12 @@ export const HOME_PAGE_META = {
   FAVICON: "/images/home-fav-icon.ico",
 };
 
+export const PRODUCT_PAGE_META = {
+  TITLE: "Daraz.pk",
+  FAVICON: "/images/product-fav-icon.png",
+};
+
+
 export const DOWNLOAD_MODULE = {
   TITLE: "TRY DARAZ APP",
   SUBTITLE: "Best shopping experience",

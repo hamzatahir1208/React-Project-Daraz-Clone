@@ -1,14 +1,18 @@
 
 export function EmptyState({ icon, title, subtitle, bottomSection }) {
   return (
+    <>
     <div className="mw-empty">
       {icon && <div className="mw-empty-icon">{icon}</div>}
       {title && <span className="mw-link mw-empty-title">{title}</span>}
       {subtitle && <p className="mw-empty-subtitle">{subtitle}</p>}
+    </div>
+    <div className="mw-box">
       {bottomSection}
     </div>
+    </>
   );
-}
+} 
 
 export function ListSkeleton() {
   return (

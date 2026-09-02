@@ -4,16 +4,9 @@ import { useParams, Link } from 'react-router-dom';
 import { getProductById } from '../../services/productService';
 import { getCategoryPath } from '../../services/categoryService';
 import { ProductGallery, DeliveryInfo, SellerInfo, QnaSection, Details, Reviews } from '../../components/ProductDetail';
-import { CONTENT, CATEGORIES_PAGE_ROUTE } from '../../constants';
+import { CONTENT, CATEGORIES_PAGE_ROUTE, PRODUCT_PAGE_META, PRODUCT_QUANTITY } from '../../constants';
 import { shareIcon, heartIcon } from '../../assets/icons/index';
 import './Product.css';
-
-
-const PRODUCT_QUANTITY = {
-  MIN: 1,
-  MAX: 10,
-  STEP: 1,
-};
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -24,25 +17,13 @@ export default function ProductDetail() {
   const [selectedAddress, setSelectedAddress] = useState('');
   const [categoryPath, setCategoryPath] = useState([]);
   const loading = loadedProductId !== id;
+  
   usePageMeta(
-    `${product?.title} | Daraz.pk`,
-    "/images/product-fav-icon.png"
-  );
+      `${product?.title} | ${PRODUCT_PAGE_META.TITLE}`,
+      PRODUCT_PAGE_META.FAVICON
+    );
 
-  const currentMaxQuantity = product ? (() => {
-    if (product.variantGroups && product.variantGroups.length > 0) {
-      let minStock = Infinity;
-      product.variantGroups.forEach(group => {
-        const selectedIndex = selectedVariants[group.id] ?? 0;
-        const option = group.options[selectedIndex];
-        if (option && option.stock !== undefined) {
-          minStock = Math.min(minStock, option.stock);
-        }
-      });
-      if (minStock !== Infinity) return minStock;
-    }
-    return product.stock ?? PRODUCT_QUANTITY.MAX;
-  })() : PRODUCT_QUANTITY.MAX;
+  const currentMaxQuantity = product?.quantity;;
 
   const increaseQuantity = () => {
     setQuantity((prev) => Math.min(prev + PRODUCT_QUANTITY.STEP, currentMaxQuantity));

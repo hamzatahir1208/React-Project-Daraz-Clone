@@ -22,6 +22,7 @@ import searchIcon from './search.svg';
 import sellerChatIcon from './seller-chat.svg';
 import shareIcon from './share.svg';
 import warrantyIcon from './warranty.svg';
+import inboxIcon from './inbox.svg';
 
 export {
   arrowDownIcon,
@@ -41,6 +42,7 @@ export {
   messagesIcon,
   messagesEmptyIcon,
   qnaAnswerIcon,
+  inboxIcon,
   qnaAnswerIcon as answerIcon,
   qnaQuestionIcon,
   qnaQuestionIcon as questionIcon,

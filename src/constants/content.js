@@ -26,3 +26,9 @@ export const NAVBAR_SCROLL = {
     HOME_HIDE_THRESHOLD: 20,
     TOPBAR_HIDE_THRESHOLD: 550,
 };
+
+export const PRODUCT_QUANTITY = {
+  MIN: 1,
+  MAX: 99,
+  STEP: 1,
+};

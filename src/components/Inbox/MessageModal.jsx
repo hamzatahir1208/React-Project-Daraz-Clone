@@ -11,6 +11,7 @@ import "./MessageModal.css";
 import { useDispatch } from "react-redux";
 import { openAuthModal } from "../../features/ui/uiSlice";
 import { MODAL_MODES } from "../../constants";
+import { inboxIcon } from "../../assets/icons";
 
 
 const getAuthState = (isAuthenticated) =>
@@ -171,7 +172,7 @@ function ChatThreadBody({ selectedConversation, loading, error, thread, onAction
     const dispatch = useDispatch();
     return (
       <EmptyState
-        icon={<Mail size={40} strokeWidth={1.5} />}
+        icon={<img src={inboxIcon} alt="" />}
         title="Use the App for exclusive offers!"
         subtitle="Once you start a new conversation, you'll see it listed here."
         bottomSection={
